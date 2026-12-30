@@ -1,0 +1,995 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.446
+When a question mentions
+direct current on the
+
+2
+00:00:03.486 --> 00:00:07.261
+A320, batteries are an
+obvious first thought.
+
+3
+00:00:07.311 --> 00:00:12.160
+But the normal flight supply comes from
+the two main transformer rectifiers.
+
+4
+00:00:12.210 --> 00:00:15.750
+Start on the left at
+alternating current bus one.
+
+5
+00:00:15.800 --> 00:00:18.868
+It provides the input to rectifier one.
+
+6
+00:00:18.918 --> 00:00:23.231
+The right side has a corresponding
+path through rectifier two.
+
+7
+00:00:23.281 --> 00:00:28.885
+The input to each device
+is 115 V at 400 Hz.
+
+8
+00:00:28.935 --> 00:00:31.903
+A transformer changes
+the voltage level and a
+
+9
+00:00:31.943 --> 00:00:35.434
+rectifier establishes
+current in one direction.
+
+10
+00:00:35.484 --> 00:00:40.249
+The aircraft uses a nominal 28
+volt direct current network.
+
+11
+00:00:40.299 --> 00:00:44.710
+We will see why the measured output
+can differ from that nominal label.
+
+12
+00:00:44.760 --> 00:00:48.011
+Keep a simple direction
+test beside your drawing.
+
+13
+00:00:48.061 --> 00:00:53.186
+A transformer rectifier takes alternating
+current and gives direct current.
+
+14
+00:00:53.236 --> 00:00:57.885
+The static inverter takes direct
+current and gives alternating current.
+
+15
+00:00:57.935 --> 00:01:00.193
+Both are conversion devices.
+
+16
+00:01:00.243 --> 00:01:04.343
+Interchanging them in a proposed
+emergency route makes that route
+
+17
+00:01:04.383 --> 00:01:09.191
+impossible, even if the labels at
+the beginning and end look familiar.
+
+18
+00:01:10.859 --> 00:01:14.369
+Sketch two main rectifiers at
+opposite ends of your page
+
+19
+00:01:14.409 --> 00:01:18.308
+and their corresponding direct
+current buses below them.
+
+20
+00:01:18.358 --> 00:01:22.056
+Add the battery bus midway
+between the two buses.
+
+21
+00:01:22.106 --> 00:01:27.997
+Draw two direct current tie contactors,
+one on either side of the battery bus.
+
+22
+00:01:28.047 --> 00:01:30.217
+Look at their normal positions.
+
+23
+00:01:30.267 --> 00:01:32.241
+Tie one is closed.
+
+24
+00:01:32.291 --> 00:01:36.512
+Follow the left rectifier through
+direct current bus one to the battery
+
+25
+00:01:36.552 --> 00:01:41.643
+bus, then through the normal essential
+tie to the essential direct current bus.
+
+26
+00:01:41.693 --> 00:01:44.426
+Its shed branch is supplied from there.
+
+27
+00:01:44.476 --> 00:01:49.908
+This is why the left rectifier has several
+named buses in its normal load list.
+
+28
+00:01:49.958 --> 00:01:52.852
+Tie two on the right is normally open.
+
+29
+00:01:52.902 --> 00:01:58.104
+The right rectifier supplies its own main
+bus without sharing the centre load.
+
+30
+00:01:58.154 --> 00:02:02.593
+Notice how different this looks from
+the normal alternating current sketch.
+
+31
+00:02:02.643 --> 00:02:05.590
+There, both main ties are open.
+
+32
+00:02:05.640 --> 00:02:08.634
+Here the left tie is already closed.
+
+33
+00:02:08.684 --> 00:02:12.770
+Do not copy the tie positions
+from one drawing to the other.
+
+34
+00:02:14.446 --> 00:02:16.931
+A student points to the
+battery bus and says
+
+35
+00:02:16.971 --> 00:02:20.076
+that the batteries must
+be running the aircraft.
+
+36
+00:02:20.126 --> 00:02:23.599
+Trace backwards from the
+named bus before agreeing.
+
+37
+00:02:23.649 --> 00:02:26.757
+In the normal diagram we
+can reach rectifier one
+
+38
+00:02:26.797 --> 00:02:30.756
+through tie one without going
+through a battery at all.
+
+39
+00:02:30.806 --> 00:02:33.259
+A charge limiter controls the contactor
+
+40
+00:02:33.299 --> 00:02:36.782
+between each battery and
+the distribution system.
+
+41
+00:02:36.832 --> 00:02:40.898
+When a battery is fully charged
+the limiter can disconnect it.
+
+42
+00:02:40.948 --> 00:02:44.026
+The battery bus can therefore
+remain powered from a
+
+43
+00:02:44.066 --> 00:02:48.390
+rectifier while neither battery
+is providing the normal bus load.
+
+44
+00:02:48.440 --> 00:02:52.966
+This is a question about topology,
+not about the name on the box.
+
+45
+00:02:53.016 --> 00:02:57.671
+There is a different branch that remains
+permanently attached to each battery.
+
+46
+00:02:57.721 --> 00:02:59.654
+That is its hot bus.
+
+47
+00:02:59.704 --> 00:03:03.801
+Keep the two hot buses separate
+from the central battery bus.
+
+48
+00:03:03.851 --> 00:03:06.959
+For example, the refuelling fallback on an
+
+49
+00:03:06.999 --> 00:03:10.797
+otherwise unpowered
+aircraft uses hot bus one.
+
+50
+00:03:10.847 --> 00:03:15.970
+It does not require the complete normal
+direct current network to be energised.
+
+51
+00:03:17.658 --> 00:03:22.280
+The most useful worked example in
+the deck removes rectifier one.
+
+52
+00:03:22.330 --> 00:03:25.390
+Keep both alternating
+current buses healthy.
+
+53
+00:03:25.440 --> 00:03:28.630
+Put a cross on the failed
+rectifier output, not on
+
+54
+00:03:28.670 --> 00:03:32.314
+the alternating current bus
+that used to supply it.
+
+55
+00:03:32.364 --> 00:03:36.742
+The difference matters because we will
+need that alternating current again.
+
+56
+00:03:36.792 --> 00:03:39.474
+Start from the healthy right rectifier.
+
+57
+00:03:39.524 --> 00:03:42.087
+Move to direct current bus two.
+
+58
+00:03:42.137 --> 00:03:45.427
+Close tie two and reach the battery bus.
+
+59
+00:03:45.477 --> 00:03:48.062
+Tie one already provided a path between
+
+60
+00:03:48.102 --> 00:03:51.345
+the battery bus and
+direct current bus one.
+
+61
+00:03:51.395 --> 00:03:54.281
+Use that path in the opposite direction.
+
+62
+00:03:54.331 --> 00:03:59.487
+Both main direct current buses can
+now receive power from rectifier two.
+
+63
+00:03:59.537 --> 00:04:03.579
+Stop at the battery bus before
+drawing the essential supply.
+
+64
+00:04:03.629 --> 00:04:07.601
+The normal essential tie
+opens in this configuration.
+
+65
+00:04:07.651 --> 00:04:12.189
+The dedicated essential rectifier
+takes over the essential branch.
+
+66
+00:04:12.239 --> 00:04:18.423
+One surviving main rectifier plus one
+essential rectifier now divide the work.
+
+67
+00:04:18.473 --> 00:04:21.065
+A statement that rectifier two supplies
+
+68
+00:04:21.105 --> 00:04:24.695
+every direct current bus
+is therefore too broad.
+
+69
+00:04:26.359 --> 00:04:30.036
+Put the alternating current
+sources back above the drawing.
+
+70
+00:04:30.086 --> 00:04:33.916
+The left alternating current
+bus still has voltage.
+
+71
+00:04:33.966 --> 00:04:37.995
+Its supply does not pass through
+the failed main rectifier.
+
+72
+00:04:38.045 --> 00:04:42.242
+Instead, it can reach the
+essential transformer rectifier.
+
+73
+00:04:42.292 --> 00:04:45.256
+That device converts the
+input and supplies the
+
+74
+00:04:45.296 --> 00:04:49.608
+essential direct current bus
+through its own output contactor.
+
+75
+00:04:49.658 --> 00:04:52.711
+On the right the second
+main rectifier continues to
+
+76
+00:04:52.751 --> 00:04:56.740
+supply the main direct current
+network through the two ties.
+
+77
+00:04:56.790 --> 00:04:59.276
+Compare the two lines on screen.
+
+78
+00:04:59.326 --> 00:05:03.566
+They have separate conversion
+devices and separate destinations.
+
+79
+00:05:03.616 --> 00:05:07.211
+Neither line needs to pass
+through the failed rectifier.
+
+80
+00:05:07.261 --> 00:05:09.180
+Now reverse the reasoning.
+
+81
+00:05:09.230 --> 00:05:15.439
+You observe that direct current bus one is
+powered and rectifier one is unavailable.
+
+82
+00:05:15.489 --> 00:05:17.276
+Is that a contradiction?
+
+83
+00:05:17.326 --> 00:05:18.222
+No.
+
+84
+00:05:18.272 --> 00:05:22.784
+A powered bus only tells you
+that some valid path exists.
+
+85
+00:05:22.834 --> 00:05:26.490
+To identify the source you
+need the contactor states.
+
+86
+00:05:26.540 --> 00:05:30.799
+This example also explains how a
+fault on the direct current side
+
+87
+00:05:30.839 --> 00:05:35.687
+can leave normal alternating current
+distribution completely intact.
+
+88
+00:05:37.379 --> 00:05:39.995
+Swap the fault to rectifier two.
+
+89
+00:05:40.045 --> 00:05:43.383
+First identify what the
+lecturer states directly.
+
+90
+00:05:43.433 --> 00:05:46.886
+Page 38 lists loss of rectifier two as an
+
+91
+00:05:46.926 --> 00:05:50.358
+event that energises the
+essential rectifier.
+
+92
+00:05:50.408 --> 00:05:54.890
+You do not have to assume that the
+left rectifier has also failed.
+
+93
+00:05:54.940 --> 00:05:58.588
+One main rectifier loss
+is enough for that entry.
+
+94
+00:05:58.638 --> 00:06:02.732
+Now use the drawing to infer
+the possible main supply path.
+
+95
+00:06:02.782 --> 00:06:08.656
+Start at rectifier one and follow direct
+current bus one and the battery bus.
+
+96
+00:06:08.706 --> 00:06:12.933
+Then close the second tie to
+reach direct current bus two.
+
+97
+00:06:12.983 --> 00:06:17.338
+This assumes healthy ties and
+isolation of the failed output.
+
+98
+00:06:17.388 --> 00:06:20.136
+The path is possible in the topology.
+
+99
+00:06:20.186 --> 00:06:22.500
+Keep the evidence levels separate.
+
+100
+00:06:22.550 --> 00:06:28.020
+The coloured worked example in the deck
+explicitly shows rectifier one failed.
+
+101
+00:06:28.070 --> 00:06:30.670
+Our reversed example is
+a reconstruction from
+
+102
+00:06:30.710 --> 00:06:34.053
+the connections and the
+list of essential triggers.
+
+103
+00:06:34.103 --> 00:06:37.735
+It does not provide an exact
+switching time, and it gives no
+
+104
+00:06:37.775 --> 00:06:42.226
+permission to connect a faulted
+output back to the healthy network.
+
+105
+00:06:43.916 --> 00:06:48.943
+Make a list of the activation cases,
+starting with the conversion devices.
+
+106
+00:06:48.993 --> 00:06:52.442
+Loss of rectifier one,
+loss of rectifier two,
+
+107
+00:06:52.482 --> 00:06:56.242
+and loss of both main
+rectifiers are listed.
+
+108
+00:06:56.292 --> 00:06:58.985
+Think of these as three possibilities.
+
+109
+00:06:59.035 --> 00:07:04.084
+The essential converter is useful before
+a complete aircraft power failure.
+
+110
+00:07:04.134 --> 00:07:07.205
+Next consider a break in
+the normal connection from
+
+111
+00:07:07.245 --> 00:07:10.767
+the battery bus to the
+essential direct current bus.
+
+112
+00:07:10.817 --> 00:07:14.957
+Both main rectifiers might
+still be producing good output.
+
+113
+00:07:15.007 --> 00:07:19.336
+Nevertheless, the essential users
+have lost their normal route.
+
+114
+00:07:19.386 --> 00:07:23.097
+An independent conversion path
+is useful again, so loss of
+
+115
+00:07:23.137 --> 00:07:27.302
+the essential direct current
+tie is another listed trigger.
+
+116
+00:07:27.352 --> 00:07:30.985
+The final case is an available
+emergency generator.
+
+117
+00:07:31.035 --> 00:07:34.078
+It can supply alternating
+current to the essential
+
+118
+00:07:34.118 --> 00:07:38.660
+transformer rectifier, which then
+supplies essential direct current.
+
+119
+00:07:38.710 --> 00:07:41.344
+In every case distinguish a demand for the
+
+120
+00:07:41.384 --> 00:07:44.535
+device from the energy
+needed to operate it.
+
+121
+00:07:44.585 --> 00:07:48.534
+A rectifier without a valid
+alternating current input cannot
+
+122
+00:07:48.574 --> 00:07:53.512
+deliver sustained direct current
+simply because it has been selected.
+
+123
+00:07:55.188 --> 00:08:01.421
+Erase both main rectifiers but leave both
+main alternating current buses energised.
+
+124
+00:08:01.471 --> 00:08:03.806
+Ask two questions separately.
+
+125
+00:08:03.856 --> 00:08:07.514
+Can the essential direct current
+loads still have a source?
+
+126
+00:08:07.564 --> 00:08:09.819
+Can we redraw the whole original direct
+
+127
+00:08:09.859 --> 00:08:12.740
+current network as
+though nothing happened?
+
+128
+00:08:12.790 --> 00:08:15.128
+For the first question, yes.
+
+129
+00:08:15.178 --> 00:08:18.345
+A suitable normal alternating
+current bus can reach
+
+130
+00:08:18.385 --> 00:08:22.320
+the essential rectifier under
+the fault conditions shown.
+
+131
+00:08:22.370 --> 00:08:26.085
+Its output reaches the essential
+direct current network.
+
+132
+00:08:26.135 --> 00:08:28.417
+For the second question, no.
+
+133
+00:08:28.467 --> 00:08:31.437
+The normal outputs of
+both main rectifiers have
+
+134
+00:08:31.477 --> 00:08:36.245
+disappeared, and the essential
+rectifier has a dedicated destination.
+
+135
+00:08:36.295 --> 00:08:38.748
+A third claim often follows.
+
+136
+00:08:38.798 --> 00:08:43.573
+Two failed rectifiers must mean
+the ram air turbine extends.
+
+137
+00:08:43.623 --> 00:08:46.466
+Look at the automatic deployment inputs.
+
+138
+00:08:46.516 --> 00:08:50.578
+The alternating current buses
+in this example are still live.
+
+139
+00:08:50.628 --> 00:08:54.714
+The number of failed rectifiers
+is not the deployment signal.
+
+140
+00:08:54.764 --> 00:08:57.058
+A failed component count tells you very
+
+141
+00:08:57.098 --> 00:09:00.501
+little unless you know where
+the failures occurred.
+
+142
+00:09:02.171 --> 00:09:04.369
+Change just one assumption.
+
+143
+00:09:04.419 --> 00:09:08.513
+Both main alternating current
+buses are now unavailable.
+
+144
+00:09:08.563 --> 00:09:12.204
+The emergency generator has
+reached a usable state.
+
+145
+00:09:12.254 --> 00:09:16.780
+Its alternating current feeds the
+essential alternating current network.
+
+146
+00:09:16.830 --> 00:09:19.290
+That is the upper route on screen.
+
+147
+00:09:19.340 --> 00:09:24.343
+The essential shed branch is shown
+supplied in this generator configuration.
+
+148
+00:09:24.393 --> 00:09:26.900
+The lower route starts at the same machine
+
+149
+00:09:26.940 --> 00:09:29.897
+and passes through the
+essential rectifier.
+
+150
+00:09:29.947 --> 00:09:32.403
+The resulting direct current reaches the
+
+151
+00:09:32.443 --> 00:09:35.850
+essential direct current
+bus and its shed branch.
+
+152
+00:09:35.900 --> 00:09:38.722
+The engine driven
+generators and the two main
+
+153
+00:09:38.762 --> 00:09:43.182
+rectifiers do not have to be
+operating for these paths to exist.
+
+154
+00:09:43.232 --> 00:09:48.293
+Do not apply this steady diagram to
+the instant the main buses disappear.
+
+155
+00:09:48.343 --> 00:09:50.939
+The emergency generator needs a hydraulic
+
+156
+00:09:50.979 --> 00:09:54.350
+motor, and Blue pressure
+has to be established.
+
+157
+00:09:54.400 --> 00:09:56.765
+During the transition the battery and
+
+158
+00:09:56.805 --> 00:10:00.210
+inverter paths supply
+selected essential loads.
+
+159
+00:10:00.260 --> 00:10:03.237
+Later we will separate
+those two snapshots again
+
+160
+00:10:03.277 --> 00:10:07.272
+using the deployment logic and
+the landing gear condition.
+
+161
+00:10:08.930 --> 00:10:13.827
+All three transformer rectifiers are
+interchangeable in the course description.
+
+162
+00:10:13.877 --> 00:10:17.705
+Their positions in the aircraft
+give them different jobs, but
+
+163
+00:10:17.745 --> 00:10:22.154
+each unit contains logic that
+controls its own output contactor.
+
+164
+00:10:22.204 --> 00:10:27.406
+It begins operating when supplied with
+the specified alternating current input.
+
+165
+00:10:27.456 --> 00:10:31.375
+Memorise the temperature protection
+with the name of the device.
+
+166
+00:10:31.425 --> 00:10:37.361
+The rectifier overtemperature
+figure is 171 degrees Celsius.
+
+167
+00:10:37.411 --> 00:10:44.130
+The Blue hydraulic electric pump has a
+different figure, 165 degrees Celsius.
+
+168
+00:10:44.180 --> 00:10:48.908
+Swapping the two values makes an
+otherwise plausible statement false.
+
+169
+00:10:48.958 --> 00:10:51.971
+The deck also treats
+output current below one
+
+170
+00:10:52.011 --> 00:10:56.093
+ampere as the absence of
+output current for protection.
+
+171
+00:10:56.143 --> 00:11:00.664
+A question gives a measured
+output of zero point six amperes.
+
+172
+00:11:00.714 --> 00:11:03.875
+That meets the stated
+low current criterion.
+
+173
+00:11:03.925 --> 00:11:07.181
+A continuous current of two
+hundred amperes belongs
+
+174
+00:11:07.221 --> 00:11:10.866
+to an entirely different
+part of the specification.
+
+175
+00:11:10.916 --> 00:11:13.437
+It is the normal continuous rating.
+
+176
+00:11:13.487 --> 00:11:18.107
+Do not interpret it as the threshold
+for this low current protection.
+
+177
+00:11:19.793 --> 00:11:25.195
+Write the four current ratings in order,
+and leave space beside each for time.
+
+178
+00:11:25.245 --> 00:11:28.073
+Two hundred amperes is continuous.
+
+179
+00:11:28.123 --> 00:11:32.572
+Three hundred amperes is permitted
+for a maximum of five minutes.
+
+180
+00:11:32.622 --> 00:11:36.076
+These first two entries
+already show why asking for a
+
+181
+00:11:36.116 --> 00:11:40.091
+single maximum current without
+a duration is ambiguous.
+
+182
+00:11:40.141 --> 00:11:44.336
+At five hundred amperes the
+maximum is thirty seconds.
+
+183
+00:11:44.386 --> 00:11:47.670
+At one thousand amperes it is one second.
+
+184
+00:11:47.720 --> 00:11:52.795
+Test a proposed demand of five hundred
+amperes for forty five seconds.
+
+185
+00:11:52.845 --> 00:11:57.565
+Excess duration equals requested
+time minus permitted time.
+
+186
+00:11:57.615 --> 00:12:02.786
+Forty five minus thirty gives fifteen
+seconds beyond the printed limit.
+
+187
+00:12:02.836 --> 00:12:06.450
+Now test three hundred
+amperes for four minutes.
+
+188
+00:12:06.500 --> 00:12:10.271
+That falls within the
+corresponding five minute entry.
+
+189
+00:12:10.321 --> 00:12:13.391
+Do not invent a straight
+line between the listed
+
+190
+00:12:13.431 --> 00:12:17.021
+pairs to certify an
+intermediate current and time.
+
+191
+00:12:17.071 --> 00:12:20.493
+The course gives four
+specific operating points.
+
+192
+00:12:20.543 --> 00:12:23.506
+In a multiple selection
+question, check the units
+
+193
+00:12:23.546 --> 00:12:26.838
+of time as carefully as
+the size of the current.
+
+194
+00:12:28.524 --> 00:12:33.331
+The last calculation uses the basic
+direct current power identity.
+
+195
+00:12:33.381 --> 00:12:39.548
+Output power in watts equals voltage in
+volts multiplied by current in amperes.
+
+196
+00:12:39.598 --> 00:12:41.891
+The important step is choosing a voltage
+
+197
+00:12:41.931 --> 00:12:45.312
+measured at the same operating
+point as the current.
+
+198
+00:12:45.362 --> 00:12:53.163
+The lecturer gives 30.2 V with no load
+and 27.5 V at two hundred amperes.
+
+199
+00:12:53.213 --> 00:12:56.181
+Use the second value for the rated power.
+
+200
+00:12:56.231 --> 00:13:05.021
+Multiplying 27.5 by two hundred
+gives 5 500 watts, or 5.5 kilowatts.
+
+201
+00:13:05.071 --> 00:13:08.306
+Multiplying the open circuit
+voltage by the full load
+
+202
+00:13:08.346 --> 00:13:12.219
+current would combine two
+different operating conditions.
+
+203
+00:13:12.269 --> 00:13:17.664
+The voltage drop equals the open
+circuit value minus the loaded value.
+
+204
+00:13:17.714 --> 00:13:23.817
+Subtract 27.5 from 30.2 to get 2.7 V.
+
+205
+00:13:23.867 --> 00:13:27.643
+The familiar 28 volt label
+is useful for naming the
+
+206
+00:13:27.683 --> 00:13:31.973
+network, but the specified loaded
+value is the one to use here.
+
+207
+00:13:32.023 --> 00:13:36.034
+Finish by drawing the failed left
+rectifier case from memory and
+
+208
+00:13:36.074 --> 00:13:41.170
+naming the two independent paths that
+restore the main and essential loads.

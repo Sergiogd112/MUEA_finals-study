@@ -1,0 +1,1006 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:06.287
+The aircraft carries two batteries that
+normally stay fully charged during flight.
+
+2
+00:00:06.337 --> 00:00:12.009
+Each battery has its own battery
+charge limiter, abbreviated BCL.
+
+3
+00:00:12.059 --> 00:00:15.972
+Its primary function is to
+control the battery contactor.
+
+4
+00:00:16.022 --> 00:00:20.479
+When a battery is charged, the limiter
+disconnects it from the main direct
+
+5
+00:00:20.519 --> 00:00:25.426
+current network, and reconnects it
+automatically when recharging is needed.
+
+6
+00:00:25.476 --> 00:00:27.770
+Disconnecting that contactor does not
+
+7
+00:00:27.810 --> 00:00:30.873
+isolate everything
+attached to the battery.
+
+8
+00:00:30.923 --> 00:00:36.975
+Memorise the DC bus identifiers
+from the schematic: DC bus one
+
+9
+00:00:37.015 --> 00:00:43.257
+is one P P, DC bus two is two P
+P, the DC battery bus is three P
+
+10
+00:00:43.297 --> 00:00:49.930
+P, DC essential is four P P, and
+DC essential shed is eight P P.
+
+11
+00:00:49.980 --> 00:00:55.047
+Each battery stays permanently
+connected to its own hot bus, seven
+
+12
+00:00:55.087 --> 00:01:00.698
+zero one P P for battery one and
+seven zero two P P for battery two.
+
+13
+00:01:00.748 --> 00:01:05.846
+Remember also the two main battery
+duties: starting the APU on the ground
+
+14
+00:01:05.886 --> 00:01:11.306
+or in flight, and energising essential
+buses during emergency transitions.
+
+15
+00:01:11.356 --> 00:01:17.077
+Page 35 adds three auxiliary
+BCL functions plus monitoring.
+
+16
+00:01:17.127 --> 00:01:19.595
+It controls the battery fault warning and
+
+17
+00:01:19.635 --> 00:01:22.798
+the RAT and emergency
+generator fault warning.
+
+18
+00:01:22.848 --> 00:01:26.835
+It transmits battery
+parameters and alerts to ECAM.
+
+19
+00:01:26.885 --> 00:01:30.990
+Finally, in emergency configuration
+it inhibits APU start
+
+20
+00:01:31.030 --> 00:01:35.526
+during RAT extension and when
+the landing gear is extended.
+
+21
+00:01:37.186 --> 00:01:42.155
+Now remove all generators and look
+at battery-only emergency power.
+
+22
+00:01:42.205 --> 00:01:46.174
+The two batteries divide the
+essential load by current type.
+
+23
+00:01:46.224 --> 00:01:50.045
+Battery one feeds the static
+inverter, which converts direct
+
+24
+00:01:50.085 --> 00:01:56.998
+current into single-phase alternating
+current at 115 V and 400 Hz.
+
+25
+00:01:57.048 --> 00:02:02.772
+Distinguish the static inverter bus,
+labelled nine zero one X P, from the
+
+26
+00:02:02.812 --> 00:02:08.925
+essential AC bus, labelled four X P,
+which receives that emergency feed.
+
+27
+00:02:08.975 --> 00:02:12.256
+Battery two feeds the
+essential direct current
+
+28
+00:02:12.296 --> 00:02:16.400
+bus, labelled four P P,
+directly without conversion.
+
+29
+00:02:16.450 --> 00:02:20.231
+Both hot buses remain live
+from their own batteries.
+
+30
+00:02:20.281 --> 00:02:24.193
+Notice why a rectifier cannot
+replace the inverter here.
+
+31
+00:02:24.243 --> 00:02:28.004
+A transformer rectifier requires
+alternating current at its
+
+32
+00:02:28.044 --> 00:02:32.259
+input and cannot produce
+alternating current from a battery.
+
+33
+00:02:32.309 --> 00:02:38.089
+Inspect page 36 carefully before
+answering a question about shed buses.
+
+34
+00:02:38.139 --> 00:02:42.005
+The plate highlights essential
+AC, essential DC and
+
+35
+00:02:42.045 --> 00:02:45.837
+both shed paths with dashed
+battery lines, while the
+
+36
+00:02:45.877 --> 00:02:49.890
+accompanying text confirms
+essential AC and DC supply
+
+37
+00:02:49.930 --> 00:02:54.186
+without separately specifying
+shed-load availability.
+
+38
+00:02:54.236 --> 00:02:58.894
+Do not use the drawn template
+contactor symbols as evidence either
+
+39
+00:02:58.934 --> 00:03:04.124
+way, and never claim main AC buses
+are restored on batteries alone.
+
+40
+00:03:05.792 --> 00:03:11.216
+Memorise all five situations listed
+on page 40 for the static inverter.
+
+41
+00:03:11.266 --> 00:03:13.675
+The first two concern starting.
+
+42
+00:03:13.725 --> 00:03:18.046
+The inverter powers the APU
+fuel pump during APU start, and
+
+43
+00:03:18.086 --> 00:03:22.588
+it powers the ignition system
+during a battery engine start.
+
+44
+00:03:22.638 --> 00:03:27.191
+Both need alternating current
+before a main generator is online.
+
+45
+00:03:27.241 --> 00:03:30.542
+The next two cover limited
+electrical states.
+
+46
+00:03:30.592 --> 00:03:33.804
+During RAT extension, the
+deck quotes a ten-second
+
+47
+00:03:33.844 --> 00:03:38.160
+interval in which the inverter
+supports the cockpit displays.
+
+48
+00:03:38.210 --> 00:03:41.577
+On the ground, when the
+aircraft is energised only by
+
+49
+00:03:41.617 --> 00:03:45.503
+battery, the inverter supplies
+the pushbutton switches.
+
+50
+00:03:45.553 --> 00:03:49.233
+The fifth case occurs later
+in an emergency flight.
+
+51
+00:03:49.283 --> 00:03:52.385
+When the landing gear is
+extended in emergency
+
+52
+00:03:52.425 --> 00:03:56.347
+configuration, the static
+inverter energises four X P, the
+
+53
+00:03:56.387 --> 00:04:01.587
+essential alternating current bus,
+in place of the emergency generator.
+
+54
+00:04:01.637 --> 00:04:05.517
+Across all five cases, the
+inverter supplies selected
+
+55
+00:04:05.557 --> 00:04:10.420
+single-phase loads and never
+restores both main AC networks.
+
+56
+00:04:12.098 --> 00:04:14.929
+Automatic RAT deployment
+is governed by two
+
+57
+00:04:14.969 --> 00:04:19.191
+logic gates feeding a
+final and-gate on page 23.
+
+58
+00:04:19.241 --> 00:04:24.482
+On the speed side, airspeed channels
+A D I R S one and A D I R S
+
+59
+00:04:24.522 --> 00:04:31.060
+two enter an or-gate, each testing
+whether speed exceeds 100 kt.
+
+60
+00:04:31.110 --> 00:04:33.348
+Only one channel needs to exceed that
+
+61
+00:04:33.388 --> 00:04:36.633
+threshold for the speed
+branch to be satisfied.
+
+62
+00:04:36.683 --> 00:04:44.078
+On the electrical side, loss of AC bus one
+and loss of AC bus two enter an and-gate.
+
+63
+00:04:44.128 --> 00:04:47.131
+Both main buses must be off together.
+
+64
+00:04:47.181 --> 00:04:52.125
+With the speed branch also true, the
+final gate releases the turbine.
+
+65
+00:04:52.175 --> 00:04:55.148
+If both engine generators fail while the
+
+66
+00:04:55.188 --> 00:04:59.154
+APU supplies the buses,
+this gate stays false.
+
+67
+00:04:59.204 --> 00:05:04.942
+Losing only AC bus one
+at 140 kt also fails it.
+
+68
+00:05:04.992 --> 00:05:09.373
+Test two numeric pairs with
+both main AC buses off.
+
+69
+00:05:09.423 --> 00:05:16.024
+First, channels reading 96 kt
+and 115 kt: one input exceeds
+
+70
+00:05:16.064 --> 00:05:21.094
+100 kt, so the or-gate and the
+final and-gate both hold, and
+
+71
+00:05:21.134 --> 00:05:26.196
+solenoid one commands deployment,
+shared with hydraulic manual on.
+
+72
+00:05:26.246 --> 00:05:31.304
+Second, 90 kt and 98
+kt: neither exceeds 100
+
+73
+00:05:31.344 --> 00:05:34.880
+kt, so automatic deployment
+does not trigger.
+
+74
+00:05:34.930 --> 00:05:38.842
+Electrical manual on uses
+solenoid two instead and also
+
+75
+00:05:38.882 --> 00:05:43.471
+sends a generation request
+through the nose-gear-up switch.
+
+76
+00:05:45.143 --> 00:05:48.081
+An exam question may ask
+how passing air ends
+
+77
+00:05:48.121 --> 00:05:51.714
+up powering essential
+direct current instruments.
+
+78
+00:05:51.764 --> 00:05:54.648
+Do not skip intermediate machines.
+
+79
+00:05:54.698 --> 00:05:58.331
+First, airflow spins the
+extended RAT blades.
+
+80
+00:05:58.381 --> 00:06:00.890
+Through its gearbox, the turbine turns a
+
+81
+00:06:00.930 --> 00:06:04.402
+hydraulic pump that
+pressurises the Blue circuit.
+
+82
+00:06:04.452 --> 00:06:08.649
+Second, Blue hydraulic pressure
+drives a hydraulic motor
+
+83
+00:06:08.689 --> 00:06:14.184
+inside the constant speed motor
+generator unit, abbreviated CSM/G.
+
+84
+00:06:14.234 --> 00:06:19.713
+That mechanical shaft turns the emergency
+generator to produce alternating current.
+
+85
+00:06:19.763 --> 00:06:24.325
+Just like the main and APU
+generators, a dedicated generator
+
+86
+00:06:24.365 --> 00:06:29.910
+control unit supervises the CSM/G
+parameters and its line contactor.
+
+87
+00:06:29.960 --> 00:06:34.888
+Third, alternating current from the
+emergency generator feeds the essential
+
+88
+00:06:34.928 --> 00:06:40.512
+AC network and also supplies the input
+of the essential transformer rectifier.
+
+89
+00:06:40.562 --> 00:06:43.404
+That rectifier converts
+alternating current
+
+90
+00:06:43.444 --> 00:06:46.876
+into direct current for
+the essential DC bus.
+
+91
+00:06:46.926 --> 00:06:50.536
+The RAT itself outputs
+mechanical rotation, never
+
+92
+00:06:50.576 --> 00:06:54.575
+direct current, so every
+conversion step matters.
+
+93
+00:06:56.247 --> 00:07:00.666
+Compare pages 22 and 39 once the emergency
+
+94
+00:07:00.706 --> 00:07:05.289
+generator is online and both
+main AC buses remain lost.
+
+95
+00:07:05.339 --> 00:07:09.614
+On the alternating current plate,
+the emergency line contactor
+
+96
+00:07:09.654 --> 00:07:14.318
+closes and supplies the essential
+AC bus and its shed branch.
+
+97
+00:07:14.368 --> 00:07:19.464
+Both essential AC blocks are shaded
+active from the emergency generator.
+
+98
+00:07:19.514 --> 00:07:23.300
+On the direct current plate,
+the same emergency generator
+
+99
+00:07:23.340 --> 00:07:26.991
+feeds the essential transformer
+rectifier, whose output
+
+100
+00:07:27.031 --> 00:07:31.945
+contactor closes to power the
+essential DC bus and its shed branch.
+
+101
+00:07:31.995 --> 00:07:35.374
+Both essential networks are
+now restored from airflow
+
+102
+00:07:35.414 --> 00:07:39.312
+via Blue hydraulics rather
+than draining the batteries.
+
+103
+00:07:39.362 --> 00:07:43.259
+Check two classic false
+statements against these plates.
+
+104
+00:07:43.309 --> 00:07:49.716
+Claim one: the emergency generator
+rebuilds AC bus one and AC bus two.
+
+105
+00:07:49.766 --> 00:07:53.868
+False; both main AC buses stay unpowered.
+
+106
+00:07:53.918 --> 00:07:57.083
+Claim two: the static
+inverter rectifies the
+
+107
+00:07:57.123 --> 00:08:00.751
+emergency generator
+output for essential DC.
+
+108
+00:08:00.801 --> 00:08:04.653
+False; rectification is performed
+by the essential transformer
+
+109
+00:08:04.693 --> 00:08:09.124
+rectifier, while the inverter
+converts in the opposite direction.
+
+110
+00:08:10.800 --> 00:08:15.310
+Return to the logic drawing
+on page 23 and trace the line
+
+111
+00:08:15.350 --> 00:08:20.318
+going down from the emergency start
+gate toward the emergency GCU.
+
+112
+00:08:20.368 --> 00:08:24.122
+That line passes through a
+nose landing gear switch.
+
+113
+00:08:24.172 --> 00:08:29.070
+The switch is closed with the gear
+up and opens when the gear is down.
+
+114
+00:08:29.120 --> 00:08:33.673
+In the course model, extending
+the landing gear in emergency
+
+115
+00:08:33.713 --> 00:08:38.809
+configuration removes the CSM/G
+as the essential AC supply.
+
+116
+00:08:38.859 --> 00:08:45.267
+Power returns to the battery configuration
+shown on pages 34, 36 and 40.
+
+117
+00:08:45.317 --> 00:08:48.962
+Battery one feeds the
+static inverter to energise
+
+118
+00:08:49.002 --> 00:08:53.638
+four X P, and battery two
+supports the essential DC bus.
+
+119
+00:08:53.688 --> 00:08:56.783
+Watch a subtle trap on page 35.
+
+120
+00:08:56.833 --> 00:09:02.676
+Extending the landing gear does not remove
+the emergency APU start inhibition.
+
+121
+00:09:02.726 --> 00:09:07.283
+The BCL inhibits APU start
+both during RAT extension and
+
+122
+00:09:07.323 --> 00:09:12.347
+when the landing gear is extended
+in emergency configuration.
+
+123
+00:09:12.397 --> 00:09:14.934
+Always check the gear
+state before claiming
+
+124
+00:09:14.974 --> 00:09:17.961
+that the emergency
+generator remains online.
+
+125
+00:09:19.643 --> 00:09:26.212
+The number 100 kt appears twice in
+ATA 24 with opposite inequalities.
+
+126
+00:09:26.262 --> 00:09:29.048
+Keep their conditions strictly separate.
+
+127
+00:09:29.098 --> 00:09:33.450
+In flight, exceeding 100
+kt on either speed channel
+
+128
+00:09:33.490 --> 00:09:38.514
+enables automatic RAT deployment
+when both main AC buses are off.
+
+129
+00:09:38.564 --> 00:09:43.010
+On the ground, the rule applies
+in an emergency configuration.
+
+130
+00:09:43.060 --> 00:09:47.526
+Once speed drops below 100 kt,
+the battery charge limiters
+
+131
+00:09:47.566 --> 00:09:52.946
+automatically reconnect the batteries
+so they can supply the DC battery bus.
+
+132
+00:09:52.996 --> 00:09:57.571
+That is the second automatic
+reconnection rule on page 33,
+
+133
+00:09:57.611 --> 00:10:01.830
+alongside normal recharging
+when a battery is discharged.
+
+134
+00:10:01.880 --> 00:10:05.836
+Link the whole emergency
+timeline from start to finish.
+
+135
+00:10:05.886 --> 00:10:10.100
+Dual AC bus loss above
+100 kt triggers automatic
+
+136
+00:10:10.140 --> 00:10:13.964
+deployment while batteries
+bridge the transition.
+
+137
+00:10:14.014 --> 00:10:20.342
+Once online, the CSM/G and essential
+rectifier carry both essential networks.
+
+138
+00:10:20.392 --> 00:10:24.843
+Extending the gear returns essential
+buses to batteries, and slowing
+
+139
+00:10:24.883 --> 00:10:30.649
+below 100 kt on the ground reconnects
+batteries to the DC battery bus.
+
+140
+00:10:32.315 --> 00:10:37.623
+Three guarded buttons appear in the
+emergency logic drawing on page 23.
+
+141
+00:10:37.673 --> 00:10:42.422
+First, look at the hydraulic
+panel button, RAT manual on.
+
+142
+00:10:42.472 --> 00:10:46.871
+Its wire enters only the or-gate
+for release solenoid one.
+
+143
+00:10:46.921 --> 00:10:50.482
+It extends the RAT to pressurise
+Blue, without sending an
+
+144
+00:10:50.522 --> 00:10:54.661
+independent request to the
+emergency generator control unit.
+
+145
+00:10:54.711 --> 00:10:57.313
+Second, look at the guarded manual on
+
+146
+00:10:57.353 --> 00:11:02.058
+switch on the emergency
+electrical panel, 21 V U.
+
+147
+00:11:02.108 --> 00:11:05.825
+It energises release solenoid
+two and also branches into
+
+148
+00:11:05.865 --> 00:11:10.039
+the generator start gate through
+the nose gear up switch.
+
+149
+00:11:10.089 --> 00:11:12.597
+Thus electrical manual on commands both
+
+150
+00:11:12.637 --> 00:11:16.057
+mechanical deployment and
+emergency generation.
+
+151
+00:11:16.107 --> 00:11:20.349
+Third, look at the guarded
+emergency generator test switch.
+
+152
+00:11:20.399 --> 00:11:24.923
+Pages 23 and 47 together
+show that it inhibits RAT
+
+153
+00:11:24.963 --> 00:11:28.296
+extension, pressurises the
+hydraulic motor from the
+
+154
+00:11:28.336 --> 00:11:31.537
+Blue electric pump, and
+bypasses the nose-gear-up
+
+155
+00:11:31.577 --> 00:11:35.829
+switch so maintenance can test
+the generator on the ground.
+
+156
+00:11:35.879 --> 00:11:40.442
+Nearby, the red RAT and emergency
+generator fault light means only
+
+157
+00:11:40.482 --> 00:11:45.992
+that the generator is unavailable; it
+does not isolate one specific cause.
+
+158
+00:11:47.658 --> 00:11:54.800
+Trace the overhead electrical
+panel, 35 V U, on pages 44 to 46.
+
+159
+00:11:54.850 --> 00:11:57.955
+Each generator pushbutton
+acts electrically
+
+160
+00:11:57.995 --> 00:12:01.857
+through its GCU to control
+its line contactor.
+
+161
+00:12:01.907 --> 00:12:07.202
+Beside it, the guarded IDG pushbutton
+mechanically disconnects the drive from
+
+162
+00:12:07.242 --> 00:12:12.860
+the accessory gearbox after a mechanical
+fault, and cannot be reset in flight.
+
+163
+00:12:12.910 --> 00:12:18.427
+In the middle sit bus tie for automatic
+crossfeed, AC essential feed with its
+
+164
+00:12:18.467 --> 00:12:24.303
+alternate position, external power with
+available and on legends, and galley.
+
+165
+00:12:24.353 --> 00:12:28.085
+Pressing galley permits supply
+to the galleys, though automatic
+
+166
+00:12:28.125 --> 00:12:32.667
+shedding still removes part of that
+load on a single engine generator.
+
+167
+00:12:32.717 --> 00:12:37.124
+At the top, pressing battery one
+and battery two enables the BCLs
+
+168
+00:12:37.164 --> 00:12:42.236
+to manage connection and disconnection
+to the direct current network.
+
+169
+00:12:42.286 --> 00:12:46.682
+Flanking those switches are digital
+voltage readouts for each battery.
+
+170
+00:12:46.732 --> 00:12:49.675
+Remember that a voltage
+reading alone tells you
+
+171
+00:12:49.715 --> 00:12:53.556
+battery potential, not whether
+its contactor is closed.
+
+172
+00:12:55.242 --> 00:12:59.488
+Page 48 maps how electrical
+data reach the flight crew.
+
+173
+00:12:59.538 --> 00:13:02.803
+Two electrical generation interface units,
+
+174
+00:13:02.843 --> 00:13:07.678
+abbreviated EGIU, collect
+generator and power signals.
+
+175
+00:13:07.728 --> 00:13:11.869
+Memorise the exact
+pairing: EGIU one receives
+
+176
+00:13:11.909 --> 00:13:16.049
+generator one and the
+ground power control unit,
+
+177
+00:13:16.089 --> 00:13:22.101
+while EGIU two receives generator
+two and the APU generator.
+
+178
+00:13:22.151 --> 00:13:26.056
+Each channel passes its data
+over digital buses to its
+
+179
+00:13:26.096 --> 00:13:32.143
+corresponding system data acquisition
+concentrator, SDAC one and SDAC two.
+
+180
+00:13:32.193 --> 00:13:37.674
+A fault interface unit also taps
+the EGIU for maintenance records.
+
+181
+00:13:37.724 --> 00:13:43.131
+From the concentrator, the architecture
+splits into two distinct destinations.
+
+182
+00:13:43.181 --> 00:13:48.203
+Upward, data go to the flight
+warning computer, FWC.
+
+183
+00:13:48.253 --> 00:13:53.713
+It drives the master warning light,
+master caution light and cockpit audio.
+
+184
+00:13:53.763 --> 00:13:58.884
+Rightward, data go to the display
+management computer, DMC.
+
+185
+00:13:58.934 --> 00:14:03.257
+It formats both ECAM screens:
+warnings and messages on the upper
+
+186
+00:14:03.297 --> 00:14:08.078
+display, and the electrical system
+schematic on the lower display.
+
+187
+00:14:09.746 --> 00:14:13.318
+Finish with the cockpit
+displays on page 44.
+
+188
+00:14:13.368 --> 00:14:17.324
+On the lower ECAM electrical
+page, each generator block
+
+189
+00:14:17.364 --> 00:14:21.321
+shows load percentage, voltage
+in volts and frequency in
+
+190
+00:14:21.361 --> 00:14:26.278
+hertz, with IDG oil temperature
+in degrees Celsius underneath.
+
+191
+00:14:26.328 --> 00:14:32.144
+The rectifier and battery blocks show
+voltage in volts and current in amperes.
+
+192
+00:14:32.194 --> 00:14:35.552
+If an exam question asks
+where to verify generator
+
+193
+00:14:35.592 --> 00:14:39.289
+frequency and how that differs
+from a warning, point to
+
+194
+00:14:39.329 --> 00:14:43.026
+the lower electrical system
+page for the hertz readout,
+
+195
+00:14:43.066 --> 00:14:48.444
+and to the upper ECAM screen plus FWC
+lights and sound for crew alerts.
+
+196
+00:14:48.494 --> 00:14:54.786
+For maintenance testing, the MCDU
+electrical report and test menu lists
+
+197
+00:14:54.826 --> 00:15:02.022
+GPCU, emergency GCU, both battery charge
+limiters and all three rectifiers.
+
+198
+00:15:02.072 --> 00:15:05.538
+Close your study with one
+complete drill from memory.
+
+199
+00:15:05.588 --> 00:15:11.488
+Sketch normal power, open GLC one
+and verify that AC transfer keeps
+
+200
+00:15:11.528 --> 00:15:17.818
+AC bus one and TR one alive without
+needing the essential rectifier.
+
+201
+00:15:17.868 --> 00:15:22.890
+Restore GLC one and fail TR
+one instead, tracing TR two
+
+202
+00:15:22.930 --> 00:15:29.372
+through both DC ties while AC bus
+one powers the essential rectifier.
+
+203
+00:15:29.422 --> 00:15:34.794
+Finally, drop both main AC
+buses above 100 kt and step
+
+204
+00:15:34.834 --> 00:15:40.267
+through batteries, CSM/G, gear
+down and ground reconnection.

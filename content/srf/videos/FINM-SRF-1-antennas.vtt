@@ -1,0 +1,939 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.780
+A transmitter shows zero reflected power.
+
+2
+00:00:03.830 --> 00:00:07.613
+Can we guarantee that every
+watt reaches free space?
+
+3
+00:00:07.663 --> 00:00:11.776
+Look at the antenna as a circuit
+connected to the end of the feeder.
+
+4
+00:00:11.826 --> 00:00:15.110
+The radiation resistance
+represents useful energy
+
+5
+00:00:15.150 --> 00:00:19.637
+leaving as a wave, while the
+loss resistance represents heat.
+
+6
+00:00:19.687 --> 00:00:25.331
+Conjugate matching makes the real parts
+equal and cancels opposite reactances.
+
+7
+00:00:25.381 --> 00:00:28.870
+That maximises accepted
+power for this source.
+
+8
+00:00:28.920 --> 00:00:35.662
+To see the distinction, take 45 ohms of
+radiation resistance and 5 ohms of loss.
+
+9
+00:00:35.712 --> 00:00:38.105
+The same current flows through both, so
+
+10
+00:00:38.145 --> 00:00:41.489
+their powers divide in
+proportion to resistance.
+
+11
+00:00:41.539 --> 00:00:44.975
+Only 45 out of 50 parts radiate.
+
+12
+00:00:45.025 --> 00:00:49.545
+Even with perfect matching,
+one watt in ten becomes heat.
+
+13
+00:00:51.225 --> 00:00:55.696
+Imagine a radar antenna scanning
+across one small target.
+
+14
+00:00:55.746 --> 00:00:58.258
+The received level rises, reaches a
+
+15
+00:00:58.298 --> 00:01:01.929
+maximum, then drops again
+as the beam passes.
+
+16
+00:01:01.979 --> 00:01:05.871
+The blue curve sketches the
+central lobe of the exercise.
+
+17
+00:01:05.921 --> 00:01:08.858
+Read the horizontal
+axis in degrees and the
+
+18
+00:01:08.898 --> 00:01:12.502
+vertical axis in decibels
+relative to the peak.
+
+19
+00:01:12.552 --> 00:01:15.729
+Half the power is about
+three decibels down.
+
+20
+00:01:15.779 --> 00:01:18.330
+On the original graph those crossings sit
+
+21
+00:01:18.370 --> 00:01:21.628
+roughly fifteen degrees
+either side of centre.
+
+22
+00:01:21.678 --> 00:01:26.275
+Subtract the left angle from the
+right to get about thirty degrees.
+
+23
+00:01:26.325 --> 00:01:29.583
+For first null width,
+follow the main lobe down
+
+24
+00:01:29.623 --> 00:01:33.481
+to its nearest minima around
+minus and plus forty.
+
+25
+00:01:33.531 --> 00:01:36.199
+Their separation is eighty degrees.
+
+26
+00:01:36.249 --> 00:01:38.882
+Ignore deeper nulls farther out.
+
+27
+00:01:40.570 --> 00:01:46.327
+Directivity asks how strongly the antenna
+concentrates a fixed radiated power.
+
+28
+00:01:46.377 --> 00:01:51.609
+Compare its peak power density with a
+uniform radiator at the same radius.
+
+29
+00:01:51.659 --> 00:01:56.370
+Divide the pattern by its maximum,
+then integrate over the sphere.
+
+30
+00:01:56.420 --> 00:02:01.397
+A narrow ring close to the pole has
+less area than a ring at the equator.
+
+31
+00:02:01.447 --> 00:02:05.786
+That explains the extra sine of
+the polar angle in the integral.
+
+32
+00:02:05.836 --> 00:02:08.798
+Here nothing changes with
+azimuth, so the full
+
+33
+00:02:08.838 --> 00:02:12.126
+turn cancels and leaves
+two in the numerator.
+
+34
+00:02:12.176 --> 00:02:16.284
+A constant pattern integrates
+to two, giving unity.
+
+35
+00:02:16.334 --> 00:02:22.206
+For the green sine squared pattern we
+integrate sine cubed, getting four thirds.
+
+36
+00:02:22.256 --> 00:02:25.881
+Two divided by four thirds
+gives one and a half.
+
+37
+00:02:27.561 --> 00:02:31.180
+Try the darker blue pattern
+before looking at the result.
+
+38
+00:02:31.230 --> 00:02:35.895
+Suppose the problem gives power
+density proportional to sine cubed.
+
+39
+00:02:35.945 --> 00:02:39.824
+Squaring again would accidentally
+solve a different problem.
+
+40
+00:02:39.874 --> 00:02:45.425
+Include the area factor and integrate
+sine to the fourth from zero to pi.
+
+41
+00:02:45.475 --> 00:02:50.480
+The identity shown here separates
+a constant term from two cosines.
+
+42
+00:02:50.530 --> 00:02:53.153
+Each cosine integrates to zero across the
+
+43
+00:02:53.193 --> 00:02:57.114
+interval because it completes
+a whole number of cycles.
+
+44
+00:02:57.164 --> 00:03:00.232
+The constant leaves three pi over eight.
+
+45
+00:03:00.282 --> 00:03:08.434
+Divide two by that value and
+obtain about 1.698, or 2.30 dBi.
+
+46
+00:03:08.484 --> 00:03:10.090
+Compare the curves.
+
+47
+00:03:10.140 --> 00:03:13.420
+The peak stays at one while
+the blue curve covers
+
+48
+00:03:13.460 --> 00:03:17.468
+less area, so its directivity
+should indeed be higher.
+
+49
+00:03:19.136 --> 00:03:22.728
+Directivity compares
+equal radiated powers.
+
+50
+00:03:22.778 --> 00:03:27.804
+Gain instead accounts for how much
+input power survives antenna loss.
+
+51
+00:03:27.854 --> 00:03:32.510
+Multiply directivity by
+efficiency, using linear values.
+
+52
+00:03:32.560 --> 00:03:36.100
+A receiving antenna turns
+that gain into an effective
+
+53
+00:03:36.140 --> 00:03:40.679
+collecting area through wavelength
+squared divided by four pi.
+
+54
+00:03:40.729 --> 00:03:43.763
+For example, a linear
+gain of six at half a
+
+55
+00:03:43.803 --> 00:03:48.944
+metre wavelength gives
+about 0.119 square metres.
+
+56
+00:03:48.994 --> 00:03:52.291
+Multiply incident watts
+per square metre by this
+
+57
+00:03:52.331 --> 00:03:56.436
+area to find available watts
+for aligned polarisation.
+
+58
+00:03:56.486 --> 00:03:59.189
+Now rotate one linear antenna.
+
+59
+00:03:59.239 --> 00:04:04.367
+Field projection gives a cosine,
+so power falls as cosine squared.
+
+60
+00:04:04.417 --> 00:04:07.432
+At forty five degrees half remains.
+
+61
+00:04:07.482 --> 00:04:10.985
+Crossed linear axes
+ideally receive nothing.
+
+62
+00:04:11.035 --> 00:04:15.514
+A circular wave into a linear
+antenna always loses half.
+
+63
+00:04:17.198 --> 00:04:25.693
+Design a voice antenna for the band
+from 118 to 136.975 megahertz.
+
+64
+00:04:25.743 --> 00:04:28.770
+Start at the arithmetic
+centre because the problem
+
+65
+00:04:28.810 --> 00:04:32.288
+asks for one representative
+length across the band.
+
+66
+00:04:32.338 --> 00:04:39.080
+Adding the two limits and
+halving gives about 127.49 MHz.
+
+67
+00:04:39.130 --> 00:04:41.246
+Divide the speed of light by that
+
+68
+00:04:41.286 --> 00:04:45.751
+frequency to get a
+wavelength near 2.35 metres.
+
+69
+00:04:45.801 --> 00:04:48.574
+The blue dipole spans half a wavelength in
+
+70
+00:04:48.614 --> 00:04:52.044
+total, so each arm takes
+a quarter wavelength.
+
+71
+00:04:52.094 --> 00:04:55.688
+Now replace the lower arm
+by a conducting plane.
+
+72
+00:04:55.738 --> 00:05:00.301
+The image current supplies the missing
+half of the field above the plane.
+
+73
+00:05:00.351 --> 00:05:06.506
+The orange monopole therefore needs
+only 0.588 metres of real metal.
+
+74
+00:05:08.178 --> 00:05:12.240
+Keep the same three ohms of
+loss for each separate design.
+
+75
+00:05:12.290 --> 00:05:15.943
+The half-wave table
+gives 73 ohms radiation
+
+76
+00:05:15.983 --> 00:05:20.641
+resistance and positive
+reactance of 42.5 ohms.
+
+77
+00:05:20.691 --> 00:05:22.940
+Add the loss to the real part.
+
+78
+00:05:22.990 --> 00:05:25.723
+The quarter-wave table
+halves the radiation
+
+79
+00:05:25.763 --> 00:05:29.852
+resistance and reactance before
+we add its own three ohms.
+
+80
+00:05:29.902 --> 00:05:36.110
+That leaves 39.5 plus an
+imaginary 21.25 ohms.
+
+81
+00:05:36.160 --> 00:05:40.865
+Use the tabulated reactance until
+a tuning network is introduced.
+
+82
+00:05:40.915 --> 00:05:46.156
+For gain, add ten log of efficiency
+to the directivity in decibels.
+
+83
+00:05:46.206 --> 00:05:50.358
+The dipole falls to 1.99 dBi.
+
+84
+00:05:50.408 --> 00:05:54.672
+The monopole concentrates
+radiation into one hemisphere,
+
+85
+00:05:54.712 --> 00:06:02.056
+giving 5.16 dBi directivity
+and 4.82 dBi gain after loss.
+
+86
+00:06:03.724 --> 00:06:06.753
+A Yagi radiates towards its directors.
+
+87
+00:06:06.803 --> 00:06:09.496
+Only the folded dipole is driven.
+
+88
+00:06:09.546 --> 00:06:12.616
+The longer reflector sits
+behind it, and one or
+
+89
+00:06:12.656 --> 00:06:16.116
+more shorter directors
+shape the forward field.
+
+90
+00:06:16.166 --> 00:06:21.874
+The first exercise specifies 9.2
+decibels relative to a dipole.
+
+91
+00:06:21.924 --> 00:06:25.226
+Read the row marked dBd,
+which puts you in the
+
+92
+00:06:25.266 --> 00:06:29.307
+column with a boom eight
+tenths of a wavelength long.
+
+93
+00:06:29.357 --> 00:06:33.470
+At 100 MHz each wavelength
+is three metres.
+
+94
+00:06:33.520 --> 00:06:37.358
+Multiply every coefficient
+in that column by three.
+
+95
+00:06:37.408 --> 00:06:39.464
+The five lengths shown include the
+
+96
+00:06:39.504 --> 00:06:44.106
+approximate 0.47 coefficient
+for the folded element.
+
+97
+00:06:44.156 --> 00:06:47.792
+Count four gaps, each a
+fifth of a wavelength.
+
+98
+00:06:47.842 --> 00:06:52.743
+Four times 0.6 gives a boom of 2.4 metres.
+
+99
+00:06:54.433 --> 00:06:57.132
+Now read the second question carefully.
+
+100
+00:06:57.182 --> 00:07:02.174
+The number is still 9.2, but
+the reference is isotropic.
+
+101
+00:07:02.224 --> 00:07:07.204
+Locate the row marked dBi and
+move to the first column.
+
+102
+00:07:07.254 --> 00:07:13.169
+It shows a much shorter boom with just one
+director, exactly the sketch on screen.
+
+103
+00:07:13.219 --> 00:07:20.915
+Divide 300 by 470 to get wavelength in
+metres when the frequency is in megahertz.
+
+104
+00:07:20.965 --> 00:07:25.714
+Scale the three lengths by 0.6383 metres.
+
+105
+00:07:25.764 --> 00:07:29.092
+This gives a reflector of about 308
+
+106
+00:07:29.132 --> 00:07:35.115
+millimetres, a driven element
+of 300 and a director of 282.
+
+107
+00:07:35.165 --> 00:07:37.992
+There are two gaps of a fifth wavelength.
+
+108
+00:07:38.042 --> 00:07:43.083
+Their sum gives a boom of
+roughly 255 millimetres.
+
+109
+00:07:43.133 --> 00:07:46.528
+Keep unrounded values until the final sum.
+
+110
+00:07:48.214 --> 00:07:50.550
+A different design is needed when one
+
+111
+00:07:50.590 --> 00:07:54.343
+installation must cover
+widely separated frequencies.
+
+112
+00:07:54.393 --> 00:07:58.871
+In a log-periodic array every
+dipole connects to the feed.
+
+113
+00:07:58.921 --> 00:08:03.891
+As frequency increases, progressively
+shorter elements become useful.
+
+114
+00:08:03.941 --> 00:08:07.373
+Read the row for 7.5 dBi.
+
+115
+00:08:07.423 --> 00:08:14.902
+The scaling factor is 0.824 and
+the spacing factor is 0.146.
+
+116
+00:08:14.952 --> 00:08:18.466
+Each step multiplies length
+by the scale factor.
+
+117
+00:08:18.516 --> 00:08:21.750
+Starting with one element,
+the number of steps needed
+
+118
+00:08:21.790 --> 00:08:25.477
+follows from taking logarithms
+of the frequency ratio.
+
+119
+00:08:25.527 --> 00:08:30.069
+Both logarithms here are negative,
+which gives a positive count.
+
+120
+00:08:30.119 --> 00:08:35.324
+The expression returns about 6.85
+including the first element.
+
+121
+00:08:35.374 --> 00:08:39.864
+Round upwards to seven so the
+last element reaches far enough.
+
+122
+00:08:41.548 --> 00:08:43.866
+Here the length convention matters.
+
+123
+00:08:43.916 --> 00:08:47.032
+Page thirty explicitly
+labels the first length as
+
+124
+00:08:47.072 --> 00:08:50.514
+the speed of light divided
+by minimum frequency.
+
+125
+00:08:50.564 --> 00:08:54.828
+Use that printed parameter and state
+the convention on your answer.
+
+126
+00:08:54.878 --> 00:08:58.453
+It starts at 2.778 metres.
+
+127
+00:08:58.503 --> 00:09:04.870
+Multiply by 0.824 repeatedly to
+generate the seven values on the right.
+
+128
+00:09:04.920 --> 00:09:10.590
+To find the spacing, use twice the spacing
+factor times the corresponding length.
+
+129
+00:09:10.640 --> 00:09:14.336
+Index each gap by the
+longer element next to it.
+
+130
+00:09:14.386 --> 00:09:18.698
+The first gap is about 0.811 metres, the
+
+131
+00:09:18.738 --> 00:09:25.357
+second about 0.668 and
+the last about 0.308.
+
+132
+00:09:25.407 --> 00:09:29.672
+The six gaps total 3.166 metres.
+
+133
+00:09:29.722 --> 00:09:33.430
+A seventh gap would extend
+past the final element.
+
+134
+00:09:35.116 --> 00:09:38.925
+A horn at the focus illuminates
+a curved reflector.
+
+135
+00:09:38.975 --> 00:09:41.377
+The reflected rays leave approximately
+
+136
+00:09:41.417 --> 00:09:44.724
+parallel, which helps
+explain the narrow beam.
+
+137
+00:09:44.774 --> 00:09:48.816
+At ten gigahertz the wavelength
+is three centimetres.
+
+138
+00:09:48.866 --> 00:09:52.625
+Express the one metre
+diameter in the same units.
+
+139
+00:09:52.675 --> 00:09:55.275
+Gain is aperture efficiency times the
+
+140
+00:09:55.315 --> 00:09:58.805
+square of pi times
+diameter over wavelength.
+
+141
+00:09:58.855 --> 00:10:06.361
+Insert 55 percent as 0.55 and obtain a
+linear gain of roughly six thousand.
+
+142
+00:10:06.411 --> 00:10:10.280
+Ten log gives 37.8 dBi.
+
+143
+00:10:10.330 --> 00:10:13.342
+Estimate the full
+half-power width in degrees
+
+144
+00:10:13.382 --> 00:10:16.784
+using seventy times
+wavelength over diameter.
+
+145
+00:10:16.834 --> 00:10:19.486
+That gives 2.1 degrees.
+
+146
+00:10:19.536 --> 00:10:22.214
+In a reverse problem,
+divide seventy by the
+
+147
+00:10:22.254 --> 00:10:26.335
+measured full width to recover
+the diameter in wavelengths.
+
+148
+00:10:28.021 --> 00:10:29.903
+A radio altimeter needs a flat
+
+149
+00:10:29.943 --> 00:10:33.176
+installation looking
+down towards the ground.
+
+150
+00:10:33.226 --> 00:10:38.319
+A patch is a thin metal radiator over
+a dielectric and a ground plane.
+
+151
+00:10:38.369 --> 00:10:41.484
+The fields at its edges
+extend into air, so the
+
+152
+00:10:41.524 --> 00:10:46.171
+effective permittivity lies between
+one and the substrate value.
+
+153
+00:10:46.221 --> 00:10:51.572
+Start with the free-space
+wavelength of 69.77 millimetres.
+
+154
+00:10:51.622 --> 00:10:54.183
+For the initial width multiply half that
+
+155
+00:10:54.223 --> 00:10:58.735
+wavelength by the square
+root of two divided by 5.5.
+
+156
+00:10:58.785 --> 00:11:02.487
+This gives 21.04 millimetres.
+
+157
+00:11:02.537 --> 00:11:05.640
+Now the thickness to width ratio is known.
+
+158
+00:11:05.690 --> 00:11:11.478
+Put 1.6 millimetres and that width into
+the effective permittivity expression.
+
+159
+00:11:11.528 --> 00:11:18.493
+The result is 4.015, slightly
+below the substrate value of 4.5.
+
+160
+00:11:20.169 --> 00:11:23.260
+Follow the dashed edges
+on the patch sketch.
+
+161
+00:11:23.310 --> 00:11:27.884
+The resonant electrical path reaches
+beyond the metal at each end.
+
+162
+00:11:27.934 --> 00:11:32.122
+The course formula estimates
+the extra length of one end.
+
+163
+00:11:32.172 --> 00:11:37.265
+First divide width by
+thickness, giving about 13.15.
+
+164
+00:11:37.315 --> 00:11:41.968
+Insert this ratio and the effective
+permittivity into the correction.
+
+165
+00:11:42.018 --> 00:11:48.658
+Multiplying by the substrate thickness
+gives 0.728 millimetres for each edge.
+
+166
+00:11:48.708 --> 00:11:51.402
+Now take half the
+free-space wavelength and
+
+167
+00:11:51.442 --> 00:11:55.099
+divide by the square root
+of effective permittivity.
+
+168
+00:11:55.149 --> 00:11:59.651
+This is about 17.41 millimetres
+of effective length.
+
+169
+00:11:59.701 --> 00:12:02.294
+Subtract two edge extensions.
+
+170
+00:12:02.344 --> 00:12:07.134
+The physical patch is about
+15.95 millimetres long.
+
+171
+00:12:07.184 --> 00:12:11.490
+If your metal is longer than the
+electrical path, check the sign.
+
+172
+00:12:13.184 --> 00:12:17.636
+A patch design question can continue
+after the dimensions are known.
+
+173
+00:12:17.686 --> 00:12:20.321
+Substitute the ratio of physical length to
+
+174
+00:12:20.361 --> 00:12:23.642
+width into the input
+resistance approximation.
+
+175
+00:12:23.692 --> 00:12:26.285
+Use the material permittivity here.
+
+176
+00:12:26.335 --> 00:12:32.497
+That gives about 299 ohms, so a
+fifty ohm feed needs matching.
+
+177
+00:12:32.547 --> 00:12:37.375
+For bandwidth, keep every length in
+millimetres so the units cancel.
+
+178
+00:12:37.425 --> 00:12:44.356
+The result is 0.01134,
+which means 1.13 percent.
+
+179
+00:12:44.406 --> 00:12:50.234
+Multiply by 4.3 gigahertz to
+obtain roughly 49 megahertz.
+
+180
+00:12:50.284 --> 00:12:52.908
+Finally compare width with wavelength.
+
+181
+00:12:52.958 --> 00:12:56.415
+Their ratio is about 0.30.
+
+182
+00:12:56.465 --> 00:12:59.956
+The slide only supplies
+two limiting cases.
+
+183
+00:13:00.006 --> 00:13:03.876
+Its smaller-width estimate
+gives 8.2 dBi, and
+
+184
+00:13:03.916 --> 00:13:07.381
+you should identify that
+result as approximate.
+
+185
+00:13:09.055 --> 00:13:12.345
+Finish by placing the
+antennas on an aircraft.
+
+186
+00:13:12.395 --> 00:13:15.220
+Start with the direction
+of the useful signal.
+
+187
+00:13:15.270 --> 00:13:18.498
+Satellite navigation needs sky visibility.
+
+188
+00:13:18.548 --> 00:13:21.271
+Weather sensing needs
+a forward pencil beam,
+
+189
+00:13:21.311 --> 00:13:24.550
+which a dish or an array
+of slots can provide.
+
+190
+00:13:24.600 --> 00:13:29.278
+A slot has a dipole-like pattern
+with the polarisation rotated.
+
+191
+00:13:29.328 --> 00:13:34.779
+An array can shape or steer that beam,
+at the cost of a more complex feed.
+
+192
+00:13:34.829 --> 00:13:38.802
+Terrain clearance needs a
+clear path below the fuselage.
+
+193
+00:13:38.852 --> 00:13:42.032
+Voice blades need broad azimuth coverage.
+
+194
+00:13:42.082 --> 00:13:46.926
+Wings, engines and the conducting
+skin can change all these patterns.
+
+195
+00:13:46.976 --> 00:13:49.849
+When a reflected wave
+meets a direct wave, the
+
+196
+00:13:49.889 --> 00:13:53.977
+relative phase determines whether
+they reinforce or cancel.
+
+197
+00:13:54.027 --> 00:13:56.041
+Check the installed pattern.

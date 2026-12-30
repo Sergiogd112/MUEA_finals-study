@@ -1,0 +1,1007 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.912
+Most off-design iterations
+start at the exhaust
+
+2
+00:00:03.952 --> 00:00:08.483
+nozzle, so always begin by
+asking what the problem imposes.
+
+3
+00:00:08.533 --> 00:00:12.843
+Watch the four nozzle unknowns
+appear: exit Mach number,
+
+4
+00:00:12.883 --> 00:00:17.584
+exit static pressure, throat
+Mach number, and exit area.
+
+5
+00:00:17.634 --> 00:00:22.926
+Continuity and isentropic expansion
+leave exactly one of them free.
+
+6
+00:00:22.976 --> 00:00:26.662
+First, if exit area is fixed,
+geometry and continuity
+
+7
+00:00:26.702 --> 00:00:30.247
+dictate the exit Mach number,
+while static pressure
+
+8
+00:00:30.287 --> 00:00:34.363
+becomes a result that generally
+differs from ambient.
+
+9
+00:00:34.413 --> 00:00:39.112
+Second, if the exit area is variable
+and a nozzle pressure setting
+
+10
+00:00:39.152 --> 00:00:43.923
+is prescribed, usually matched to
+ambient, that pressure fixes exit
+
+11
+00:00:43.963 --> 00:00:49.123
+Mach number while the actuator moves
+exit area to match continuity.
+
+12
+00:00:49.173 --> 00:00:54.130
+Finally look at the last line in
+blue, stating two physical laws that
+
+13
+00:00:54.170 --> 00:00:58.837
+never bend: any subsonic exit
+always discharges at ambient static
+
+14
+00:00:58.877 --> 00:01:05.093
+pressure, and a purely convergent nozzle
+can never accelerate flow past Mach 1.
+
+15
+00:01:06.765 --> 00:01:10.595
+Watch a fixed-area convergent
+nozzle as the available
+
+16
+00:01:10.635 --> 00:01:15.511
+nozzle pressure ratio slowly
+drops from 3 down toward 1.
+
+17
+00:01:15.561 --> 00:01:21.017
+At a pressure ratio of 3, the exit is
+choked at Mach 1 while exit static
+
+18
+00:01:21.057 --> 00:01:26.692
+pressure sits comfortably above ambient,
+creating positive pressure thrust.
+
+19
+00:01:26.742 --> 00:01:31.740
+As available pressure ratio falls toward
+the critical threshold, exit Mach
+
+20
+00:01:31.780 --> 00:01:37.510
+remains pinned at 1 while exit static
+pressure drops linearly toward ambient.
+
+21
+00:01:37.560 --> 00:01:40.828
+Watch the dot reach the
+critical pressure ratio
+
+22
+00:01:40.868 --> 00:01:47.061
+of 1.83 for hot gas with
+specific heat ratio 1.30.
+
+23
+00:01:47.111 --> 00:01:51.638
+At this exact point the sonic
+exit matches ambient pressure.
+
+24
+00:01:51.688 --> 00:01:58.452
+Drop below 1.83 and the physics switches
+branch immediately: exit static pressure
+
+25
+00:01:58.492 --> 00:02:04.536
+locks at ambient, and the exit Mach number
+falls smoothly into the subsonic range.
+
+26
+00:02:04.586 --> 00:02:07.248
+Notice what that falling orange Mach curve
+
+27
+00:02:07.288 --> 00:02:10.405
+means for flow per unit
+area at the throat.
+
+28
+00:02:10.455 --> 00:02:14.467
+Because throat capacity shrinks
+once Mach drops below 1, the
+
+29
+00:02:14.507 --> 00:02:19.759
+upstream turbine will feel the back-
+pressure change and must be rematched.
+
+30
+00:02:21.431 --> 00:02:25.773
+Let us test two convergent hot
+nozzles with specific heat ratio
+
+31
+00:02:25.813 --> 00:02:31.588
+1.30 so the choking branch check
+becomes completely automatic.
+
+32
+00:02:31.638 --> 00:02:38.213
+First compute the critical pressure
+ratio for hot gas, which equals 1.832.
+
+33
+00:02:38.263 --> 00:02:43.448
+Never confuse this with the
+cold-air value of 1.893.
+
+34
+00:02:43.498 --> 00:02:48.721
+In the first case, nozzle total
+pressure is 240 kilopascals
+
+35
+00:02:48.761 --> 00:02:54.784
+against 100 kilopascals ambient,
+giving a pressure ratio of 2.4.
+
+36
+00:02:54.834 --> 00:03:02.669
+Since 2.4 exceeds 1.832, the exit stays
+sonic at Mach 1 and exit static pressure
+
+37
+00:03:02.709 --> 00:03:13.025
+equals 240 divided by 1.832, leaving 131
+kilopascals and positive pressure thrust.
+
+38
+00:03:13.075 --> 00:03:21.354
+In the second case, the available pressure
+ratio is only 1.5, which lies below 1.832.
+
+39
+00:03:21.404 --> 00:03:25.874
+The nozzle unchokes, exit static
+pressure equals ambient, and
+
+40
+00:03:25.914 --> 00:03:33.584
+inverting the isentropic relation yields
+a subsonic exit Mach number of 0.809.
+
+41
+00:03:35.266 --> 00:03:39.532
+Now watch a convergent-divergent
+nozzle with a fixed sonic throat
+
+42
+00:03:39.572 --> 00:03:44.360
+and a variable exit controlled to
+stay matched to ambient pressure.
+
+43
+00:03:44.410 --> 00:03:47.154
+At design, the supersonic exit sits at
+
+44
+00:03:47.194 --> 00:03:51.719
+Mach 1.8 with exit
+pressure equal to ambient.
+
+45
+00:03:51.769 --> 00:03:55.794
+As available pressure ratio
+falls, watch the exit flaps
+
+46
+00:03:55.834 --> 00:04:00.987
+close inward so exit area shrinks
+while the throat remains sonic.
+
+47
+00:04:01.037 --> 00:04:04.317
+As long as the exit stays
+supersonic, the throat
+
+48
+00:04:04.357 --> 00:04:08.303
+never feels the change and
+the turbine stays locked.
+
+49
+00:04:08.353 --> 00:04:14.061
+Keep lowering pressure ratio until
+exit Mach drops all the way down to 1.
+
+50
+00:04:14.111 --> 00:04:17.663
+At the critical ratio, the
+exit closes flush with the
+
+51
+00:04:17.703 --> 00:04:21.984
+throat area and the divergent
+section vanishes completely.
+
+52
+00:04:22.034 --> 00:04:26.574
+Drop any further and the supersonic
+matched assumption fails.
+
+53
+00:04:26.624 --> 00:04:31.855
+In the course model, the controller holds
+the exit closed at the throat, drops the
+
+54
+00:04:31.895 --> 00:04:37.580
+divergent pressure loss, and re-solves the
+nozzle as an unchoked convergent nozzle.
+
+55
+00:04:39.264 --> 00:04:43.795
+Let us check the numbers on a
+matched convergent-divergent nozzle
+
+56
+00:04:43.835 --> 00:04:51.288
+designed for exit Mach 1.80 in hot
+gas with specific heat ratio 1.30.
+
+57
+00:04:51.338 --> 00:04:54.605
+First test an available
+pressure ratio of 3:
+
+58
+00:04:54.645 --> 00:04:57.982
+inverting the isentropic
+ratio gives an exit Mach
+
+59
+00:04:58.022 --> 00:05:04.574
+number of 1.387, which is above 1
+and validates the choked throat.
+
+60
+00:05:04.624 --> 00:05:08.007
+Next take the ratio of the
+design flow parameter at
+
+61
+00:05:08.047 --> 00:05:14.304
+Mach 1.80 to the new flow
+parameter at Mach 1.387.
+
+62
+00:05:14.354 --> 00:05:21.213
+That ratio sets the required exit
+area to 0.751 of its design value.
+
+63
+00:05:21.263 --> 00:05:25.024
+Now try a lower pressure ratio of 1.5.
+
+64
+00:05:25.074 --> 00:05:30.883
+The same formula produces Mach
+0.809, which is not supersonic;
+
+65
+00:05:30.923 --> 00:05:35.394
+reject the variable-exit branch
+immediately, retract the exit to
+
+66
+00:05:35.434 --> 00:05:40.788
+the throat with convergent recovery,
+and retest as a convergent nozzle.
+
+67
+00:05:42.474 --> 00:05:45.517
+Watch what happens when
+a convergent-divergent
+
+68
+00:05:45.557 --> 00:05:49.324
+nozzle has both its throat
+and its exit area fixed.
+
+69
+00:05:49.374 --> 00:05:53.400
+As long as the throat stays
+choked, fixed area ratio locks
+
+70
+00:05:53.440 --> 00:05:58.837
+the exit Mach number permanently
+at its design value of 1.8.
+
+71
+00:05:58.887 --> 00:06:03.907
+At high pressure ratio, exit static
+pressure rises above ambient.
+
+72
+00:06:03.957 --> 00:06:06.354
+The nozzle is underexpanded and adds
+
+73
+00:06:06.394 --> 00:06:09.857
+positive pressure thrust
+to the momentum term.
+
+74
+00:06:09.907 --> 00:06:12.906
+At one single pressure
+ratio, exit pressure
+
+75
+00:06:12.946 --> 00:06:16.900
+equals ambient and the
+nozzle is perfectly matched.
+
+76
+00:06:16.950 --> 00:06:22.007
+Drop pressure ratio lower and exit
+pressure falls below ambient, creating
+
+77
+00:06:22.047 --> 00:06:27.704
+overexpansion and negative pressure
+thrust that subtracts from total thrust.
+
+78
+00:06:27.754 --> 00:06:30.888
+Keep dropping toward the
+lower choking threshold
+
+79
+00:06:30.928 --> 00:06:35.245
+computed from the subsonic Mach
+root of the same area ratio.
+
+80
+00:06:35.295 --> 00:06:38.572
+Between matched and that
+threshold, real nozzles
+
+81
+00:06:38.612 --> 00:06:42.235
+develop internal shocks
+outside the course model, and
+
+82
+00:06:42.275 --> 00:06:46.494
+below it the entire nozzle
+goes subsonic like a venturi.
+
+83
+00:06:48.180 --> 00:06:51.170
+Put the entire nozzle
+decision tree onto one
+
+84
+00:06:51.210 --> 00:06:54.935
+mental page before starting
+any exam calculation.
+
+85
+00:06:54.985 --> 00:06:57.433
+First identify the geometry: purely
+
+86
+00:06:57.473 --> 00:07:00.278
+convergent, or convergent-divergent, and
+
+87
+00:07:00.318 --> 00:07:04.721
+note whether exit area or
+pressure setting is prescribed.
+
+88
+00:07:04.771 --> 00:07:09.604
+If the nozzle is fixed convergent,
+compare available pressure ratio
+
+89
+00:07:09.644 --> 00:07:15.523
+against the critical ratio to pick
+choked Mach 1 or subsonic ambient exit.
+
+90
+00:07:15.573 --> 00:07:20.000
+If it is convergent-divergent with
+a prescribed pressure setting,
+
+91
+00:07:20.040 --> 00:07:24.741
+solve exit Mach and verify it stays
+above 1; if not, retract to the
+
+92
+00:07:24.781 --> 00:07:29.736
+throat with convergent recovery and
+re-enter the convergent branch.
+
+93
+00:07:29.786 --> 00:07:34.131
+If it is convergent-divergent
+with a fixed exit area, compare
+
+94
+00:07:34.171 --> 00:07:38.445
+available pressure ratio against
+the subsonic-root threshold
+
+95
+00:07:38.485 --> 00:07:43.221
+for choked supersonic operation
+versus subsonic venturi flow.
+
+96
+00:07:43.271 --> 00:07:46.485
+Finally ask the decisive
+coupling question: did
+
+97
+00:07:46.525 --> 00:07:50.545
+throat Mach number or throat
+area change from design?
+
+98
+00:07:50.595 --> 00:07:55.856
+If either changed, rematch the last
+turbine and loop back to the compressor.
+
+99
+00:07:57.528 --> 00:08:00.747
+Watch the turbine chart show
+exactly how an unchoked
+
+100
+00:08:00.787 --> 00:08:04.459
+nozzle throat feeds back
+into the rest of the engine.
+
+101
+00:08:04.509 --> 00:08:07.612
+Start at the hollow design
+crossing where the choked
+
+102
+00:08:07.652 --> 00:08:11.810
+throat holds turbine temperature
+and pressure ratios at design.
+
+103
+00:08:11.860 --> 00:08:18.345
+Now let the throat unchoke down to
+Mach 0.70 at fixed throat area.
+
+104
+00:08:18.395 --> 00:08:21.458
+The flow parameter falls
+below its sonic peak,
+
+105
+00:08:21.498 --> 00:08:25.626
+tilting the turbine continuity
+line upward on the chart.
+
+106
+00:08:25.676 --> 00:08:29.165
+Watch the new intersection
+slide up and to the right
+
+107
+00:08:29.205 --> 00:08:32.761
+along the efficiency curve:
+turbine temperature ratio
+
+108
+00:08:32.801 --> 00:08:37.834
+rises closer to 1, meaning the
+turbine drop factor falls below 1.
+
+109
+00:08:37.884 --> 00:08:41.958
+Because a higher temperature
+ratio means a smaller drop across
+
+110
+00:08:41.998 --> 00:08:45.872
+the turbine, the turbine delivers
+less work per kilogram of
+
+111
+00:08:45.912 --> 00:08:50.774
+gas, forcing the compressor pressure
+ratio to fall on the next pass.
+
+112
+00:08:52.456 --> 00:08:55.755
+Here is the seven-step
+procedure for a single-spool
+
+113
+00:08:55.795 --> 00:08:59.942
+turbojet off design, which
+every later engine builds upon.
+
+114
+00:08:59.992 --> 00:09:03.662
+Step one: solve the freestream
+and inlet to get total
+
+115
+00:09:03.702 --> 00:09:08.462
+temperature, total pressure, and
+the normalised throttle ratio.
+
+116
+00:09:08.512 --> 00:09:12.304
+Step two: initialise the turbine
+temperature and pressure
+
+117
+00:09:12.344 --> 00:09:16.997
+ratios at their design values,
+assuming the throat stays choked.
+
+118
+00:09:17.047 --> 00:09:20.846
+Step three: solve the compressor
+from the work balance or
+
+119
+00:09:20.886 --> 00:09:25.612
+supplied map to obtain pressure
+ratio and exit total temperature.
+
+120
+00:09:25.662 --> 00:09:29.161
+Step four: solve the burner
+energy balance for the
+
+121
+00:09:29.201 --> 00:09:33.231
+fuel-to-air ratio and
+combustor exit total pressure.
+
+122
+00:09:33.281 --> 00:09:38.352
+Step five: expand through the turbine
+into the nozzle, compute available
+
+123
+00:09:38.392 --> 00:09:44.066
+pressure ratio, and run the choking
+check for throat and exit Mach numbers.
+
+124
+00:09:44.116 --> 00:09:48.882
+Step six: if throat Mach or throat
+area changed from design, solve
+
+125
+00:09:48.922 --> 00:09:53.688
+the capacity equation for new
+turbine ratios and loop back to step
+
+126
+00:09:53.728 --> 00:10:00.559
+three until turbine temperature
+ratio changes by less than 0.0001.
+
+127
+00:10:00.609 --> 00:10:05.585
+Step seven: once converged, compute
+physical air mass flow, shaft
+
+128
+00:10:05.625 --> 00:10:10.991
+speed ratio, thrust, specific fuel
+consumption, and efficiencies.
+
+129
+00:10:12.655 --> 00:10:17.286
+Let us work a full descent calculation
+on our reference single-spool
+
+130
+00:10:17.326 --> 00:10:24.202
+turbojet from design pressure ratio 10
+and firing temperature 1600 kelvin.
+
+131
+00:10:24.252 --> 00:10:29.577
+Start with the new inlet at
+270 kelvin, 50 kilopascals,
+
+132
+00:10:29.617 --> 00:10:35.424
+ambient 38 kilopascals, flight
+speed 210 metres per second,
+
+133
+00:10:35.464 --> 00:10:42.487
+and firing temperature 1512 kelvin,
+with a matched variable exit.
+
+134
+00:10:42.537 --> 00:10:45.308
+First compute the
+normalised firing-to-inlet
+
+135
+00:10:45.348 --> 00:10:55.348
+temperature ratio by dividing
+1512 over 270 by 1600 over 250.
+
+136
+00:10:55.398 --> 00:10:59.064
+That gives exactly 0.875.
+
+137
+00:10:59.114 --> 00:11:02.317
+Assuming design turbine
+ratios on the first pass,
+
+138
+00:11:02.357 --> 00:11:08.134
+substitute 0.875 into the
+compressor operating line formula.
+
+139
+00:11:08.184 --> 00:11:13.869
+Compressor pressure ratio
+drops from 10 down to 8.045.
+
+140
+00:11:13.919 --> 00:11:17.656
+Next apply the compressor
+efficiency of 0.85
+
+141
+00:11:17.696 --> 00:11:22.258
+to that pressure ratio
+starting from 270 kelvin.
+
+142
+00:11:22.308 --> 00:11:28.490
+Compressor exit total temperature
+reaches 528.7 kelvin.
+
+143
+00:11:28.540 --> 00:11:34.653
+Finally evaluate the burner
+energy balance between 528.7
+
+144
+00:11:34.693 --> 00:11:43.204
+kelvin and 1512 kelvin, giving
+a fuel-to-air ratio of 0.03316.
+
+145
+00:11:44.878 --> 00:11:50.642
+Continuing the descent calculation into
+the turbine and nozzle, we keep the design
+
+146
+00:11:50.682 --> 00:12:00.941
+turbine ratios on this pass: temperature
+ratio 0.86528 and pressure ratio 0.495266.
+
+147
+00:12:00.991 --> 00:12:06.672
+Multiplying through the turbine and
+nozzle pressure recovery of 0.98 gives a
+
+148
+00:12:06.712 --> 00:12:16.165
+nozzle total pressure of 187.4 kilopascals
+and a total temperature of 1308 kelvin.
+
+149
+00:12:16.215 --> 00:12:21.407
+Now run the crucial choking check
+against ambient 38 kilopascals.
+
+150
+00:12:21.457 --> 00:12:27.946
+Inverting the pressure ratio
+of 187.4 over 38 gives an
+
+151
+00:12:27.986 --> 00:12:33.009
+exit Mach number of 1.723,
+comfortably above 1, so the
+
+152
+00:12:33.049 --> 00:12:37.263
+choked throat assumption holds
+and no iteration is needed.
+
+153
+00:12:37.313 --> 00:12:43.729
+To stay matched at Mach 1.723, take
+the ratio of design flow parameter to
+
+154
+00:12:43.769 --> 00:12:50.645
+new flow parameter; the variable exit
+closes to 0.817 of its design area.
+
+155
+00:12:50.695 --> 00:12:59.466
+Converting total temperature 1308
+kelvin to static temperature 905.3
+
+156
+00:12:59.506 --> 00:13:07.152
+kelvin at Mach 1.723 gives a jet exit
+speed of 1001 metres per second.
+
+157
+00:13:08.816 --> 00:13:10.815
+Finish the descent calculation by
+
+158
+00:13:10.855 --> 00:13:14.480
+recovering physical mass
+flow and engine performance.
+
+159
+00:13:14.530 --> 00:13:18.683
+Scaling design air flow of 24
+kilograms per second by the
+
+160
+00:13:18.723 --> 00:13:22.242
+ratio of compressor exit total
+pressures and the inverse
+
+161
+00:13:22.282 --> 00:13:28.414
+square root of firing temperature
+gives 24.83 kilograms per second.
+
+162
+00:13:28.464 --> 00:13:36.309
+Plug that flow, the fuel fraction
+0.03316, the jet speed 1001 metres per
+
+163
+00:13:36.349 --> 00:13:43.156
+second, and flight speed 210 metres per
+second into the matched thrust formula.
+
+164
+00:13:43.206 --> 00:13:47.411
+Free thrust comes out
+to 20.47 kilonewtons.
+
+165
+00:13:47.461 --> 00:13:54.865
+Divide the physical fuel flow in
+milligrams per second by 20469 newtons
+
+166
+00:13:54.905 --> 00:14:01.129
+to obtain a specific fuel consumption
+of 40.2 milligrams per newton second.
+
+167
+00:14:01.179 --> 00:14:04.180
+Notice the physical lesson
+at the bottom: even
+
+168
+00:14:04.220 --> 00:14:07.420
+though compressor pressure
+ratio fell from 10 to
+
+169
+00:14:07.460 --> 00:14:11.850
+8.045, descending into
+denser air raised inlet
+
+170
+00:14:11.890 --> 00:14:15.289
+pressure from 40 to 50
+kilopascals, which more
+
+171
+00:14:15.329 --> 00:14:19.778
+than compensated and actually
+increased the physical air flow.
+
+172
+00:14:21.456 --> 00:14:25.956
+Now watch the very same turbojet
+run on the ground at low power,
+
+173
+00:14:25.996 --> 00:14:31.170
+where the choking test fails just
+like Exercise 5B scenario one.
+
+174
+00:14:31.220 --> 00:14:36.268
+Firing temperature drops to
+960 kelvin, 60 percent of
+
+175
+00:14:36.308 --> 00:14:41.815
+design, with inlet air at 300
+kelvin and 98 kilopascals.
+
+176
+00:14:41.865 --> 00:14:44.777
+Watch the first pass
+run with design turbine
+
+177
+00:14:44.817 --> 00:14:50.400
+ratios, pushing compressor
+pressure ratio down to 3.809.
+
+178
+00:14:50.450 --> 00:14:53.416
+At the nozzle, available pressure ratio is
+
+179
+00:14:53.456 --> 00:15:00.247
+only 1.739, giving a
+matched exit Mach of 0.953.
+
+180
+00:15:00.297 --> 00:15:04.733
+That fails the supersonic test red,
+so the controller retracts the
+
+181
+00:15:04.773 --> 00:15:10.685
+exit flush to the throat and switches
+to convergent recovery 0.99.
+
+182
+00:15:10.735 --> 00:15:16.227
+Now the unchoked convergent
+exit sits at Mach 0.962.
+
+183
+00:15:16.277 --> 00:15:20.479
+Applying the capacity equation
+raises turbine temperature ratio
+
+184
+00:15:20.519 --> 00:15:27.132
+slightly to 0.8655, and the arrow
+loops right back to the compressor.
+
+185
+00:15:27.182 --> 00:15:33.245
+Watch the next row recompute
+compressor ratio at 3.801 and
+
+186
+00:15:33.285 --> 00:15:41.206
+confirm exit Mach 0.962 with
+turbine change below 0.0001.
+
+187
+00:15:41.256 --> 00:15:47.403
+Once converged, the final line
+delivers 28.85 kilograms per second of
+
+188
+00:15:47.443 --> 00:15:55.511
+air, 14.73 kilonewtons of thrust, and
+34.45 milligrams per newton second.
+
+189
+00:15:57.199 --> 00:16:00.365
+Keep four costly exam
+traps in mind whenever
+
+190
+00:16:00.405 --> 00:16:04.034
+you solve a single-spool
+turbojet off design.
+
+191
+00:16:04.084 --> 00:16:07.115
+First, never assume your
+initial design turbine
+
+192
+00:16:07.155 --> 00:16:10.121
+guess stayed valid without
+checking the nozzle
+
+193
+00:16:10.161 --> 00:16:13.909
+choking condition explicitly
+at the end of the pass.
+
+194
+00:16:13.959 --> 00:16:17.247
+Second, if the nozzle
+unchokes and yields a new
+
+195
+00:16:17.287 --> 00:16:21.743
+turbine temperature ratio,
+never stop at the nozzle alone.
+
+196
+00:16:21.793 --> 00:16:24.698
+You must restart at the
+compressor so shaft work
+
+197
+00:16:24.738 --> 00:16:28.280
+and total pressure stay
+compatible across the cycle.
+
+198
+00:16:28.330 --> 00:16:31.819
+Third, whenever exit area
+is fixed or a convergent
+
+199
+00:16:31.859 --> 00:16:35.631
+nozzle is choked, never drop
+the pressure thrust term,
+
+200
+00:16:35.671 --> 00:16:40.115
+and keep its minus sign whenever
+the exit is overexpanded.
+
+201
+00:16:40.165 --> 00:16:43.847
+Fourth, read problem wording
+carefully: in the course
+
+202
+00:16:43.887 --> 00:16:48.132
+exercises, firing temperature
+reduced to 80 percent means
+
+203
+00:16:48.172 --> 00:16:54.211
+multiplying by a factor of 0.80,
+not subtracting 80 percent.

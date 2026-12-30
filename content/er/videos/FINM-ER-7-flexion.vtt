@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:06.056
+Ala, fuselaje y cola son vigas de
+pared delgada que trabajan a flexión.
+
+2
+00:00:06.106 --> 00:00:09.593
+Este vídeo da la tensión
+normal en cualquier sección,
+
+3
+00:00:09.633 --> 00:00:13.443
+simétrica o no, con el
+convenio de signos del curso.
+
+4
+00:00:15.129 --> 00:00:18.478
+Hipótesis de Euler-Bernoulli:
+las secciones planas
+
+5
+00:00:18.518 --> 00:00:21.938
+siguen planas y perpendiculares
+al eje deformado,
+
+6
+00:00:21.978 --> 00:00:25.788
+con pequeños desplazamientos
+y material elástico.
+
+7
+00:00:25.838 --> 00:00:30.085
+La deformación crece linealmente
+con la distancia a la superficie
+
+8
+00:00:30.125 --> 00:00:34.761
+neutra, dividida por el radio de
+curvatura, y la tensión también.
+
+9
+00:00:34.811 --> 00:00:40.139
+Integrando el momento de las tensiones
+sale que el momento es E I partido por
+
+10
+00:00:40.179 --> 00:00:45.826
+el radio, y de ahí la fórmula clásica:
+momento por y partido por la inercia.
+
+11
+00:00:45.876 --> 00:00:51.261
+Como en flexión pura el axil es nulo,
+el eje neutro pasa por el centroide.
+
+12
+00:00:52.953 --> 00:00:58.355
+En esta sección en zeta, con los ejes
+dibujados, el producto de inercia no es
+
+13
+00:00:58.395 --> 00:01:04.399
+cero, y la tensión es una función lineal
+de equis y de y con estos coeficientes.
+
+14
+00:01:04.449 --> 00:01:10.279
+Con producto de inercia nulo se reduce
+a momento en equis por y entre I
+
+15
+00:01:10.319 --> 00:01:16.729
+x x, menos momento en y por equis
+entre I y y; ese signo menos aparece
+
+16
+00:01:16.769 --> 00:01:22.989
+porque un momento en y positivo
+comprime las fibras con equis positiva.
+
+17
+00:01:23.039 --> 00:01:26.682
+Ojo: el libro de Megson usa otro convenio.
+
+18
+00:01:26.732 --> 00:01:29.793
+El eje neutro es la recta
+de tensión nula, y en
+
+19
+00:01:29.833 --> 00:01:33.416
+general no es perpendicular
+al plano del momento.
+
+20
+00:01:33.466 --> 00:01:36.427
+Girando los ejes un
+ángulo alfa se anula el
+
+21
+00:01:36.467 --> 00:01:40.027
+producto de inercia: son
+los ejes principales.
+
+22
+00:01:41.689 --> 00:01:46.764
+La sección en Z del curso: alma
+de doscientos milímetros, alas de
+
+23
+00:01:46.804 --> 00:01:52.043
+cien y espesor de ocho, con un
+momento de diez kilonewtons metro.
+
+24
+00:01:52.093 --> 00:02:00.779
+Con pared delgada, I x x
+vale 21.33, I y y 5.33 y el
+
+25
+00:02:00.819 --> 00:02:07.735
+producto de inercia 8.00, en
+millones de milímetros a la cuarta.
+
+26
+00:02:07.785 --> 00:02:12.835
+Solo con momento en equis,
+la tensión es menos 1.607
+
+27
+00:02:12.875 --> 00:02:18.530
+por equis más 1.071 por y, en
+megapascales y milímetros.
+
+28
+00:02:18.580 --> 00:02:23.368
+El eje neutro forma 56.3
+grados con el eje equis.
+
+29
+00:02:23.418 --> 00:02:28.511
+La tensión máxima, 107.1
+megapascales, está en las uniones
+
+30
+00:02:28.551 --> 00:02:34.867
+del alma con las alas, no en las
+puntas, que solo llegan a 53.6.
+
+31
+00:02:34.917 --> 00:02:38.135
+Si hubiéramos usado la
+fórmula simétrica habríamos
+
+32
+00:02:38.175 --> 00:02:44.195
+obtenido 46.9 megapascales: menos
+de la mitad de la tensión real.
+
+33
+00:02:45.871 --> 00:02:49.123
+El procedimiento completo
+tiene cinco pasos.
+
+34
+00:02:49.173 --> 00:02:51.238
+El centroide de la sección.
+
+35
+00:02:51.288 --> 00:02:56.734
+Las inercias respecto al centroide, con
+el teorema de Steiner para cada parte.
+
+36
+00:02:56.784 --> 00:03:00.951
+Los momentos que actúan en la
+sección, a partir de las cargas.
+
+37
+00:03:01.001 --> 00:03:05.656
+La tensión en cada punto con la
+fórmula general, y el eje neutro.
+
+38
+00:03:05.706 --> 00:03:11.359
+Y el punto crítico, que es el más alejado
+del eje neutro, no del eje equis.
+
+39
+00:03:13.051 --> 00:03:15.619
+Las preguntas típicas de flexión.
+
+40
+00:03:15.669 --> 00:03:20.105
+Por qué el eje neutro pasa
+por el centroide: axil nulo.
+
+41
+00:03:20.155 --> 00:03:23.737
+Cuándo es nulo el producto
+de inercia: en los ejes
+
+42
+00:03:23.777 --> 00:03:28.400
+principales, y basta con que
+equis o y sea eje de simetría.
+
+43
+00:03:28.450 --> 00:03:30.628
+Por qué en flexión asimétrica el eje
+
+44
+00:03:30.668 --> 00:03:33.974
+neutro no es perpendicular
+al plano del momento.
+
+45
+00:03:34.024 --> 00:03:39.001
+Y escribir la fórmula general y
+deducir de ella el caso simétrico.

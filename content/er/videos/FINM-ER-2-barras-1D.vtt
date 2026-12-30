@@ -1,0 +1,260 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:04.700
+En este vídeo construimos el
+elemento barra en una dimensión.
+
+2
+00:00:04.750 --> 00:00:09.697
+Es el caso más sencillo, pero ya
+contiene todo el método: la rigidez
+
+3
+00:00:09.737 --> 00:00:15.806
+elemental, el ensamblaje, la partición
+del sistema y el cálculo de reacciones.
+
+4
+00:00:17.496 --> 00:00:22.450
+Con dos nodos, el desplazamiento es
+lineal a lo largo de la barra, así que la
+
+5
+00:00:22.490 --> 00:00:28.288
+deformación es constante: la diferencia de
+desplazamientos dividida por la longitud.
+
+6
+00:00:28.338 --> 00:00:33.660
+La ley de Hooke da la tensión, y el
+axil es el área por la tensión, es
+
+7
+00:00:33.700 --> 00:00:40.122
+decir, la rigidez axial E A partido por
+l multiplicada por el alargamiento.
+
+8
+00:00:40.172 --> 00:00:43.842
+El equilibrio de cada extremo
+dice que la fuerza en el
+
+9
+00:00:43.882 --> 00:00:47.942
+nodo uno es menos el axil y
+en el nodo dos es el axil.
+
+10
+00:00:47.992 --> 00:00:51.460
+Juntando todo obtenemos
+la matriz de rigidez
+
+11
+00:00:51.500 --> 00:00:56.554
+elemental: k por la matriz uno,
+menos uno, menos uno, uno.
+
+12
+00:00:58.242 --> 00:01:02.018
+La matriz tiene propiedades
+que conviene saber justificar.
+
+13
+00:01:02.068 --> 00:01:06.144
+Es simétrica, por la linealidad
+del material y las pequeñas
+
+14
+00:01:06.184 --> 00:01:10.860
+deformaciones; es el teorema de
+reciprocidad de Maxwell y Betti.
+
+15
+00:01:10.910 --> 00:01:14.173
+Es singular: sus filas suman cero.
+
+16
+00:01:14.223 --> 00:01:17.544
+Físicamente, si los dos
+nodos se mueven lo mismo,
+
+17
+00:01:17.584 --> 00:01:21.431
+la barra no se deforma y
+no aparece ninguna fuerza.
+
+18
+00:01:21.481 --> 00:01:26.518
+Esa singularidad solo desaparece
+cuando se imponen apoyos suficientes.
+
+19
+00:01:26.568 --> 00:01:31.722
+Y cada término tiene un significado:
+es la fuerza en el grado de libertad i
+
+20
+00:01:31.762 --> 00:01:37.652
+cuando se impone un desplazamiento unidad
+en el j y todos los demás son cero.
+
+21
+00:01:39.324 --> 00:01:44.555
+Veamos el ensamblaje con dos barras
+en serie de rigideces dos k y k.
+
+22
+00:01:44.605 --> 00:01:47.249
+Cada nodo tiene una
+numeración local dentro
+
+23
+00:01:47.289 --> 00:01:50.385
+del elemento y otra
+global en la estructura.
+
+24
+00:01:50.435 --> 00:01:53.026
+La compatibilidad dice
+que los extremos que
+
+25
+00:01:53.066 --> 00:01:56.841
+comparten un nodo global tienen
+el mismo desplazamiento.
+
+26
+00:01:56.891 --> 00:02:00.063
+El equilibrio de cada nodo
+dice que la suma de las
+
+27
+00:02:00.103 --> 00:02:04.499
+fuerzas de los elementos es la
+fuerza exterior más la reacción.
+
+28
+00:02:04.549 --> 00:02:08.429
+El resultado es que la matriz
+global es la suma de las matrices
+
+29
+00:02:08.469 --> 00:02:12.925
+elementales, cada término colocado
+en su grado de libertad global.
+
+30
+00:02:12.975 --> 00:02:16.560
+Fíjate en el término
+central, tres k: el nodo dos
+
+31
+00:02:16.600 --> 00:02:21.590
+pertenece a los dos elementos y
+recibe la contribución de ambos.
+
+32
+00:02:23.272 --> 00:02:26.776
+La fila de los grados de
+libertad libres solo contiene
+
+33
+00:02:26.816 --> 00:02:31.103
+incógnitas de desplazamiento,
+porque allí no hay reacciones.
+
+34
+00:02:31.153 --> 00:02:36.469
+Por eso se resuelve primero: los
+desplazamientos libres son la inversa de K
+
+35
+00:02:36.509 --> 00:02:42.778
+L L por las fuerzas libres menos K L
+R por los desplazamientos prescritos.
+
+36
+00:02:42.828 --> 00:02:47.630
+Después, la fila de los prescritos
+da directamente las reacciones.
+
+37
+00:02:47.680 --> 00:02:52.295
+Si un desplazamiento prescrito no
+es cero, como el delta del primer
+
+38
+00:02:52.335 --> 00:02:59.007
+trabajo, el término K L R por u R se pasa
+a la derecha y actúa como una carga más.
+
+39
+00:03:00.675 --> 00:03:05.371
+Ensamblamos las dos barras y
+obtenemos la matriz que ya conocemos.
+
+40
+00:03:05.421 --> 00:03:09.116
+El único grado de libertad
+libre es u dos, y su
+
+41
+00:03:09.156 --> 00:03:13.717
+fila da tres k u dos menos
+k delta igual a f dos.
+
+42
+00:03:13.767 --> 00:03:18.733
+Las filas prescritas dan las
+reacciones en los nodos uno y tres.
+
+43
+00:03:18.783 --> 00:03:23.169
+Sin fuerza en el nodo dos, el
+desplazamiento impuesto se reparte
+
+44
+00:03:23.209 --> 00:03:27.595
+como en un divisor: la barra más
+blanda se lleva dos tercios del
+
+45
+00:03:27.635 --> 00:03:32.826
+alargamiento, y la suma de reacciones
+y cargas es cero, como debe ser.
+
+46
+00:03:34.508 --> 00:03:37.308
+Repasemos las preguntas
+que te pueden hacer.
+
+47
+00:03:37.358 --> 00:03:42.016
+K es singular porque admite movimientos
+de sólido rígido sin fuerzas.
+
+48
+00:03:42.066 --> 00:03:46.389
+Cada término es una fuerza producida
+por un desplazamiento unidad.
+
+49
+00:03:46.439 --> 00:03:49.953
+La fila libre es la única
+con todas las incógnitas del
+
+50
+00:03:49.993 --> 00:03:54.227
+mismo tipo, y las reacciones
+salen después por sustitución.
+
+51
+00:03:54.277 --> 00:03:57.966
+Y el ensamblaje en código es un
+doble bucle que suma la matriz
+
+52
+00:03:58.006 --> 00:04:02.868
+elemental en las posiciones globales
+que da la tabla de grados de libertad.

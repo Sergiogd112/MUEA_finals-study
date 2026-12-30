@@ -1,0 +1,1143 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.606
+Air traffic controllers
+must separate aircraft
+
+2
+00:00:03.646 --> 00:00:07.020
+safely even when pilots
+cannot see each other.
+
+3
+00:00:07.070 --> 00:00:10.640
+Classify every surveillance
+system by two questions:
+
+4
+00:00:10.680 --> 00:00:14.849
+who computes position, and
+must the aircraft cooperate?
+
+5
+00:00:14.899 --> 00:00:18.405
+Independent systems measure
+position from the ground.
+
+6
+00:00:18.455 --> 00:00:21.841
+Primary radar and airport
+surface radar need no
+
+7
+00:00:21.881 --> 00:00:26.604
+cooperation at all because they
+rely on passive reflections.
+
+8
+00:00:26.654 --> 00:00:30.973
+Secondary radar and multilateration
+still compute position from
+
+9
+00:00:31.013 --> 00:00:35.860
+ground timing, but they depend on
+an active airborne transponder.
+
+10
+00:00:35.910 --> 00:00:39.445
+Dependent systems reverse
+the role: the aircraft
+
+11
+00:00:39.485 --> 00:00:43.170
+computes its own position
+on board and reports it,
+
+12
+00:00:43.210 --> 00:00:49.146
+either manually by voice over VHF or
+HF, or automatically through ADS.
+
+13
+00:00:49.196 --> 00:00:53.355
+Civil surveillance guarantees
+safe separation, whereas military
+
+14
+00:00:53.395 --> 00:00:58.343
+surveillance must detect and identify
+every aircraft in the airspace.
+
+15
+00:01:00.035 --> 00:01:04.171
+Primary surveillance radar
+transmits a short rectangular radio
+
+16
+00:01:04.211 --> 00:01:09.276
+frequency pulse and times how long
+the reflected echo takes to return.
+
+17
+00:01:09.326 --> 00:01:13.898
+Because the wave travels out and
+back, divide the total light path by
+
+18
+00:01:13.938 --> 00:01:19.234
+two to obtain range, while the rotating
+directional antenna gives azimuth.
+
+19
+00:01:19.284 --> 00:01:22.073
+The same antenna both radiates megawatt
+
+20
+00:01:22.113 --> 00:01:25.654
+peak pulses and listens
+for nanowatt echoes.
+
+21
+00:01:25.704 --> 00:01:31.148
+A switch called a duplexer isolates the
+sensitive receiver during transmission
+
+22
+00:01:31.188 --> 00:01:37.444
+and reconnects it immediately afterwards;
+do not confuse a duplexer with a diplexer.
+
+23
+00:01:37.494 --> 00:01:40.681
+Three components reach
+the receiver: the desired
+
+24
+00:01:40.721 --> 00:01:44.971
+target echo, random electrical
+thermal noise, and clutter.
+
+25
+00:01:45.021 --> 00:01:47.576
+Clutter is an unwanted reflection from
+
+26
+00:01:47.616 --> 00:01:51.585
+terrain, buildings or tunnel
+walls, not random noise.
+
+27
+00:01:53.263 --> 00:01:57.801
+While the transmitter fires and the
+duplexer recovers, the receiver is
+
+28
+00:01:57.841 --> 00:02:03.096
+deaf, creating a blind zone proportional
+to pulse width plus recovery time.
+
+29
+00:02:03.146 --> 00:02:07.783
+Pulse width also sets range resolution:
+two closely spaced aircraft
+
+30
+00:02:07.823 --> 00:02:13.478
+merge into one echo if separated by less
+than half the spatial pulse length.
+
+31
+00:02:13.528 --> 00:02:18.375
+Meanwhile, the pulse repetition
+period sets the complete-echo maximum
+
+32
+00:02:18.415 --> 00:02:24.289
+range, subtracting one pulse width so
+the echo finishes before the next pulse.
+
+33
+00:02:24.339 --> 00:02:28.463
+Beyond this limit, an echo may
+overlap the next transmission
+
+34
+00:02:28.503 --> 00:02:32.626
+and be masked or truncated;
+later echoes can be mistaken for
+
+35
+00:02:32.666 --> 00:02:37.804
+returns from a subsequent pulse,
+which staggering the period reveals.
+
+36
+00:02:37.854 --> 00:02:41.909
+Try a two microsecond pulse,
+one microsecond recovery, one
+
+37
+00:02:41.949 --> 00:02:47.485
+millisecond period and one
+megawatt peak power: at 150 metres
+
+38
+00:02:47.525 --> 00:02:53.627
+per microsecond you get 450
+metres blind range, 300 metres
+
+39
+00:02:53.667 --> 00:03:01.640
+resolution, 149.7 kilometres maximum
+range and two kilowatts average power.
+
+40
+00:03:03.314 --> 00:03:06.798
+The ideal monostatic radar
+equation looks like Friis
+
+41
+00:03:06.838 --> 00:03:10.389
+applied twice, because the
+wave spreads on the outward
+
+42
+00:03:10.429 --> 00:03:14.436
+trip and spreads again after
+reflecting off the target.
+
+43
+00:03:14.486 --> 00:03:17.794
+The same antenna directivity
+therefore appears squared,
+
+44
+00:03:17.834 --> 00:03:21.777
+while range appears to the
+fourth power in the denominator.
+
+45
+00:03:21.827 --> 00:03:25.099
+Double the distance to
+an aircraft and the echo
+
+46
+00:03:25.139 --> 00:03:28.943
+drops by a factor of
+sixteen, or twelve decibels.
+
+47
+00:03:28.993 --> 00:03:32.471
+Near the ground, multipath
+interference makes power
+
+48
+00:03:32.511 --> 00:03:36.309
+fall even faster, approaching
+an eighth power law.
+
+49
+00:03:36.359 --> 00:03:40.218
+A radar warning receiver aboard
+the aircraft sees only the
+
+50
+00:03:40.258 --> 00:03:44.050
+one-way inverse-square drop,
+so the pilot knows the radar
+
+51
+00:03:44.090 --> 00:03:48.271
+is illuminating them long
+before the ground sees an echo.
+
+52
+00:03:48.321 --> 00:03:53.343
+Radar cross section sigma has units
+of square metres: civil airliners
+
+53
+00:03:53.383 --> 00:03:59.234
+want a large average value for safety,
+whereas stealth designs minimise it.
+
+54
+00:04:00.914 --> 00:04:04.353
+Both primary and conventional
+secondary radars are
+
+55
+00:04:04.393 --> 00:04:09.125
+two-dimensional: they measure
+range and azimuth, not elevation.
+
+56
+00:04:09.175 --> 00:04:13.407
+To resolve aircraft side by side,
+the horizontal beam must be
+
+57
+00:04:13.447 --> 00:04:18.279
+very narrow, which requires a wide
+horizontal antenna dimension.
+
+58
+00:04:18.329 --> 00:04:22.713
+Vertically, the beam must be broad
+so the station sees aircraft at
+
+59
+00:04:22.753 --> 00:04:27.528
+any altitude on that bearing, so
+the antenna is shorter in height.
+
+60
+00:04:27.578 --> 00:04:30.949
+Primary reflectors often
+use an open metal mesh to
+
+61
+00:04:30.989 --> 00:04:34.564
+reduce wind load; as long
+as the grid spacing is much
+
+62
+00:04:34.604 --> 00:04:39.115
+smaller than the wavelength,
+radio waves see a solid surface.
+
+63
+00:04:39.165 --> 00:04:44.192
+On busy airports, a surface movement
+radar sits atop the control tower,
+
+64
+00:04:44.232 --> 00:04:50.362
+spinning once per second in the X
+and Ku bands from 8 to 18 gigahertz.
+
+65
+00:04:50.412 --> 00:04:53.835
+It tracks vehicles and
+aircraft in fog, but faces
+
+66
+00:04:53.875 --> 00:04:58.111
+heavy ground clutter and
+provides no aircraft identity.
+
+67
+00:04:59.795 --> 00:05:02.336
+Give a concrete example of clutter.
+
+68
+00:05:02.386 --> 00:05:05.446
+Pause here and give a one sentence answer.
+
+69
+00:05:05.496 --> 00:05:09.561
+A ground return competing with
+the desired aircraft echo.
+
+70
+00:05:09.611 --> 00:05:12.248
+Clutter is an unwanted reflection.
+
+71
+00:05:12.298 --> 00:05:16.265
+Thermal noise can be present
+without any reflecting object.
+
+72
+00:05:17.937 --> 00:05:21.472
+Secondary surveillance radar
+is really a cooperative
+
+73
+00:05:21.512 --> 00:05:26.124
+two-way telecom link mounted on
+rotating radar infrastructure.
+
+74
+00:05:26.174 --> 00:05:30.532
+Ground transmits an
+interrogation at 1030 megahertz.
+
+75
+00:05:30.582 --> 00:05:34.203
+Instead of relying on a
+nanowatt passive reflection,
+
+76
+00:05:34.243 --> 00:05:37.442
+an airborne transponder
+amplifies, decodes and
+
+77
+00:05:37.482 --> 00:05:43.253
+transmits a fresh reply of roughly
+200 watts at 1090 megahertz.
+
+78
+00:05:43.303 --> 00:05:48.320
+Separating the two frequencies prevents
+self-interference, and each direction
+
+79
+00:05:48.360 --> 00:05:54.096
+obeys the inverse-square Friis law rather
+than the harsh fourth-power radar drop.
+
+80
+00:05:54.146 --> 00:05:59.177
+Just like DME, the transponder introduces
+a standardised processing delay
+
+81
+00:05:59.217 --> 00:06:04.978
+that the ground station subtracts before
+halving the remaining propagation time.
+
+82
+00:06:05.028 --> 00:06:10.302
+A linear array of vertical dipoles sits
+on top of the primary dish, radiating
+
+83
+00:06:10.342 --> 00:06:16.351
+vertical polarisation with the same narrow
+azimuth and broad elevation beam shape.
+
+84
+00:06:18.029 --> 00:06:23.413
+Why is the SSR beam thin in one
+plane and broad in the other?
+
+85
+00:06:23.463 --> 00:06:26.526
+Pause here and give a one sentence answer.
+
+86
+00:06:26.576 --> 00:06:29.361
+Narrow azimuth separates bearings and wide
+
+87
+00:06:29.401 --> 00:06:32.912
+elevation covers aircraft
+at different heights.
+
+88
+00:06:32.962 --> 00:06:36.698
+The two-dimensional scan
+measures range and azimuth.
+
+89
+00:06:36.748 --> 00:06:39.744
+Pressure altitude comes
+from the transponder.
+
+90
+00:06:41.432 --> 00:06:46.444
+A conventional civil
+interrogation consists of two 0.8
+
+91
+00:06:46.484 --> 00:06:51.961
+microsecond pulses called P1
+and P3 on 1030 megahertz.
+
+92
+00:06:52.011 --> 00:06:56.331
+The spacing between them tells the
+aircraft what the controller wants.
+
+93
+00:06:56.381 --> 00:07:01.746
+Eight microseconds requests Mode A,
+the aircraft identification code.
+
+94
+00:07:01.796 --> 00:07:07.893
+Twenty one microseconds requests Mode C,
+standard barometric pressure altitude.
+
+95
+00:07:07.943 --> 00:07:11.167
+Ground stations alternate
+between Mode A and
+
+96
+00:07:11.207 --> 00:07:15.093
+Mode C interrogations as
+the beam sweeps past.
+
+97
+00:07:15.143 --> 00:07:19.218
+Watch a favourite exam
+distinction: an individual Mode
+
+98
+00:07:19.258 --> 00:07:23.647
+C reply carries only pressure
+altitude, not identity.
+
+99
+00:07:23.697 --> 00:07:28.564
+However, a cockpit transponder
+selector set to Mode C answers
+
+100
+00:07:28.604 --> 00:07:33.031
+both kinds of request, returning
+identity on A interrogations
+
+101
+00:07:33.071 --> 00:07:38.180
+and pressure altitude on C
+interrogations in alternating replies.
+
+102
+00:07:39.862 --> 00:07:45.675
+The airborne reply uses narrower
+0.45 microsecond pulses with
+
+103
+00:07:45.715 --> 00:07:50.236
+a one microsecond gap at 1090
+megahertz, framed by two
+
+104
+00:07:50.276 --> 00:07:57.163
+permanent bracket pulses F1 and F2
+spaced 20.3 microseconds apart.
+
+105
+00:07:57.213 --> 00:07:59.557
+Twelve data slots sit between the
+
+106
+00:07:59.597 --> 00:08:03.197
+brackets, while the
+central X slot is unused.
+
+107
+00:08:03.247 --> 00:08:07.776
+Presence or absence of pulses
+encodes four octal digits from zero
+
+108
+00:08:07.816 --> 00:08:14.632
+to seven, giving eight to the fourth,
+or 4096 possible squawk codes.
+
+109
+00:08:14.682 --> 00:08:18.309
+Mode C uses the exact same
+frame format to encode
+
+110
+00:08:18.349 --> 00:08:22.567
+standard pressure altitude
+in 100 foot increments.
+
+111
+00:08:22.617 --> 00:08:26.268
+When the controller asks the
+pilot to ident, pressing the
+
+112
+00:08:26.308 --> 00:08:29.700
+button appends the special
+pulse identification pulse
+
+113
+00:08:29.740 --> 00:08:35.335
+4.35 microseconds after F2 to
+highlight the target on screen.
+
+114
+00:08:35.385 --> 00:08:40.449
+Memorise the three
+emergency squawks: 7700 for
+
+115
+00:08:40.489 --> 00:08:47.725
+emergency, 7600 for radio
+failure and 7500 for hijack.
+
+116
+00:08:49.407 --> 00:08:52.833
+Practise decoding an actual 1090 megahertz
+
+117
+00:08:52.873 --> 00:08:56.906
+reply frame so an exam
+diagram never surprises you.
+
+118
+00:08:56.956 --> 00:09:03.873
+Starting after bracket F1, the twelve
+data slots interleave as C1, A1,
+
+119
+00:09:03.913 --> 00:09:13.979
+C2, A2, C4, A4, then the empty X
+slot, then B1, D1, B2, D2, B4, D4
+
+120
+00:09:14.019 --> 00:09:23.480
+before F2, with fourteen 1.45 microsecond
+pitches totalling 20.3 microseconds.
+
+121
+00:09:23.530 --> 00:09:28.760
+To read the four-digit octal code,
+collect each letter group with
+
+122
+00:09:28.800 --> 00:09:36.609
+binary weights four, two and one: A4
+A2 A1 first, then B, then C, then D.
+
+123
+00:09:36.659 --> 00:09:44.504
+Suppose pulses appear at
+A4, A1, B2, C4, C2 and D1.
+
+124
+00:09:44.554 --> 00:09:51.051
+Summing each group gives A equal to
+four plus one or five, B equal to two,
+
+125
+00:09:51.091 --> 00:09:58.742
+C equal to four plus two or six, and
+D equal to one, yielding squawk 5261.
+
+126
+00:10:00.410 --> 00:10:02.970
+What does a transponder selected to C
+
+127
+00:10:03.010 --> 00:10:06.804
+supply over a cycle of
+A and C interrogations?
+
+128
+00:10:06.854 --> 00:10:09.925
+Pause here and give a one sentence answer.
+
+129
+00:10:09.975 --> 00:10:15.635
+Identification on A requests and standard
+pressure altitude on C requests.
+
+130
+00:10:15.685 --> 00:10:19.169
+The interrogator
+distinguishes them by P1 to
+
+131
+00:10:19.209 --> 00:10:24.283
+P3 spacing, 8 microseconds
+for A and 21 for C.
+
+132
+00:10:24.333 --> 00:10:27.233
+Each reply answers its own request.
+
+133
+00:10:28.913 --> 00:10:32.808
+Because a directional antenna
+always has secondary lobes,
+
+134
+00:10:32.848 --> 00:10:36.881
+an aircraft off the main axis
+could still receive P1 and
+
+135
+00:10:36.921 --> 00:10:41.827
+P3 and reply, painting a ghost
+aircraft at the wrong bearing.
+
+136
+00:10:41.877 --> 00:10:46.719
+Interrogation sidelobe suppression
+adds an omnidirectional control
+
+137
+00:10:46.759 --> 00:10:52.429
+antenna that broadcasts a third
+pulse P2 two microseconds after P1.
+
+138
+00:10:52.479 --> 00:10:56.591
+Inside the main beam, the directional
+level exceeds the control
+
+139
+00:10:56.631 --> 00:11:01.528
+pulse by at least 9 decibels, so
+the transponder replies normally.
+
+140
+00:11:01.578 --> 00:11:05.133
+In every sidelobe, the
+control pulse dominates, and
+
+141
+00:11:05.173 --> 00:11:09.810
+the transponder locks itself
+out for 35 microseconds.
+
+142
+00:11:09.860 --> 00:11:14.478
+Reply sidelobe suppression backs this
+up on the ground: separate receivers
+
+143
+00:11:14.518 --> 00:11:19.261
+listen on the directional and control
+antennas, and a comparator passes reply
+
+144
+00:11:19.301 --> 00:11:24.744
+video only when the main channel exceeds
+the control channel by the chosen margin.
+
+145
+00:11:26.426 --> 00:11:29.515
+Here is the classic sidelobe gain problem.
+
+146
+00:11:29.565 --> 00:11:34.191
+Both antennas encounter the exact
+same incident electric field, while
+
+147
+00:11:34.231 --> 00:11:39.856
+their received powers differ by each
+antenna's directivity and amplifier gain.
+
+148
+00:11:39.906 --> 00:11:43.995
+Cancel the common propagation
+terms and work in decibels.
+
+149
+00:11:44.045 --> 00:11:50.898
+Suppose directional directivity
+is 28 dB, gain 54 dB and sidelobe
+
+150
+00:11:50.938 --> 00:11:58.899
+drop 18 dB, giving peak chain 82
+dB and strongest sidelobe 64 dB.
+
+151
+00:11:58.949 --> 00:12:05.619
+With omni directivity 3 dB and margin
+9 dB where equality passes, as in the
+
+152
+00:12:05.659 --> 00:12:12.686
+2017 final, control plus margin must
+exceed 64 dB strictly and stay at or
+
+153
+00:12:12.726 --> 00:12:20.785
+below 82 dB, giving 52 strictly less
+than gain, less than or equal to 70 dB.
+
+154
+00:12:20.835 --> 00:12:27.164
+Watch the comparator printed in the
+question: slides 43 to 44 instead use a
+
+155
+00:12:27.204 --> 00:12:34.131
+strict greater-than rule, which swaps the
+endpoints to 52 included and 70 excluded.
+
+156
+00:12:35.813 --> 00:12:40.679
+Conventional SSR suffers from
+several operational artefacts.
+
+157
+00:12:40.729 --> 00:12:44.978
+FRUIT stands for False Replies
+Unsynchronised In Time: aircraft
+
+158
+00:12:45.018 --> 00:12:49.539
+inside the coverage of two radars
+reply to the other station on the
+
+159
+00:12:49.579 --> 00:12:55.512
+same 1090 megahertz channel, which a
+pulse-rate synchroniser can filter out.
+
+160
+00:12:55.562 --> 00:12:59.543
+Garbling is worse: replies can
+overlap when two aircraft lie
+
+161
+00:12:59.583 --> 00:13:03.498
+within the same main azimuth
+beam and their ranges from the
+
+162
+00:13:03.538 --> 00:13:07.787
+radar differ by less than roughly
+three kilometres, matching the
+
+163
+00:13:07.827 --> 00:13:13.806
+20.3 microsecond reply length, even
+when widely separated in altitude.
+
+164
+00:13:13.856 --> 00:13:17.187
+Reflections off hangars
+or terrain can displace
+
+165
+00:13:17.227 --> 00:13:20.876
+a plot or split a target
+into two close blips.
+
+166
+00:13:20.926 --> 00:13:24.765
+Finally, replies can vanish
+when a transponder is busy,
+
+167
+00:13:24.805 --> 00:13:30.337
+inside its 125 microsecond
+post-reply dead time, locked
+
+168
+00:13:30.377 --> 00:13:34.818
+out by sidelobe suppression,
+or shielded by the airframe.
+
+169
+00:13:36.496 --> 00:13:42.411
+Zoom in on the SSR failure
+mechanisms on slides 48 to 57.
+
+170
+00:13:42.461 --> 00:13:46.604
+Garbling depends on difference
+in radar range, not height: two
+
+171
+00:13:46.644 --> 00:13:51.193
+aircraft widely separated vertically
+still garble if both sit inside
+
+172
+00:13:51.233 --> 00:13:55.377
+the same azimuth beam within
+three kilometres of each other in
+
+173
+00:13:55.417 --> 00:14:01.165
+range, and synchronous garbling occurs
+when their pulse grids align congruently.
+
+174
+00:14:01.215 --> 00:14:05.959
+Distinguish off-angle reflections
+causing false targets in range
+
+175
+00:14:05.999 --> 00:14:10.892
+and azimuth, ground multipath
+causing lost replies or range split,
+
+176
+00:14:10.932 --> 00:14:16.514
+and high-PRF target split dividing
+one dense reply burst in azimuth.
+
+177
+00:14:16.564 --> 00:14:20.312
+Memorise all six missed-reply
+causes: busy replying
+
+178
+00:14:20.352 --> 00:14:26.551
+elsewhere, 125 microsecond
+post-reply dead time, 35
+
+179
+00:14:26.591 --> 00:14:31.155
+microsecond sidelobe lockout,
+airframe shielding mitigated by
+
+180
+00:14:31.195 --> 00:14:37.487
+dual antennas, excessive interrogation
+lowering sensitivity, and hardware fault.
+
+181
+00:14:37.537 --> 00:14:44.315
+The extractor outputs range, azimuth,
+ID, altitude, confidence and timestamp.
+
+182
+00:14:45.999 --> 00:14:49.843
+Mode S solves the crowding of
+conventional secondary radar
+
+183
+00:14:49.883 --> 00:14:54.245
+while keeping the same 1030
+megahertz and 1090 megahertz
+
+184
+00:14:54.285 --> 00:14:58.971
+frequencies and full compatibility
+with older A and C equipment.
+
+185
+00:14:59.021 --> 00:15:02.914
+Instead of forcing every
+aircraft in the beam to shout at
+
+186
+00:15:02.954 --> 00:15:06.778
+once, the ground station uses
+all-call interrogations to
+
+187
+00:15:06.818 --> 00:15:10.435
+discover new aircraft and
+then switches to roll-call,
+
+188
+00:15:10.475 --> 00:15:14.896
+addressing each aircraft
+selectively by its unique address.
+
+189
+00:15:14.946 --> 00:15:17.235
+Selective interrogation eliminates
+
+190
+00:15:17.275 --> 00:15:21.119
+synchronous garbling and
+drastically reduces FRUIT.
+
+191
+00:15:21.169 --> 00:15:25.180
+Mode S raises altitude
+resolution from 100 feet to
+
+192
+00:15:25.220 --> 00:15:28.690
+25 feet and improves
+tracking by predicting
+
+193
+00:15:28.730 --> 00:15:33.130
+position from previous plots
+plus onboard heading and speed.
+
+194
+00:15:33.180 --> 00:15:37.976
+Mandatory on commercial airliners,
+Mode S on 1090 megahertz
+
+195
+00:15:38.016 --> 00:15:41.946
+is the standard course carrier
+for ADS-B; outside the
+
+196
+00:15:41.986 --> 00:15:46.956
+course notes, that broadcast format
+is called extended squitter.
+
+197
+00:15:48.634 --> 00:15:54.626
+Which SSR mode supports the
+1090 MHz ADS-B implementation?
+
+198
+00:15:54.676 --> 00:15:57.727
+Pause here and give a one sentence answer.
+
+199
+00:15:57.777 --> 00:16:00.627
+Mode S on 1090 MHz.
+
+200
+00:16:00.677 --> 00:16:06.631
+Expected course answer: Mode
+S, normally using 1090 MHz.
+
+201
+00:16:06.681 --> 00:16:09.807
+In standard outside
+terminology, the specific
+
+202
+00:16:09.847 --> 00:16:13.364
+broadcast format is
+called extended squitter.
+
+203
+00:16:15.044 --> 00:16:19.027
+Multilateration uses the exact
+hyperbolic principle we met
+
+204
+00:16:19.067 --> 00:16:24.689
+earlier, applied directly to 1090
+megahertz transponder transmissions.
+
+205
+00:16:24.739 --> 00:16:29.192
+Several synchronised ground receivers
+around an airport or airspace
+
+206
+00:16:29.232 --> 00:16:34.208
+listen for the same reply and send
+timestamps to a central processor.
+
+207
+00:16:34.258 --> 00:16:39.030
+Each arrival time difference places
+the transmitter on a hyperboloid, and
+
+208
+00:16:39.070 --> 00:16:44.431
+intersecting several surfaces fixes the
+aircraft in two or three dimensions.
+
+209
+00:16:44.481 --> 00:16:49.158
+Notice why multilateration is
+cooperative yet independent: it needs an
+
+210
+00:16:49.198 --> 00:16:54.011
+active transponder signal, but the
+ground network computes position from
+
+211
+00:16:54.051 --> 00:16:59.456
+arrival geometry without trusting any
+position reported inside the message.
+
+212
+00:16:59.506 --> 00:17:02.675
+It is widely deployed on
+busy airport taxiways,
+
+213
+00:17:02.715 --> 00:17:06.479
+as in the Palma de Mallorca
+example in the slides.
+
+214
+00:17:08.149 --> 00:17:13.470
+Automatic Dependent Surveillance shifts
+position determination into the cockpit.
+
+215
+00:17:13.520 --> 00:17:16.916
+The aircraft gathers
+identity, four-dimensional
+
+216
+00:17:16.956 --> 00:17:20.498
+position, ground velocity
+and manoeuvre data from
+
+217
+00:17:20.538 --> 00:17:25.785
+onboard sensors such as GNSS and
+sends reports over a data link.
+
+218
+00:17:25.835 --> 00:17:29.322
+Under ADS-C, for Contract,
+communication uses
+
+219
+00:17:29.362 --> 00:17:32.999
+individual bidirectional
+links to specific ground
+
+220
+00:17:33.039 --> 00:17:38.566
+centres, which requires dedicated
+infrastructure and makes it costly.
+
+221
+00:17:38.616 --> 00:17:42.184
+Where terrestrial radar
+lacks coverage, including
+
+222
+00:17:42.224 --> 00:17:46.844
+over oceans, satellite data
+links can carry ADS reports.
+
+223
+00:17:46.894 --> 00:17:51.491
+Under ADS-B, for Broadcast, the
+aircraft periodically broadcasts
+
+224
+00:17:51.531 --> 00:17:55.777
+its state without interrogation
+or acknowledgement, typically
+
+225
+00:17:55.817 --> 00:18:00.625
+over 1090 megahertz Mode S,
+allowing both ground stations and
+
+226
+00:18:00.665 --> 00:18:05.793
+nearby aircraft to view surrounding
+traffic directly in the cockpit.
+
+227
+00:18:07.471 --> 00:18:12.486
+What makes ADS-B automatic,
+dependent and broadcast?
+
+228
+00:18:12.536 --> 00:18:15.622
+Pause here and give a one sentence answer.
+
+229
+00:18:15.672 --> 00:18:18.439
+It periodically sends
+an onboard navigation
+
+230
+00:18:18.479 --> 00:18:21.570
+solution to listeners without being asked.
+
+231
+00:18:21.620 --> 00:18:26.482
+Identity, position and velocity can
+reach ground and other aircraft.
+
+232
+00:18:26.532 --> 00:18:29.699
+The position depends on
+the aircraft sensors.

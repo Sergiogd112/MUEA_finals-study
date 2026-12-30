@@ -1,0 +1,243 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.362
+En las estructuras
+aeronáuticas el espesor es
+
+2
+00:00:03.402 --> 00:00:06.594
+mucho menor que las
+dimensiones de la sección.
+
+3
+00:00:06.644 --> 00:00:09.966
+Eso permite trabajar con la
+línea media y despreciar
+
+4
+00:00:10.006 --> 00:00:13.913
+términos, y simplifica mucho
+el cálculo de propiedades.
+
+5
+00:00:15.599 --> 00:00:17.171
+Cuatro hipótesis.
+
+6
+00:00:17.221 --> 00:00:21.028
+El espesor es pequeño frente a
+las dimensiones de la sección.
+
+7
+00:00:21.078 --> 00:00:25.907
+Las tensiones son constantes a través
+del espesor, salvo en torsión.
+
+8
+00:00:25.957 --> 00:00:31.090
+Al calcular propiedades se desprecian
+los términos en t al cuadrado y t al
+
+9
+00:00:31.130 --> 00:00:36.994
+cubo; por ejemplo, la inercia propia de
+una pared respecto a su eje longitudinal.
+
+10
+00:00:37.044 --> 00:00:40.230
+Y la sección se representa
+por su línea media, con el
+
+11
+00:00:40.270 --> 00:00:44.394
+elemento de área igual al espesor
+por el elemento de longitud.
+
+12
+00:00:46.082 --> 00:00:51.209
+Para una pared recta de longitud a,
+inclinada theta, integramos a lo
+
+13
+00:00:51.249 --> 00:00:57.982
+largo de la pared: I x x es t a al cubo
+entre doce por el seno al cuadrado.
+
+14
+00:00:58.032 --> 00:01:01.939
+Del mismo modo salen I y y
+con el coseno al cuadrado
+
+15
+00:01:01.979 --> 00:01:06.429
+y el producto de inercia con
+el seno del ángulo doble.
+
+16
+00:01:06.479 --> 00:01:10.422
+Para un tubo de radio medio
+r, la integral del seno al
+
+17
+00:01:10.462 --> 00:01:15.634
+cuadrado en toda la vuelta da pi,
+y la inercia es pi r al cubo t.
+
+18
+00:01:15.684 --> 00:01:20.437
+Y un semicírculo tiene su centroide
+a dos r entre pi del centro.
+
+19
+00:01:20.487 --> 00:01:24.048
+Abajo ves el error de la
+aproximación del tubo: menos
+
+20
+00:01:24.088 --> 00:01:29.194
+del uno por ciento mientras
+t entre r sea menor que 0.2.
+
+21
+00:01:30.878 --> 00:01:33.911
+Una sección compuesta,
+como un fuselaje con
+
+22
+00:01:33.951 --> 00:01:37.374
+suelo o un cajón, se
+calcula pared a pared.
+
+23
+00:01:37.424 --> 00:01:41.958
+Primero, las propiedades de cada
+pared respecto a sus propios ejes.
+
+24
+00:01:42.008 --> 00:01:45.754
+Después se llevan todas a un
+sistema común con Steiner.
+
+25
+00:01:45.804 --> 00:01:49.829
+Se calcula el centroide con la
+media ponderada por las áreas.
+
+26
+00:01:49.879 --> 00:01:52.236
+Y se traslada la inercia al centroide
+
+27
+00:01:52.276 --> 00:01:55.994
+restando el área total por
+la distancia al cuadrado.
+
+28
+00:01:56.044 --> 00:02:00.447
+Si una pared corta a otra, como un
+suelo que corta un círculo, hay que
+
+29
+00:02:00.487 --> 00:02:05.216
+calcular primero los puntos de
+intersección para conocer su longitud.
+
+30
+00:02:06.878 --> 00:02:11.040
+El ejemplo del curso es la Z
+con alas de la mitad del canto.
+
+31
+00:02:11.090 --> 00:02:14.538
+Despreciando los términos
+pequeños, las inercias
+
+32
+00:02:14.578 --> 00:02:19.216
+son t h al cubo partido por
+tres, por doce y por ocho.
+
+33
+00:02:19.266 --> 00:02:27.751
+La tensión queda el momento partido por t
+h al cubo, por 6.86 y menos 10.3 equis.
+
+34
+00:02:27.801 --> 00:02:32.641
+El eje neutro es la recta
+y igual a 1.5 equis.
+
+35
+00:02:32.691 --> 00:02:37.671
+Y la tensión máxima, 3.43
+veces el momento partido por t
+
+36
+00:02:37.711 --> 00:02:41.988
+h al cuadrado, está en las
+uniones del alma con las alas.
+
+37
+00:02:43.672 --> 00:02:48.796
+Como complemento, la idealización en
+booms de las secciones semimonocasco.
+
+38
+00:02:48.846 --> 00:02:52.307
+Se concentra en puntos el
+área que resiste la tensión
+
+39
+00:02:52.347 --> 00:02:56.330
+normal: los larguerillos y
+una parte del revestimiento.
+
+40
+00:02:56.380 --> 00:03:01.685
+Los booms solo llevan tensión normal
+y el revestimiento solo cortante.
+
+41
+00:03:01.735 --> 00:03:04.460
+La parte de un panel que
+se asigna a cada boom
+
+42
+00:03:04.500 --> 00:03:07.922
+depende del cociente de
+tensiones en sus extremos.
+
+43
+00:03:07.972 --> 00:03:12.399
+Y las integrales de la sección se
+convierten en sumas sobre los booms.
+
+44
+00:03:14.071 --> 00:03:16.018
+Las preguntas típicas.
+
+45
+00:03:16.068 --> 00:03:20.229
+Las hipótesis de pared delgada
+y qué términos se desprecian.
+
+46
+00:03:20.279 --> 00:03:24.454
+La deducción de la inercia de una
+pared inclinada y de un tubo.
+
+47
+00:03:24.504 --> 00:03:27.616
+Cómo calcularías un fuselaje
+circular con suelo:
+
+48
+00:03:27.656 --> 00:03:31.616
+pared a pared, con la longitud
+de la cuerda y Steiner.
+
+49
+00:03:31.666 --> 00:03:37.299
+Y dónde está la tensión máxima en la Z
+del ejemplo, y por qué no en las puntas.

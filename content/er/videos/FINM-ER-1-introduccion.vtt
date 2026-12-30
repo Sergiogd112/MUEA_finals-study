@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.372
+Bienvenido a la serie de vídeos de
+Elementos Resistentes en la Aeronáutica.
+
+2
+00:00:05.422 --> 00:00:10.489
+En este primer vídeo fijamos el problema:
+qué cargas actúan sobre un avión,
+
+3
+00:00:10.529 --> 00:00:16.190
+qué modelo usamos para cada pieza y qué
+esquema seguiremos en todos los temas.
+
+4
+00:00:16.240 --> 00:00:20.527
+La asignatura se evalúa con tres
+trabajos de código propio y una
+
+5
+00:00:20.567 --> 00:00:25.853
+defensa oral de cada uno, así que
+insistiremos en el porqué de cada paso.
+
+6
+00:00:27.545 --> 00:00:32.628
+La estructura soporta el peso de todos
+sus componentes y de la carga de pago.
+
+7
+00:00:32.678 --> 00:00:37.879
+El aire aporta la sustentación y la
+resistencia, y el motor el empuje.
+
+8
+00:00:37.929 --> 00:00:41.599
+En maniobras y ráfagas la
+sustentación deja de igualar
+
+9
+00:00:41.639 --> 00:00:45.905
+al peso, y el cociente entre
+ambos es el factor de carga.
+
+10
+00:00:45.955 --> 00:00:50.655
+Hay además cargas de presurización,
+de aterrizaje y térmicas.
+
+11
+00:00:50.705 --> 00:00:55.175
+Cuando las fuerzas no están en
+equilibrio el avión acelera, y la
+
+12
+00:00:55.215 --> 00:00:59.544
+estructura se calcula como un
+problema casi estático añadiendo
+
+13
+00:00:59.584 --> 00:01:03.912
+fuerzas de inercia, menos la masa
+por la aceleración, según el
+
+14
+00:01:03.952 --> 00:01:09.094
+principio de d'Alembert; el segundo
+trabajo usa exactamente esta idea.
+
+15
+00:01:10.766 --> 00:01:14.428
+El primer paso es decidir el
+modelo de cada componente.
+
+16
+00:01:14.478 --> 00:01:18.819
+Un cable o un tubo con uniones
+articuladas es una barra: es
+
+17
+00:01:18.859 --> 00:01:24.406
+esbelto y no transmite momentos, así
+que solo trabaja a esfuerzo axil.
+
+18
+00:01:24.456 --> 00:01:27.657
+Los largueros y larguerillos son vigas:
+
+19
+00:01:27.697 --> 00:01:31.619
+resisten axil, cortante,
+flexión y torsión.
+
+20
+00:01:31.669 --> 00:01:34.316
+Las costillas y las cuadernas se modelan
+
+21
+00:01:34.356 --> 00:01:37.661
+como placas, y el
+revestimiento como lámina.
+
+22
+00:01:37.711 --> 00:01:43.085
+Casi todos los aviones son semimonocasco:
+un revestimiento delgado rigidizado, en
+
+23
+00:01:43.125 --> 00:01:49.089
+el que los larguerillos llevan la tensión
+de flexión y el revestimiento el cortante.
+
+24
+00:01:50.765 --> 00:01:54.304
+Dadas las cargas, buscamos
+los esfuerzos internos y los
+
+25
+00:01:54.344 --> 00:01:59.185
+desplazamientos, y la solución tiene
+que cumplir tres cosas a la vez.
+
+26
+00:01:59.235 --> 00:02:02.973
+El equilibrio, en cada
+nodo y en cada elemento.
+
+27
+00:02:03.023 --> 00:02:07.689
+La ley constitutiva, que en un
+material homogéneo es la ley de Hooke.
+
+28
+00:02:07.739 --> 00:02:12.175
+Y la compatibilidad con los apoyos
+y los desplazamientos impuestos.
+
+29
+00:02:12.225 --> 00:02:15.822
+Con pequeñas deformaciones
+y material elástico lineal,
+
+30
+00:02:15.862 --> 00:02:19.459
+el equilibrio se plantea en
+la geometría sin deformar,
+
+31
+00:02:19.499 --> 00:02:23.687
+y por eso las deformadas siempre
+se dibujan amplificadas.
+
+32
+00:02:23.737 --> 00:02:28.038
+El resultado es un sistema lineal:
+la matriz de rigidez por los
+
+33
+00:02:28.078 --> 00:02:33.182
+desplazamientos es igual a las fuerzas
+exteriores más las reacciones.
+
+34
+00:02:34.862 --> 00:02:40.891
+Todos los temas siguen el mismo esquema,
+que es el que programarás en MATLAB.
+
+35
+00:02:40.941 --> 00:02:43.876
+Primero la geometría:
+nodos, elementos y las
+
+36
+00:02:43.916 --> 00:02:48.051
+tablas de conectividad de
+nodos y de grados de libertad.
+
+37
+00:02:48.101 --> 00:02:51.443
+Después la matriz de
+rigidez de cada elemento.
+
+38
+00:02:51.493 --> 00:02:53.657
+Luego el ensamblaje, que suma cada
+
+39
+00:02:53.697 --> 00:02:56.900
+contribución en su grado
+de libertad global.
+
+40
+00:02:56.950 --> 00:02:59.404
+A continuación se separan los grados de
+
+41
+00:02:59.444 --> 00:03:02.544
+libertad libres y
+prescritos y se resuelve.
+
+42
+00:03:02.594 --> 00:03:05.711
+Y por último el postproceso: reacciones,
+
+43
+00:03:05.751 --> 00:03:10.047
+deformaciones, tensiones
+y comprobación de pandeo.
+
+44
+00:03:11.725 --> 00:03:16.347
+Para terminar, las preguntas típicas
+del oral sobre esta introducción.
+
+45
+00:03:16.397 --> 00:03:21.475
+Justifica el modelo de cada pieza a
+partir de su esbeltez y de sus uniones.
+
+46
+00:03:21.525 --> 00:03:24.074
+Señala en tu código dónde se impone el
+
+47
+00:03:24.114 --> 00:03:28.416
+equilibrio, dónde la compatibilidad
+y dónde la ley de Hooke.
+
+48
+00:03:28.466 --> 00:03:31.435
+Explica qué supone trabajar con pequeños
+
+49
+00:03:31.475 --> 00:03:37.016
+desplazamientos: linealidad,
+superposición y deformadas amplificadas.
+
+50
+00:03:37.066 --> 00:03:40.750
+Y ten preparadas comprobaciones:
+el equilibrio global de
+
+51
+00:03:40.790 --> 00:03:45.064
+reacciones y cargas, y algún
+caso sencillo resuelto a mano.

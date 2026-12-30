@@ -1,0 +1,545 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.891
+Follow the path of a
+monostatic pulse radar.
+
+2
+00:00:03.941 --> 00:00:07.514
+A pulse generator gates a
+high-power transmitter, and a
+
+3
+00:00:07.554 --> 00:00:12.109
+transmit-receive switch routes
+that burst to the shared antenna.
+
+4
+00:00:12.159 --> 00:00:16.716
+On page ninety-four, the generic
+pulse receiver runs from the
+
+5
+00:00:16.756 --> 00:00:20.333
+T R switch through a
+low-noise amplifier, mixer,
+
+6
+00:00:20.373 --> 00:00:26.148
+intermediate-frequency amplifier,
+detector, video amplifier and display.
+
+7
+00:00:26.198 --> 00:00:29.881
+By contrast, the weather-radar
+block diagram on page
+
+8
+00:00:29.921 --> 00:00:33.533
+ninety-nine specifically
+shows a duplexer feeding a
+
+9
+00:00:33.573 --> 00:00:38.433
+limiter before the mixer and two
+intermediate-frequency stages.
+
+10
+00:00:38.483 --> 00:00:43.322
+On page ninety-three, keep four
+real-world impairments distinct.
+
+11
+00:00:43.372 --> 00:00:48.356
+Thermal noise sets the internal floor,
+clutter consists of unwanted echoes
+
+12
+00:00:48.396 --> 00:00:53.245
+from terrain or sea, interference
+arrives from other radio emitters, and
+
+13
+00:00:53.285 --> 00:00:58.862
+jamming is intentional emission designed
+to saturate or deceive the receiver.
+
+14
+00:01:00.536 --> 00:01:03.495
+A pulse radar measures
+target distance from half
+
+15
+00:01:03.535 --> 00:01:07.134
+the speed of light times
+the round-trip travel time.
+
+16
+00:01:07.184 --> 00:01:12.744
+Because pulses repeat every period T r,
+equal to one over the pulse repetition
+
+17
+00:01:12.784 --> 00:01:19.022
+frequency, an echo must return before the
+next pulse fires to be assigned cleanly.
+
+18
+00:01:19.072 --> 00:01:22.481
+The maximum unambiguous
+range is therefore the speed
+
+19
+00:01:22.521 --> 00:01:26.253
+of light divided by twice
+the repetition frequency.
+
+20
+00:01:26.303 --> 00:01:31.202
+At one kilohertz, that
+limit is 150 kilometres.
+
+21
+00:01:31.252 --> 00:01:36.258
+A strong target at 170 kilometres
+returns after the next
+
+22
+00:01:36.298 --> 00:01:41.296
+transmission and folds down to an
+apparent range of twenty kilometres.
+
+23
+00:01:41.346 --> 00:01:44.750
+Meanwhile, average
+transmitted power equals peak
+
+24
+00:01:44.790 --> 00:01:48.799
+power times pulse width
+times repetition frequency.
+
+25
+00:01:50.479 --> 00:01:53.017
+Students often confuse pulse width with
+
+26
+00:01:53.057 --> 00:01:56.315
+pulse repetition period
+under exam pressure.
+
+27
+00:01:56.365 --> 00:02:00.651
+For a simple uncompressed
+rectangular pulse of duration tau,
+
+28
+00:02:00.691 --> 00:02:04.905
+two targets along the same beam
+separate cleanly when their
+
+29
+00:02:04.945 --> 00:02:10.342
+echoes do not overlap, giving nominal
+range resolution c tau over two.
+
+30
+00:02:10.392 --> 00:02:14.337
+While the transmitter fires,
+the receiver is blanked, so the
+
+31
+00:02:14.377 --> 00:02:18.321
+receiver is blind from zero
+range out to approximately c tau
+
+32
+00:02:18.361 --> 00:02:23.294
+over two, with additional switch
+recovery time increasing that limit.
+
+33
+00:02:23.344 --> 00:02:27.335
+A two-microsecond pulse
+resolves about 300 metres,
+
+34
+00:02:27.375 --> 00:02:31.555
+and a four-microsecond
+pulse resolves 600 metres.
+
+35
+00:02:31.605 --> 00:02:35.082
+Lengthening the pulse puts
+more energy on target at
+
+36
+00:02:35.122 --> 00:02:39.128
+fixed peak power, yet makes
+range resolution coarser.
+
+37
+00:02:40.804 --> 00:02:42.886
+A moving target shifts the carrier
+
+38
+00:02:42.926 --> 00:02:46.022
+frequency of its echo
+by the Doppler effect.
+
+39
+00:02:46.072 --> 00:02:50.712
+Because motion compresses or stretches
+both the outbound wave and the
+
+40
+00:02:50.752 --> 00:02:55.393
+returning reflection, monostatic
+radar carries a factor of two: twice
+
+41
+00:02:55.433 --> 00:03:00.599
+the radial speed times carrier frequency
+divided by the speed of light.
+
+42
+00:03:00.649 --> 00:03:03.947
+Only the component along
+the radar line of sight
+
+43
+00:03:03.987 --> 00:03:08.649
+counts, so multiply speed by
+cosine of the aspect angle theta.
+
+44
+00:03:08.699 --> 00:03:13.400
+An aircraft closing at 150
+metres per second at sixty
+
+45
+00:03:13.440 --> 00:03:18.731
+degrees off the beam has a radial
+speed of 75 metres per second.
+
+46
+00:03:18.781 --> 00:03:22.698
+At ten gigahertz that gives
+a five kilohertz shift.
+
+47
+00:03:22.748 --> 00:03:28.352
+Motion purely across the beam at ninety
+degrees produces zero Doppler shift.
+
+48
+00:03:30.038 --> 00:03:33.718
+Primary air traffic control
+radar illuminates passive
+
+49
+00:03:33.758 --> 00:03:37.859
+aircraft and measures range and
+azimuth without needing any
+
+50
+00:03:37.899 --> 00:03:43.163
+onboard transponder, yet it cannot
+read identity or altitude directly.
+
+51
+00:03:43.213 --> 00:03:49.866
+Recognise S band around 2.7 to 2.9
+gigahertz on page ninety-seven.
+
+52
+00:03:49.916 --> 00:03:53.274
+Airborne weather radar maps
+precipitation and terrain
+
+53
+00:03:53.314 --> 00:03:56.609
+out to roughly two hundred
+to three hundred nautical
+
+54
+00:03:56.649 --> 00:04:00.911
+miles with pulse widths from one
+to twenty-five microseconds.
+
+55
+00:04:00.961 --> 00:04:05.026
+Compare its two frequency
+bands at equal dish diameter.
+
+56
+00:04:05.076 --> 00:04:09.225
+X band from 8 to 12.5
+gigahertz has the shorter
+
+57
+00:04:09.265 --> 00:04:13.935
+wavelength, giving a narrower beam
+and sharper angular resolution.
+
+58
+00:04:13.985 --> 00:04:18.640
+However, heavy rain attenuates
+X band much more strongly, so C
+
+59
+00:04:18.680 --> 00:04:23.877
+band from four to eight gigahertz
+penetrates deep storms better.
+
+60
+00:04:25.559 --> 00:04:29.047
+Secondary surveillance radar
+replaces a weak passive
+
+61
+00:04:29.087 --> 00:04:34.050
+reflection with an active coded
+reply from the aircraft transponder.
+
+62
+00:04:34.100 --> 00:04:37.871
+The ground station interrogates on 1030
+
+63
+00:04:37.911 --> 00:04:43.254
+megahertz, and the transponder
+answers on 1090 megahertz.
+
+64
+00:04:43.304 --> 00:04:47.109
+Because each leg is a one-way
+radio link instead of a
+
+65
+00:04:47.149 --> 00:04:51.679
+fourth-power echo, SSR needs far
+less transmit power and adds
+
+66
+00:04:51.719 --> 00:04:57.147
+rich flight data while ground antenna
+pointing still provides azimuth.
+
+67
+00:04:57.197 --> 00:05:00.836
+Know all three modes on page 102.
+
+68
+00:05:00.886 --> 00:05:05.048
+Mode A returns the four-digit
+identification code, Mode C
+
+69
+00:05:05.088 --> 00:05:08.880
+adds barometric pressure
+altitude, and Mode S adds a
+
+70
+00:05:08.920 --> 00:05:13.840
+unique selective address plus
+cooperative data link messaging.
+
+71
+00:05:13.890 --> 00:05:19.485
+Side-lobe suppression pulses keep off-beam
+aircraft from answering spuriously.
+
+72
+00:05:21.175 --> 00:05:27.298
+Automatic dependent surveillance broadcast
+takes one step further beyond SSR.
+
+73
+00:05:27.348 --> 00:05:32.092
+Instead of waiting for a rotating
+ground beam to interrogate it, the
+
+74
+00:05:32.132 --> 00:05:36.525
+aircraft derives its own position
+from GNSS and periodically
+
+75
+00:05:36.565 --> 00:05:42.684
+broadcasts position, altitude and velocity
+to ground stations and nearby aircraft.
+
+76
+00:05:42.734 --> 00:05:46.913
+It operates on 1090 megahertz, sharing the
+
+77
+00:05:46.953 --> 00:05:52.628
+frequency with SSR replies,
+or on 978 megahertz.
+
+78
+00:05:52.678 --> 00:05:58.071
+Exam questions love this overlap:
+receiving a 1090 megahertz
+
+79
+00:05:58.111 --> 00:06:03.824
+transmission alone cannot prove that a
+ground radar interrogated the aircraft.
+
+80
+00:06:03.874 --> 00:06:08.017
+Also note page sixty-three's
+broad heading—ADS-B delivers
+
+81
+00:06:08.057 --> 00:06:13.936
+surveillance data rather than issuing
+TCAS collision-avoidance manoeuvres.
+
+82
+00:06:15.616 --> 00:06:19.878
+Because the 2021 final revisited
+matching, close with a
+
+83
+00:06:19.918 --> 00:06:23.873
+focused review of transmission
+lines and lumped networks.
+
+84
+00:06:23.923 --> 00:06:28.237
+For load Z L on a real line Z
+zero, the reflection coefficient
+
+85
+00:06:28.277 --> 00:06:33.472
+magnitude squared gives the fraction
+of incident power bouncing back.
+
+86
+00:06:33.522 --> 00:06:37.325
+From standing wave ratio,
+recover reflection
+
+87
+00:06:37.365 --> 00:06:41.995
+magnitude as ROE minus
+one over ROE plus one.
+
+88
+00:06:42.045 --> 00:06:47.923
+An ROE of two reflects one ninth of
+incident power, about eleven percent;
+
+89
+00:06:47.963 --> 00:06:54.232
+an ROE of three gives magnitude one
+half, reflecting twenty-five percent.
+
+90
+00:06:54.282 --> 00:06:58.262
+On a Smith chart, normalise
+by Z zero, flip diametrically
+
+91
+00:06:58.302 --> 00:07:01.930
+to move between impedance
+and admittance, add series
+
+92
+00:07:01.970 --> 00:07:05.528
+reactance on constant
+resistance circles, add shunt
+
+93
+00:07:05.568 --> 00:07:09.408
+susceptance on constant
+conductance circles, and rotate
+
+94
+00:07:09.448 --> 00:07:14.524
+clockwise towards the generator by
+half a wavelength per full turn.
+
+95
+00:07:14.574 --> 00:07:18.407
+A quarter-wave section of
+impedance square root of R
+
+96
+00:07:18.447 --> 00:07:22.745
+L times R zero matches two
+real resistances directly.
+
+97
+00:07:24.439 --> 00:07:29.283
+Work one complete lumped match
+so you never get stuck on signs.
+
+98
+00:07:29.333 --> 00:07:34.968
+Match a load of 100 plus j 100
+ohms to fifty ohms using a shunt
+
+99
+00:07:35.008 --> 00:07:40.459
+capacitor at the load followed by a
+series inductor towards the source.
+
+100
+00:07:40.509 --> 00:07:46.184
+First invert impedance to admittance:
+five minus j five millisiemens.
+
+101
+00:07:46.234 --> 00:07:50.824
+Shunt susceptance leaves conductance
+g fixed at five millisiemens,
+
+102
+00:07:50.864 --> 00:07:56.265
+and we need the real part of its
+inverted impedance to equal fifty ohms.
+
+103
+00:07:56.315 --> 00:08:00.604
+That requires total susceptance
+b prime equal to the square
+
+104
+00:08:00.644 --> 00:08:06.718
+root of g over fifty minus g
+squared, giving 8.66 millisiemens.
+
+105
+00:08:06.768 --> 00:08:10.385
+Subtracting minus five leaves 13.66
+
+106
+00:08:10.425 --> 00:08:13.941
+millisiemens of added
+capacitive susceptance.
+
+107
+00:08:13.991 --> 00:08:19.404
+Inverting five plus j 8.66
+millisiemens yields fifty minus
+
+108
+00:08:19.444 --> 00:08:26.667
+j 86.6 ohms, so the series
+inductor must add plus 86.6 ohms.
+
+109
+00:08:26.717 --> 00:08:35.302
+Dividing by two pi times frequency
+gives 217.4 picofarads and 1.378
+
+110
+00:08:35.342 --> 00:08:41.155
+microhenries at ten megahertz, and
+exactly half of each at twenty megahertz.

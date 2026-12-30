@@ -1,0 +1,1102 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.781
+Before touching a single
+compressor map, separate
+
+2
+00:00:03.821 --> 00:00:07.892
+three conditions that students
+routinely mix up on exams.
+
+3
+00:00:07.942 --> 00:00:10.633
+First watch the reference
+condition appear.
+
+4
+00:00:10.683 --> 00:00:16.355
+It is simply the fixed sea-level pressure
+and temperature pair used to scale the map
+
+5
+00:00:16.395 --> 00:00:23.342
+axes, such as 300 kelvin with 1 bar in the
+exercises, or ISA sea level in the manual.
+
+6
+00:00:23.392 --> 00:00:26.981
+Second look at item two,
+the design condition.
+
+7
+00:00:27.031 --> 00:00:30.581
+This is the flight point where
+the engine was sized, which
+
+8
+00:00:30.621 --> 00:00:34.622
+is often high-altitude cruise
+rather than sea-level static.
+
+9
+00:00:34.672 --> 00:00:38.478
+Third look at item three,
+the current operating point.
+
+10
+00:00:38.528 --> 00:00:41.254
+This is the new altitude, Mach number, and
+
+11
+00:00:41.294 --> 00:00:45.001
+throttle setting you are
+asked to solve off-design.
+
+12
+00:00:45.051 --> 00:00:49.439
+Finally watch the normalised
+throttle parameter form as the ratio
+
+13
+00:00:49.479 --> 00:00:54.393
+of current firing-to-inlet temperature
+ratio over its design value.
+
+14
+00:00:54.443 --> 00:01:00.701
+That ratio equals exactly 1 at design,
+never necessarily at the reference day.
+
+15
+00:01:02.379 --> 00:01:06.186
+One corrected flow reading on
+a compressor map can represent
+
+16
+00:01:06.226 --> 00:01:11.449
+completely different physical air flows
+depending on local total conditions.
+
+17
+00:01:11.499 --> 00:01:14.581
+Watch the map reading appear first at 32
+
+18
+00:01:14.621 --> 00:01:17.832
+kilograms per second of
+corrected mass flow.
+
+19
+00:01:17.882 --> 00:01:21.686
+Now look at the first case on a
+reference day, where both the
+
+20
+00:01:21.726 --> 00:01:25.982
+dimensionless total temperature
+and pressure ratios equal 1.
+
+21
+00:01:26.032 --> 00:01:30.245
+Multiplying by the pressure factor
+and dividing by the square root of
+
+22
+00:01:30.285 --> 00:01:35.626
+the temperature factor leaves the
+actual flow at 32 kilograms per second.
+
+23
+00:01:35.676 --> 00:01:40.935
+Next move behind an upstream compressor
+to station twenty-five, where compression
+
+24
+00:01:40.975 --> 00:01:48.325
+has raised the local temperature factor
+to 1.21 and the pressure factor to 1.65.
+
+25
+00:01:48.375 --> 00:01:54.009
+Dividing 1.65 by the square
+root of 1.21 multiplies the
+
+26
+00:01:54.049 --> 00:02:00.281
+reading by 1.5, yielding 48 kilograms
+per second of physical air.
+
+27
+00:02:00.331 --> 00:02:03.304
+Finally climb to high,
+cold cruise air with
+
+28
+00:02:03.344 --> 00:02:09.368
+temperature factor 0.81
+and pressure factor 0.45.
+
+29
+00:02:09.418 --> 00:02:16.201
+Dividing 0.45 by 0.9 cuts the
+reading in half to 16 kilograms
+
+30
+00:02:16.241 --> 00:02:21.382
+per second, proving why you must
+always use the map's own station.
+
+31
+00:02:23.046 --> 00:02:27.783
+Watch the compressor map axes appear,
+with corrected inlet mass flow
+
+32
+00:02:27.823 --> 00:02:33.582
+along the horizontal axis and compressor
+pressure ratio up the vertical axis.
+
+33
+00:02:33.632 --> 00:02:38.203
+We want to see why a fixed turbine
+throat shapes the entire map.
+
+34
+00:02:38.253 --> 00:02:41.020
+Now watch a straight
+line shoot out from the
+
+35
+00:02:41.060 --> 00:02:44.982
+origin for the design
+firing-to-inlet temperature ratio.
+
+36
+00:02:45.032 --> 00:02:49.188
+Writing mass conservation between
+the compressor inlet and choked
+
+37
+00:02:49.228 --> 00:02:53.384
+station four forces corrected flow
+to be strictly proportional to
+
+38
+00:02:53.424 --> 00:02:58.099
+pressure ratio whenever firing-to-inlet
+temperature ratio is fixed.
+
+39
+00:02:58.149 --> 00:03:01.621
+Watch a whole fan of straight
+lines spread out as you
+
+40
+00:03:01.661 --> 00:03:06.052
+vary that normalised temperature
+ratio above or below design.
+
+41
+00:03:06.102 --> 00:03:09.738
+Higher firing temperatures tilt
+the line steeper to the left,
+
+42
+00:03:09.778 --> 00:03:13.805
+while lower firing temperatures
+tilt it flatter to the right.
+
+43
+00:03:13.855 --> 00:03:17.172
+Anywhere along one of those
+straight lines satisfies
+
+44
+00:03:17.212 --> 00:03:21.242
+continuity, which tells us one
+equation is still missing.
+
+45
+00:03:21.292 --> 00:03:26.587
+Mass conservation alone cannot tell the
+compressor where on its line to sit.
+
+46
+00:03:28.253 --> 00:03:31.205
+Watch the dark operating
+line slice across the
+
+47
+00:03:31.245 --> 00:03:34.132
+straight continuity rays
+as we add the second
+
+48
+00:03:34.172 --> 00:03:38.946
+physical law, the shaft work balance
+between compressor and turbine.
+
+49
+00:03:38.996 --> 00:03:42.364
+Matching work fixes the
+compressor pressure ratio
+
+50
+00:03:42.404 --> 00:03:45.354
+for each firing-to-inlet
+temperature ratio,
+
+51
+00:03:45.394 --> 00:03:49.430
+collapsing every valid state
+onto one operating line.
+
+52
+00:03:49.480 --> 00:03:54.677
+Mark the hollow design dot where the
+design ray crosses that operating line.
+
+53
+00:03:54.727 --> 00:03:57.718
+From here, every
+gas-generator quantity moves
+
+54
+00:03:57.758 --> 00:04:01.476
+together as a function of
+a single throttle ratio.
+
+55
+00:04:01.526 --> 00:04:06.211
+Now watch the filled dot walk smoothly
+down the operating line as firing
+
+56
+00:04:06.251 --> 00:04:14.608
+temperature drops from 1600 kelvin down to
+1200 kelvin at fixed inlet temperature.
+
+57
+00:04:14.658 --> 00:04:19.387
+Look at the three response ratios
+beside the map as the dot settles.
+
+58
+00:04:19.437 --> 00:04:23.604
+Pressure ratio drops steepest,
+corrected mass flow falls at an
+
+59
+00:04:23.644 --> 00:04:27.540
+intermediate rate, and corrected
+shaft speed drops slowest
+
+60
+00:04:27.580 --> 00:04:32.681
+because speed varies only as the
+square root of the temperature ratio.
+
+61
+00:04:34.367 --> 00:04:38.787
+Here is a question before the dot
+moves: can flying into a warmer inlet
+
+62
+00:04:38.827 --> 00:04:43.763
+produce the exact same compressor map
+point as pulling the throttle back?
+
+63
+00:04:43.813 --> 00:04:47.725
+Watch the filled dot walk down
+the operating line first as we
+
+64
+00:04:47.765 --> 00:04:52.067
+cut firing temperature while
+keeping inlet temperature fixed.
+
+65
+00:04:52.117 --> 00:04:57.022
+Now watch the dot reset to design, then
+walk down the very same path while
+
+66
+00:04:57.062 --> 00:05:02.491
+firing temperature stays fixed and inlet
+total temperature warms up instead.
+
+67
+00:05:02.541 --> 00:05:06.464
+Both changes cut the firing-to-inlet
+temperature ratio to
+
+68
+00:05:06.504 --> 00:05:11.957
+0.875, landing on the exact
+same map point with the exact
+
+69
+00:05:11.997 --> 00:05:16.172
+same compressor pressure ratio
+and corrected mass flow.
+
+70
+00:05:16.222 --> 00:05:19.821
+Yet look at the two columns
+on the right: the actual air
+
+71
+00:05:19.861 --> 00:05:23.460
+flow and physical shaft speed
+differ because warming the
+
+72
+00:05:23.500 --> 00:05:27.359
+inlet changes the local
+temperature correction factor.
+
+73
+00:05:27.409 --> 00:05:31.978
+So yes, two completely different
+flight causes share one map point,
+
+74
+00:05:32.018 --> 00:05:36.978
+while their physical numbers diverge
+once you undo the corrections.
+
+75
+00:05:38.660 --> 00:05:42.397
+Exam maps rarely place the
+operating point cleanly on a
+
+76
+00:05:42.437 --> 00:05:47.114
+grid line, so you need fast linear
+interpolation between ticks.
+
+77
+00:05:47.164 --> 00:05:52.638
+Watch pressure ratio 9.2 land
+between grid ticks 8 up to 11,
+
+78
+00:05:52.678 --> 00:05:57.215
+sitting exactly four-tenths of
+the way across that interval.
+
+79
+00:05:57.265 --> 00:06:01.105
+Apply that same four-tenths
+fraction to the corrected flows
+
+80
+00:06:01.145 --> 00:06:06.623
+at those ticks, starting from 42
+up to 54 kilograms per second.
+
+81
+00:06:06.673 --> 00:06:13.492
+Adding four-tenths of the 12-kilogram
+span yields 46.8 kilograms per second.
+
+82
+00:06:13.542 --> 00:06:18.241
+Now watch a second common map
+step used in turbofan problems.
+
+83
+00:06:18.291 --> 00:06:23.168
+The core map reads an overall
+pressure ratio of 28.5,
+
+84
+00:06:23.208 --> 00:06:28.817
+while the separate fan map gives
+a fan pressure ratio of 1.90.
+
+85
+00:06:28.867 --> 00:06:33.207
+Because pressure ratios multiply
+along the core path, dividing
+
+86
+00:06:33.247 --> 00:06:39.425
+overall pressure ratio 28.5
+by fan pressure ratio 1.90
+
+87
+00:06:39.465 --> 00:06:45.043
+isolates the downstream core compressor
+pressure ratio at exactly 15.
+
+88
+00:06:46.713 --> 00:06:51.253
+Watch the turbine chart appear with
+turbine temperature ratio across the
+
+89
+00:06:51.293 --> 00:06:56.668
+bottom, pressure ratio up the side, and
+the dark efficiency curve linking them.
+
+90
+00:06:56.718 --> 00:07:01.284
+Every valid turbine state must
+sit on that efficiency curve.
+
+91
+00:07:01.334 --> 00:07:04.316
+Now watch the continuity
+line from choked station
+
+92
+00:07:04.356 --> 00:07:07.974
+four to the nozzle throat
+cross the efficiency curve.
+
+93
+00:07:08.024 --> 00:07:12.708
+That single intersection locks both
+the turbine temperature ratio and
+
+94
+00:07:12.748 --> 00:07:17.890
+pressure ratio whenever throat area
+and throat Mach number stay fixed.
+
+95
+00:07:17.940 --> 00:07:23.771
+Watch what happens when an actuator opens
+the nozzle throat area by 15 percent.
+
+96
+00:07:23.821 --> 00:07:26.929
+The continuity line tilts
+downward, sliding the
+
+97
+00:07:26.969 --> 00:07:30.279
+crossing to lower temperature
+and pressure ratios,
+
+98
+00:07:30.319 --> 00:07:34.890
+which means the turbine extracts
+more work per kilogram of gas.
+
+99
+00:07:34.940 --> 00:07:38.825
+Look over at the compressor map
+on the right as that happens.
+
+100
+00:07:38.875 --> 00:07:42.416
+More turbine work shifts the
+entire compressor operating
+
+101
+00:07:42.456 --> 00:07:45.742
+line rightward to higher
+corrected flow, pulling the
+
+102
+00:07:45.782 --> 00:07:50.224
+compressor safely away from surge,
+which lies on the upper left.
+
+103
+00:07:51.902 --> 00:07:56.583
+In some problems, such as Exercise
+5A scenario two, the controller
+
+104
+00:07:56.623 --> 00:08:01.557
+holds corrected shaft speed constant
+instead of firing temperature.
+
+105
+00:08:01.607 --> 00:08:05.262
+Watch the speed relation
+lock first: with unchanged
+
+106
+00:08:05.302 --> 00:08:09.030
+turbine ratios, holding
+corrected speed fixed forces
+
+107
+00:08:09.070 --> 00:08:13.913
+the normalised firing-to-inlet
+temperature ratio to equal 1.
+
+108
+00:08:13.963 --> 00:08:16.626
+Now watch the inlet total temperature rise
+
+109
+00:08:16.666 --> 00:08:22.809
+from 249 kelvin at
+design up to 267 kelvin.
+
+110
+00:08:22.859 --> 00:08:26.810
+To keep the ratio constant,
+firing temperature scales upward
+
+111
+00:08:26.850 --> 00:08:35.514
+in exact proportion, climbing
+from 1660 kelvin to 1780 kelvin.
+
+112
+00:08:35.564 --> 00:08:38.487
+Next look at physical rotational speed.
+
+113
+00:08:38.537 --> 00:08:42.136
+Because physical speed equals
+corrected speed times the
+
+114
+00:08:42.176 --> 00:08:45.774
+square root of inlet temperature
+ratio, the shaft spins
+
+115
+00:08:45.814 --> 00:08:54.698
+faster by the square root of 267 over
+249, an increase of 3.6 percent.
+
+116
+00:08:54.748 --> 00:08:57.792
+Finally look at the last
+check line on the board.
+
+117
+00:08:57.842 --> 00:09:03.818
+Always compare that new 1780 kelvin
+firing temperature against the
+
+118
+00:09:03.858 --> 00:09:09.191
+engine's maximum temperature limit before
+accepting the constant-speed assumption.
+
+119
+00:09:10.877 --> 00:09:15.253
+At maximum throttle, the engine
+control system enforces two dominant
+
+120
+00:09:15.293 --> 00:09:20.773
+structural limits that meet at a single
+switching point called the theta break.
+
+121
+00:09:20.823 --> 00:09:24.781
+Watch the two control plots appear
+against dimensionless flight
+
+122
+00:09:24.821 --> 00:09:28.589
+total temperature: compressor
+pressure ratio on the left and
+
+123
+00:09:28.629 --> 00:09:33.484
+firing temperature on the right, each
+with a horizontal red limit line.
+
+124
+00:09:33.534 --> 00:09:37.236
+Start on the left at low
+dimensionless flight temperature.
+
+125
+00:09:37.286 --> 00:09:41.306
+Running at maximum firing temperature
+would exceed the compressor
+
+126
+00:09:41.346 --> 00:09:45.304
+pressure cap, so the controller
+holds pressure ratio flat on its
+
+127
+00:09:45.344 --> 00:09:50.254
+ceiling while firing temperature climbs
+linearly with flight temperature.
+
+128
+00:09:50.304 --> 00:09:53.470
+Now watch the dot arrive
+at the theta break, the
+
+129
+00:09:53.510 --> 00:09:57.200
+unique point where both
+limits act simultaneously.
+
+130
+00:09:57.250 --> 00:09:59.711
+Move to the right beyond the break.
+
+131
+00:09:59.761 --> 00:10:04.604
+Now firing temperature hits its red
+material ceiling and stays flat,
+
+132
+00:10:04.644 --> 00:10:09.486
+forcing the firing-to-inlet temperature
+ratio downward so compressor
+
+133
+00:10:09.526 --> 00:10:14.614
+pressure ratio, corrected flow,
+and corrected speed all fall away.
+
+134
+00:10:14.664 --> 00:10:19.670
+Finally watch a higher throttle ratio
+slide the entire theta break rightward,
+
+135
+00:10:19.710 --> 00:10:25.564
+holding full compressor pressure ratio to
+higher flight Mach numbers or hotter days.
+
+136
+00:10:27.252 --> 00:10:32.750
+Let us locate the theta break and pick
+the active limit in four quick steps.
+
+137
+00:10:32.800 --> 00:10:36.956
+First compute the throttle ratio
+by dividing the maximum firing
+
+138
+00:10:36.996 --> 00:10:41.684
+temperature of 1980 kelvin by
+the pressure-limited sea-level
+
+139
+00:10:41.724 --> 00:10:49.400
+static firing temperature of 1800
+kelvin, giving a throttle ratio of 1.10.
+
+140
+00:10:49.450 --> 00:10:54.289
+Next find the flight Mach number where
+the break occurs on a reference day.
+
+141
+00:10:54.339 --> 00:10:59.392
+Solving the ram heating factor
+equal to 1.10 for cold air
+
+142
+00:10:59.432 --> 00:11:06.742
+with specific heat ratio 1.4 gives
+a break Mach number of 0.707.
+
+143
+00:11:06.792 --> 00:11:09.067
+Now evaluate a flight condition with
+
+144
+00:11:09.107 --> 00:11:13.444
+dimensionless total
+temperature equal to 0.90.
+
+145
+00:11:13.494 --> 00:11:20.534
+Since 0.90 sits below the
+break at 1.10, multiply 0.90
+
+146
+00:11:20.574 --> 00:11:25.844
+by the sea-level static
+temperature of 1800 kelvin to
+
+147
+00:11:25.884 --> 00:11:32.182
+obtain a scheduled firing
+temperature of 1620 kelvin.
+
+148
+00:11:32.232 --> 00:11:36.212
+Look at the final line on the
+board showing which limit acts:
+
+149
+00:11:36.252 --> 00:11:40.101
+below the break, compressor
+pressure ratio is pinned at its
+
+150
+00:11:40.141 --> 00:11:44.643
+ceiling while turbine temperature
+remains safely below maximum.
+
+151
+00:11:46.333 --> 00:11:50.370
+Watch how corrected parameters
+collapse full-throttle turbojet
+
+152
+00:11:50.410 --> 00:11:54.315
+performance across three completely
+different altitudes onto
+
+153
+00:11:54.355 --> 00:11:58.913
+nearly one curve against dimensionless
+flight total temperature.
+
+154
+00:11:58.963 --> 00:12:02.508
+Look at the corrected thrust
+plot on the left first,
+
+155
+00:12:02.548 --> 00:12:06.965
+drawn for sea level, 6
+kilometres, and 11 kilometres.
+
+156
+00:12:07.015 --> 00:12:11.499
+At low Mach numbers near the start
+of each curve, corrected thrust
+
+157
+00:12:11.539 --> 00:12:16.618
+dips downward as incoming ram drag
+grows faster than ram compression.
+
+158
+00:12:16.668 --> 00:12:21.128
+Then watch the curve flatten into a
+nearly horizontal plateau all the
+
+159
+00:12:21.168 --> 00:12:25.433
+way up to the theta break, because
+the controller keeps compressor
+
+160
+00:12:25.473 --> 00:12:30.388
+pressure ratio and corrected mass
+flow pinned at their maximum values.
+
+161
+00:12:30.438 --> 00:12:34.215
+Past the theta break, watch
+corrected thrust drop steeply
+
+162
+00:12:34.255 --> 00:12:38.232
+across all three altitudes as
+the firing temperature ceiling
+
+163
+00:12:38.272 --> 00:12:42.974
+caps the burner and throttles back
+the compressor pressure ratio.
+
+164
+00:12:43.024 --> 00:12:47.087
+Finally glance at the corrected
+specific fuel consumption plot on
+
+165
+00:12:47.127 --> 00:12:51.189
+the right, where the same collapse
+pulls all three altitudes into
+
+166
+00:12:51.229 --> 00:12:55.556
+a tight band that peaks near the
+break and then eases downward.
+
+167
+00:12:57.246 --> 00:13:01.267
+Now let us watch what happens to
+actual, uncorrected performance
+
+168
+00:13:01.307 --> 00:13:06.542
+when an aircraft climbs at a
+constant flight Mach number of 0.8.
+
+169
+00:13:06.592 --> 00:13:12.282
+Start the dot at sea level on the left,
+where ambient air is warm and dense.
+
+170
+00:13:12.332 --> 00:13:15.546
+Watch the aircraft climb
+through the troposphere.
+
+171
+00:13:15.596 --> 00:13:20.563
+Ambient and total pressure plunge rapidly
+with altitude, dragging actual free
+
+172
+00:13:20.603 --> 00:13:26.089
+thrust downward almost directly with the
+freestream pressure correction factor.
+
+173
+00:13:26.139 --> 00:13:29.331
+At the same time, ambient
+air grows colder all
+
+174
+00:13:29.371 --> 00:13:33.234
+the way up to the tropopause
+at 11 kilometres.
+
+175
+00:13:33.284 --> 00:13:36.431
+Because actual specific fuel
+consumption scales with
+
+176
+00:13:36.471 --> 00:13:39.680
+the square root of the
+temperature correction factor,
+
+177
+00:13:39.720 --> 00:13:43.318
+fuel burn per newton drops
+steadily during the climb.
+
+178
+00:13:43.368 --> 00:13:45.620
+Now pass 11 kilometres into the
+
+179
+00:13:45.660 --> 00:13:49.545
+stratosphere, where static
+temperature stays constant.
+
+180
+00:13:49.595 --> 00:13:53.458
+Specific fuel consumption
+flattens out, while actual thrust
+
+181
+00:13:53.498 --> 00:13:58.413
+keeps falling because total pressure
+continues to drop with altitude.
+
+182
+00:14:00.077 --> 00:14:04.149
+At a fixed altitude and flight
+Mach number, pulling the throttle
+
+183
+00:14:04.189 --> 00:14:08.972
+back does not change specific fuel
+consumption in just one direction.
+
+184
+00:14:09.022 --> 00:14:11.536
+Watch the dot begin on the right at full
+
+185
+00:14:11.576 --> 00:14:14.671
+throttle on the classic
+throttle hook plot.
+
+186
+00:14:14.721 --> 00:14:18.415
+Now slide the throttle back
+toward intermediate thrust.
+
+187
+00:14:18.465 --> 00:14:21.982
+Lower firing temperature
+slows the exhaust jet closer
+
+188
+00:14:22.022 --> 00:14:25.339
+to flight speed, so the
+blue propulsive efficiency
+
+189
+00:14:25.379 --> 00:14:29.555
+curve climbs and specific fuel
+consumption dips downward.
+
+190
+00:14:29.605 --> 00:14:34.664
+Watch the dark yellow fuel consumption
+curve pass through its clear minimum at
+
+191
+00:14:34.704 --> 00:14:40.283
+part thrust, where the balance between
+propulsive gain and thermal loss is best.
+
+192
+00:14:40.333 --> 00:14:43.218
+Keep pulling the throttle
+down toward idle.
+
+193
+00:14:43.268 --> 00:14:46.847
+Now compressor pressure ratio
+collapses so far that the
+
+194
+00:14:46.887 --> 00:14:50.203
+orange thermal efficiency
+plunges, overwhelming the
+
+195
+00:14:50.243 --> 00:14:55.132
+propulsive gain and driving specific
+fuel consumption sharply upward.
+
+196
+00:14:56.824 --> 00:15:01.377
+Once you read corrected performance
+from a chart or formula, remember that
+
+197
+00:15:01.417 --> 00:15:06.359
+thrust and fuel consumption undo their
+corrections with different factors.
+
+198
+00:15:06.409 --> 00:15:10.405
+Watch the first conversion:
+a corrected thrust of 46
+
+199
+00:15:10.445 --> 00:15:14.304
+kilonewtons at a freestream
+pressure correction factor of
+
+200
+00:15:14.344 --> 00:15:21.398
+0.42 multiplies directly to 19.3
+kilonewtons of actual free thrust.
+
+201
+00:15:21.448 --> 00:15:26.493
+Next look at fuel consumption: a
+corrected value of 32 milligrams per
+
+202
+00:15:26.533 --> 00:15:32.172
+newton second at a temperature
+correction factor of 0.81 multiplies by
+
+203
+00:15:32.212 --> 00:15:41.015
+the square root of 0.81, which is 0.9,
+giving 28.8 milligrams per newton second.
+
+204
+00:15:41.065 --> 00:15:43.816
+Watch the rule lock in at the bottom.
+
+205
+00:15:43.866 --> 00:15:47.378
+Thrust always scales with
+freestream total pressure
+
+206
+00:15:47.418 --> 00:15:51.321
+ratio delta zero, even when
+inlet recovery differs.
+
+207
+00:15:51.371 --> 00:15:54.560
+Specific fuel consumption
+scales solely with the
+
+208
+00:15:54.600 --> 00:15:58.313
+square root of total
+temperature ratio theta zero.
+
+209
+00:15:59.991 --> 00:16:03.418
+Whenever an exam asks you to
+compare engine performance
+
+210
+00:16:03.458 --> 00:16:06.759
+between two flight conditions,
+structure your written
+
+211
+00:16:06.799 --> 00:16:10.616
+answer in four clear lines
+instead of guessing a trend.
+
+212
+00:16:10.666 --> 00:16:14.240
+First state explicitly which
+quantities stay fixed,
+
+213
+00:16:14.280 --> 00:16:18.243
+such as Mach number, altitude,
+or maximum throttle.
+
+214
+00:16:18.293 --> 00:16:21.617
+Second compute the new
+freestream total temperature
+
+215
+00:16:21.657 --> 00:16:25.114
+and total pressure correction
+factors, remembering to
+
+216
+00:16:25.154 --> 00:16:29.132
+include ram heating inside
+the total temperature ratio.
+
+217
+00:16:29.182 --> 00:16:33.703
+Third check those new factors against
+the theta break to name which control
+
+218
+00:16:33.743 --> 00:16:38.836
+limit acts, or note whether partial
+throttle sets firing temperature directly.
+
+219
+00:16:38.886 --> 00:16:42.653
+Fourth read the shift in the
+corrected map point and undo the
+
+220
+00:16:42.693 --> 00:16:47.036
+corrections separately for thrust
+and specific fuel consumption.
+
+221
+00:16:47.086 --> 00:16:50.494
+Following those four steps
+immediately explains why
+
+222
+00:16:50.534 --> 00:16:54.535
+thrust can drop while fuel
+burn either rises or falls.

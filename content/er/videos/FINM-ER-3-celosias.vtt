@@ -1,0 +1,360 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.057
+Ahora la barra se inclina y forma
+celosías planas y espaciales.
+
+2
+00:00:05.107 --> 00:00:09.057
+Veremos la matriz de rotación,
+cómo se eliminan los modos
+
+3
+00:00:09.097 --> 00:00:12.487
+de sólido rígido, cómo
+saber si una estructura es
+
+4
+00:00:12.527 --> 00:00:17.777
+isostática y cómo se incluyen el peso
+propio y las fuerzas de inercia.
+
+5
+00:00:19.459 --> 00:00:25.570
+Una barra inclinada sigue trabajando solo
+a axil, pero a lo largo de su propio eje.
+
+6
+00:00:25.620 --> 00:00:30.256
+Definimos el eje local equis
+prima del nodo uno al nodo dos.
+
+7
+00:00:30.306 --> 00:00:34.066
+El coseno y el seno del ángulo
+salen de las coordenadas:
+
+8
+00:00:34.106 --> 00:00:39.546
+diferencia de equis entre la longitud,
+y diferencia de y entre la longitud.
+
+9
+00:00:39.596 --> 00:00:43.907
+Los desplazamientos locales se
+obtienen girando los globales con
+
+10
+00:00:43.947 --> 00:00:49.056
+la matriz R, que es ortogonal, así
+que su inversa es su traspuesta.
+
+11
+00:00:49.106 --> 00:00:52.185
+En ejes locales solo la
+dirección axial tiene
+
+12
+00:00:52.225 --> 00:00:56.525
+rigidez, y la transversal no
+aporta nada en primer orden.
+
+13
+00:00:58.201 --> 00:01:04.389
+Las fuerzas también se giran: la fuerza
+global es la traspuesta de R por la local.
+
+14
+00:01:04.439 --> 00:01:10.439
+Sustituyendo, la rigidez global es R
+traspuesta por la local por R, y queda en
+
+15
+00:01:10.479 --> 00:01:17.013
+bloques de más y menos n por n traspuesto,
+con n el vector unitario de la barra.
+
+16
+00:01:17.063 --> 00:01:21.440
+En dos dimensiones esos bloques
+contienen coseno al cuadrado,
+
+17
+00:01:21.480 --> 00:01:25.568
+coseno por seno y seno al
+cuadrado, y en tres dimensiones
+
+18
+00:01:25.608 --> 00:01:30.809
+usamos los tres cosenos directores
+y la matriz es de seis por seis.
+
+19
+00:01:30.859 --> 00:01:34.673
+La deformación es la proyección
+del desplazamiento relativo
+
+20
+00:01:34.713 --> 00:01:38.199
+sobre el eje de la barra,
+dividida por la longitud; la
+
+21
+00:01:38.239 --> 00:01:42.769
+misma matriz sale también de la
+invariancia del trabajo interno.
+
+22
+00:01:44.435 --> 00:01:48.164
+La matriz global es
+semidefinida: los movimientos de
+
+23
+00:01:48.204 --> 00:01:53.048
+sólido rígido no deforman ninguna
+barra y no producen energía.
+
+24
+00:01:53.098 --> 00:01:56.314
+Hay uno en una dimensión,
+tres en el plano,
+
+25
+00:01:56.354 --> 00:02:00.416
+dos traslaciones y un giro,
+y seis en el espacio.
+
+26
+00:02:00.466 --> 00:02:03.666
+El primer método los elimina
+prescribiendo tantos
+
+27
+00:02:03.706 --> 00:02:07.567
+desplazamientos como modos,
+elegidos para impedir todos los
+
+28
+00:02:07.607 --> 00:02:12.718
+movimientos rígidos, por ejemplo un
+nodo fijo y otro que impida el giro.
+
+29
+00:02:12.768 --> 00:02:16.655
+Si las cargas están autoequilibradas,
+como en un avión en
+
+30
+00:02:16.695 --> 00:02:20.651
+vuelo, cualquier elección
+isostática da reacciones nulas y
+
+31
+00:02:20.691 --> 00:02:25.105
+las mismas tensiones; solo
+cambia el desplazamiento rígido.
+
+32
+00:02:25.155 --> 00:02:28.109
+El segundo método usa
+la inversa generalizada
+
+33
+00:02:28.149 --> 00:02:31.426
+espectral, que ignora
+los autovalores nulos.
+
+34
+00:02:31.476 --> 00:02:35.244
+Si tu programa avisa de que la
+matriz es casi singular, te
+
+35
+00:02:35.284 --> 00:02:39.376
+queda un modo rígido sin
+eliminar o un mecanismo interno.
+
+36
+00:02:41.046 --> 00:02:43.632
+Contamos barras más grados de libertad
+
+37
+00:02:43.672 --> 00:02:47.200
+prescritos menos dos
+veces el número de nodos.
+
+38
+00:02:47.250 --> 00:02:52.657
+Si sale negativo, sobran grados de
+libertad y la estructura es un mecanismo.
+
+39
+00:02:52.707 --> 00:02:58.103
+Si sale cero y no hay mecanismos, la
+estructura es isostática: los axiles
+
+40
+00:02:58.143 --> 00:03:04.003
+salen solo del equilibrio, y una
+deformación térmica no produce tensiones.
+
+41
+00:03:04.053 --> 00:03:08.262
+Si sale positivo, es hiperestática:
+los axiles dependen de las
+
+42
+00:03:08.302 --> 00:03:12.305
+rigideces, y los desplazamientos
+impuestos o la temperatura
+
+43
+00:03:12.345 --> 00:03:17.287
+pueden generar tensiones, si no son
+compatibles con las coacciones.
+
+44
+00:03:17.337 --> 00:03:20.925
+Ojo, la cuenta es necesaria
+pero no suficiente: una
+
+45
+00:03:20.965 --> 00:03:24.269
+parte puede tener barras
+de sobra y otra ser un
+
+46
+00:03:24.309 --> 00:03:29.283
+mecanismo, así que la prueba
+definitiva es el rango de la matriz.
+
+47
+00:03:30.953 --> 00:03:34.510
+Un triángulo con base de
+cuatro metros y altura de un
+
+48
+00:03:34.550 --> 00:03:38.243
+metro, articulado a la izquierda
+y con apoyo móvil a la
+
+49
+00:03:38.283 --> 00:03:43.180
+derecha, y una carga de diez
+kilonewtons hacia abajo en el vértice.
+
+50
+00:03:43.230 --> 00:03:48.817
+Tres barras y tres reacciones para seis
+grados de libertad: es isostática.
+
+51
+00:03:48.867 --> 00:03:52.279
+Por simetría cada apoyo
+lleva la mitad de la carga.
+
+52
+00:03:52.329 --> 00:03:57.819
+El equilibrio del vértice da en cada
+diagonal un axil de menos P partido por
+
+53
+00:03:57.859 --> 00:04:04.887
+dos veces el seno del ángulo, es decir,
+menos 11.18 kilonewtons, de compresión.
+
+54
+00:04:04.937 --> 00:04:08.458
+Y el equilibrio del nudo
+izquierdo da en la barra
+
+55
+00:04:08.498 --> 00:04:13.862
+inferior P por L entre cuatro h,
+diez kilonewtons de tracción.
+
+56
+00:04:15.532 --> 00:04:19.508
+El peso propio de una barra se
+reparte como fuerzas nodales
+
+57
+00:04:19.548 --> 00:04:24.051
+equivalentes: con interpolación
+lineal, la mitad a cada nodo.
+
+58
+00:04:24.101 --> 00:04:26.646
+Si la estructura acelera como un sólido
+
+59
+00:04:26.686 --> 00:04:30.416
+rígido, la tratamos como
+un problema casi estático.
+
+60
+00:04:30.466 --> 00:04:32.964
+Según d'Alembert añadimos en cada nodo la
+
+61
+00:04:33.004 --> 00:04:36.283
+fuerza de inercia menos
+masa por aceleración.
+
+62
+00:04:36.333 --> 00:04:40.093
+Así cargas, peso e inercia
+quedan autoequilibrados, y
+
+63
+00:04:40.133 --> 00:04:44.784
+basta con apoyos isostáticos
+que eliminen los modos rígidos.
+
+64
+00:04:44.834 --> 00:04:47.701
+Las reacciones deben salir nulas: si no lo
+
+65
+00:04:47.741 --> 00:04:51.483
+son, el equilibrio global
+de tus cargas está mal.
+
+66
+00:04:51.533 --> 00:04:54.627
+Es la comprobación clave
+del segundo trabajo.
+
+67
+00:04:56.299 --> 00:04:58.913
+Las preguntas típicas de este tema.
+
+68
+00:04:58.963 --> 00:05:04.108
+La deducción de la rigidez global y la
+ortogonalidad de la matriz de rotación.
+
+69
+00:05:04.158 --> 00:05:07.401
+Qué grados de libertad
+prescribes y por qué impiden
+
+70
+00:05:07.441 --> 00:05:11.589
+todos los movimientos rígidos
+sin añadir reacciones de más.
+
+71
+00:05:11.639 --> 00:05:16.140
+Por qué las reacciones salen nulas
+cuando las cargas están en equilibrio.
+
+72
+00:05:16.190 --> 00:05:19.000
+Y cómo detectas un mecanismo: matriz
+
+73
+00:05:19.040 --> 00:05:23.110
+singular, rango deficiente
+o autovalores nulos.

@@ -1,0 +1,931 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.134
+In this final video we remove the
+bypass duct completely and turn
+
+2
+00:00:05.174 --> 00:00:10.287
+turbine work into external shaft
+power, starting with the turboprop.
+
+3
+00:00:10.337 --> 00:00:14.069
+Watch the familiar twin-spool
+turbojet appear first on
+
+4
+00:00:14.109 --> 00:00:18.230
+screen with its purple high
+shaft and green low shaft.
+
+5
+00:00:18.280 --> 00:00:21.572
+Now watch the low-pressure
+compressor disappear in the
+
+6
+00:00:21.612 --> 00:00:25.026
+free-turbine arrangement while
+a reduction gearbox and a
+
+7
+00:00:25.066 --> 00:00:29.426
+large external propeller mount
+onto the green low-pressure shaft.
+
+8
+00:00:29.476 --> 00:00:33.573
+Look at the power bars below the
+engine: the high-pressure turbine
+
+9
+00:00:33.613 --> 00:00:38.023
+still runs the gas generator compressor,
+while the low-pressure turbine
+
+10
+00:00:38.063 --> 00:00:43.115
+now devotes its entire output to turning
+the propeller through the gearbox.
+
+11
+00:00:43.165 --> 00:00:46.519
+Because the low-pressure
+turbine extracts almost all
+
+12
+00:00:46.559 --> 00:00:50.044
+the remaining gas enthalpy,
+very little total pressure
+
+13
+00:00:50.084 --> 00:00:54.090
+and kinetic energy stay behind
+for the core exhaust jet.
+
+14
+00:00:55.754 --> 00:01:00.170
+Turboprops appear in two shaft
+arrangements in the course, so check which
+
+15
+00:01:00.210 --> 00:01:05.382
+components share the green low-pressure
+shaft before writing the power scaling.
+
+16
+00:01:05.432 --> 00:01:10.223
+First, in a free power turbine with
+no low-pressure compressor, the gas
+
+17
+00:01:10.263 --> 00:01:14.578
+generator solves on its own and
+delivered propeller power scales
+
+18
+00:01:14.618 --> 00:01:20.275
+directly with core mass flow, firing
+temperature, and low-turbine drop factor.
+
+19
+00:01:20.325 --> 00:01:25.297
+Second, when the low-pressure turbine
+drives both a booster compressor and the
+
+20
+00:01:25.337 --> 00:01:31.021
+propeller, the course holds the ratio of
+propeller power to booster power constant.
+
+21
+00:01:31.071 --> 00:01:35.735
+That makes the booster obey the
+twin-jet equation and gives the exact
+
+22
+00:01:35.775 --> 00:01:41.375
+same scaling with core flow, firing
+temperature, and low-turbine drop factor.
+
+23
+00:01:41.425 --> 00:01:46.550
+In both layouts, apply gearbox efficiency
+exactly once between net shaft
+
+24
+00:01:46.590 --> 00:01:51.859
+power and delivered propeller power;
+remember that because the core nozzle
+
+25
+00:01:51.899 --> 00:01:57.701
+is often unchoked, the low-turbine drop
+factor frequently varies off design.
+
+26
+00:01:59.389 --> 00:02:03.289
+Shaft power is measured in
+megawatts, not newtons, so watch
+
+27
+00:02:03.329 --> 00:02:07.954
+the curve show how propeller thrust
+behaves across flight speed.
+
+28
+00:02:08.004 --> 00:02:12.403
+At any nonzero flight speed,
+propeller thrust equals propeller
+
+29
+00:02:12.443 --> 00:02:17.519
+efficiency times delivered shaft
+power divided by flight velocity.
+
+30
+00:02:17.569 --> 00:02:22.421
+Below Mach 0.1 the course model
+makes efficiency grow linearly
+
+31
+00:02:22.461 --> 00:02:28.573
+with Mach number, so it predicts a
+flat thrust of 100.8 kilonewtons.
+
+32
+00:02:28.623 --> 00:02:32.996
+Test that number before using it:
+with a 12 square metre disc in
+
+33
+00:02:33.036 --> 00:02:38.966
+the air of this flight, even an ideal
+propeller could give only 54.5.
+
+34
+00:02:39.016 --> 00:02:42.107
+At low speed use momentum
+theory with a figure
+
+35
+00:02:42.147 --> 00:02:47.260
+of merit of 0.75, which
+gives 45 kilonewtons.
+
+36
+00:02:47.310 --> 00:02:53.122
+Across the middle cruise band
+from Mach 0.1 up to Mach 0.7,
+
+37
+00:02:53.162 --> 00:02:57.564
+propeller efficiency stays flat
+at its plateau value, so thrust
+
+38
+00:02:57.604 --> 00:03:02.537
+falls smoothly as one over flight
+speed for constant shaft power.
+
+39
+00:03:02.587 --> 00:03:06.233
+Keep the same test running,
+because with this disc the
+
+40
+00:03:06.273 --> 00:03:11.402
+model drops below the ideal
+limit only near Mach 0.36.
+
+41
+00:03:11.452 --> 00:03:16.283
+Above Mach 0.7, blade tip
+compressibility drags propeller
+
+42
+00:03:16.323 --> 00:03:20.457
+efficiency linearly downward,
+making thrust fall even faster
+
+43
+00:03:20.497 --> 00:03:25.370
+and setting the classic speed
+ceiling of conventional turboprops.
+
+44
+00:03:27.044 --> 00:03:31.652
+Let us solve our free-power-turbine
+turboprop off design on the shared
+
+45
+00:03:31.692 --> 00:03:38.890
+inlet at 250 kelvin, 50 kilopascals,
+flight speed 235 metres per
+
+46
+00:03:38.930 --> 00:03:47.581
+second, and design shaft power 3.96
+megawatts, throttled down to 1520 kelvin.
+
+47
+00:03:47.631 --> 00:03:51.517
+That gives a throttle ratio of 0.95.
+
+48
+00:03:51.567 --> 00:03:55.682
+Because there is no low-pressure
+compressor, the high-pressure
+
+49
+00:03:55.722 --> 00:04:00.841
+compressor sees 0.95 directly,
+lowering its temperature ratio
+
+50
+00:04:00.881 --> 00:04:10.144
+from 2.40 to 2.33 and its pressure
+ratio from 15.54 down to 14.12.
+
+51
+00:04:10.194 --> 00:04:17.815
+Multiplying inlet temperature 250 kelvin
+by 2.33 gives a compressor exit total
+
+52
+00:04:17.855 --> 00:04:27.562
+temperature of 582.5 kelvin, which fixes
+the burner fuel fraction at 0.03209.
+
+53
+00:04:27.612 --> 00:04:31.435
+With the convergent core nozzle
+still choked at pressure
+
+54
+00:04:31.475 --> 00:04:36.885
+ratio 3.77, the low-turbine
+drop factor stays 1, core flow
+
+55
+00:04:36.925 --> 00:04:41.782
+scales to 16.77 kilograms
+per second, and delivered
+
+56
+00:04:41.822 --> 00:04:49.346
+propeller power scales from 3.96
+megawatts down to 3.505 megawatts.
+
+57
+00:04:51.020 --> 00:04:56.230
+Now add the core jet thrust and propeller
+thrust of that turboprop together.
+
+58
+00:04:56.280 --> 00:05:02.821
+Because the convergent core nozzle
+is choked at 131.9 kilopascals
+
+59
+00:05:02.861 --> 00:05:09.674
+against 35 kilopascals ambient,
+exit speed is 595 metres per second
+
+60
+00:05:09.714 --> 00:05:15.288
+and exit static pressure sits at 72
+kilopascals, well above ambient.
+
+61
+00:05:15.338 --> 00:05:19.922
+Include both momentum and the
+substantial pressure thrust across the
+
+62
+00:05:19.962 --> 00:05:27.588
+0.110 square metre exit area, giving a
+core jet thrust of 10.42 kilonewtons.
+
+63
+00:05:27.638 --> 00:05:33.226
+Next evaluate flight Mach 0.786
+in the compressibility branch of
+
+64
+00:05:33.266 --> 00:05:40.965
+the propeller model, which trims
+peak efficiency 0.86 down to 0.8354.
+
+65
+00:05:41.015 --> 00:05:49.732
+Multiplying 0.8354 by 3.505
+megawatts and dividing by 235
+
+66
+00:05:49.772 --> 00:05:55.458
+metres per second gives 12.46
+kilonewtons of propeller thrust.
+
+67
+00:05:55.508 --> 00:06:01.142
+Adding the two streams delivers
+22.88 kilonewtons of total thrust
+
+68
+00:06:01.182 --> 00:06:07.205
+and a specific fuel consumption of
+23.5 milligrams per newton second.
+
+69
+00:06:08.885 --> 00:06:11.468
+Now climb to the final engine in our
+
+70
+00:06:11.508 --> 00:06:15.210
+progression, the open
+rotor of Exercise 6A.
+
+71
+00:06:15.260 --> 00:06:18.217
+Watch the two-spool
+separate-exhaust turbofan
+
+72
+00:06:18.257 --> 00:06:22.137
+appear first on screen as
+our starting configuration.
+
+73
+00:06:22.187 --> 00:06:26.338
+Now watch the front fan and the
+entire outer nacelle duct strip
+
+74
+00:06:26.378 --> 00:06:30.397
+away completely, leaving a bare
+dual-spool gas generator with
+
+75
+00:06:30.437 --> 00:06:35.776
+low-pressure and high-pressure compressors
+arranged in series at the front.
+
+76
+00:06:35.826 --> 00:06:39.661
+Next move a large unducted
+propfan rotor onto the back of
+
+77
+00:06:39.701 --> 00:06:42.992
+the green low-pressure
+shaft behind the turbines,
+
+78
+00:06:43.032 --> 00:06:47.732
+eliminating the separate bypass
+nozzle and cold duct altogether.
+
+79
+00:06:47.782 --> 00:06:52.547
+Now the green low-pressure turbine
+drives both the low-pressure booster
+
+80
+00:06:52.587 --> 00:06:58.623
+compressor in front and the external open
+rotor in back through a reduction gearbox.
+
+81
+00:06:58.673 --> 00:07:01.203
+Meanwhile the purple high-pressure turbine
+
+82
+00:07:01.243 --> 00:07:04.531
+stays permanently locked
+to the high compressor.
+
+83
+00:07:06.203 --> 00:07:10.167
+Look at why the open rotor
+equations reuse the exact same
+
+84
+00:07:10.207 --> 00:07:14.702
+algebra you already mastered
+for the twin jet and turbofan.
+
+85
+00:07:14.752 --> 00:07:19.463
+In the unducted Exercise 6A
+layout, we hold the ratio of rotor
+
+86
+00:07:19.503 --> 00:07:24.604
+power to low-pressure booster power
+constant at its design value.
+
+87
+00:07:24.654 --> 00:07:28.399
+When you substitute that split
+into the low-pressure shaft
+
+88
+00:07:28.439 --> 00:07:31.857
+power balance and divide by
+the design condition, the
+
+89
+00:07:31.897 --> 00:07:36.293
+power-split constant C cancels
+completely out of the equation.
+
+90
+00:07:36.343 --> 00:07:40.738
+What remains is the exact low-pressure
+compressor equation of the
+
+91
+00:07:40.778 --> 00:07:45.106
+twin-spool turbojet, paired with
+the same rotor power scaling in
+
+92
+00:07:45.146 --> 00:07:49.863
+core mass flow, firing temperature,
+and low-turbine drop factor.
+
+93
+00:07:49.913 --> 00:07:53.870
+If an engine keeps a ducted
+fan ahead of the open rotor
+
+94
+00:07:53.910 --> 00:07:58.011
+as in Manual section 12,
+simply restore the two-spool
+
+95
+00:07:58.051 --> 00:08:02.616
+fan equation using only the
+ducted bypass ratio alpha two.
+
+96
+00:08:02.666 --> 00:08:08.417
+The external rotor flow ratio alpha
+one remains a momentum-theory output.
+
+97
+00:08:10.095 --> 00:08:14.487
+Watch the iteration table capture
+the signature exam twist of
+
+98
+00:08:14.527 --> 00:08:19.136
+Exercise 6A: an open rotor whose
+fixed convergent core nozzle
+
+99
+00:08:19.176 --> 00:08:25.411
+is subsonic at design Mach 0.65,
+then chokes at high-power cruise.
+
+100
+00:08:25.461 --> 00:08:30.118
+Row one begins with design
+low-turbine ratios and assumed Mach
+
+101
+00:08:30.158 --> 00:08:38.994
+0.65, giving booster ratio 1.63
+and high compressor ratio 1.721.
+
+102
+00:08:39.044 --> 00:08:42.441
+Check the nozzle: available
+pressure ratio reaches
+
+103
+00:08:42.481 --> 00:08:48.744
+2.15, which exceeds the hot
+critical ratio of 1.832.
+
+104
+00:08:48.794 --> 00:08:55.572
+The nozzle has choked at Mach 1, rejecting
+the design Mach 0.65 assumption.
+
+105
+00:08:55.622 --> 00:08:58.470
+Now substitute Mach 1 over design Mach
+
+106
+00:08:58.510 --> 00:09:03.120
+0.65 into the low-turbine
+capacity equation.
+
+107
+00:09:03.170 --> 00:09:06.823
+Higher flow parameter boosts
+the capacity ratio to
+
+108
+00:09:06.863 --> 00:09:11.844
+1.139, driving low-turbine
+temperature ratio down
+
+109
+00:09:11.884 --> 00:09:20.062
+from 0.6694 to 0.6507 and
+raising the drop factor above 1.
+
+110
+00:09:20.112 --> 00:09:24.955
+Watch row two recompute with that
+extra low-turbine work: booster
+
+111
+00:09:24.995 --> 00:09:30.665
+ratio climbs to 1.666, hotter
+station twenty-five pulls high
+
+112
+00:09:30.705 --> 00:09:38.028
+compressor ratio down to 1.706,
+and the new pressure ratio 1.93
+
+113
+00:09:38.068 --> 00:09:45.630
+still exceeds 1.832, confirming choked
+flow and converging in just two rows.
+
+114
+00:09:47.296 --> 00:09:50.338
+Now convert that converged
+second row of the
+
+115
+00:09:50.378 --> 00:09:54.369
+open rotor into power,
+thrust, and fuel consumption.
+
+116
+00:09:54.419 --> 00:10:02.385
+Overall pressure ratio 24.90 against
+design 21.68 at firing ratio
+
+117
+00:10:02.425 --> 00:10:10.929
+1.05 raises core air mass flow from
+18 up to 20.17 kilograms per second.
+
+118
+00:10:10.979 --> 00:10:15.964
+Scaling design rotor power
+of 7.56 megawatts by core
+
+119
+00:10:16.004 --> 00:10:20.399
+flow ratio, firing ratio
+1.05, and the higher
+
+120
+00:10:20.439 --> 00:10:28.401
+low-turbine drop factor 1.057
+delivers 9.40 megawatts to the rotor.
+
+121
+00:10:28.451 --> 00:10:37.359
+Using propeller efficiency 0.8354
+at Mach 0.786 and dividing by 235
+
+122
+00:10:37.399 --> 00:10:43.714
+metres per second gives a massive 33.4
+kilonewtons of rotor thrust alone.
+
+123
+00:10:43.764 --> 00:10:51.398
+The choked core exhaust at 553 metres
+per second and 36.9 kilopascals adds
+
+124
+00:10:51.438 --> 00:10:57.742
+another 7.25 kilonewtons of jet thrust,
+including its small pressure term.
+
+125
+00:10:57.792 --> 00:11:03.545
+Together they reach 40.66 kilonewtons
+of total thrust at an impressive
+
+126
+00:11:03.585 --> 00:11:10.487
+16.9 milligrams per newton second, with
+an external rotor stream ratio of 80.
+
+127
+00:11:12.161 --> 00:11:15.314
+Step back and watch the
+single physical principle
+
+128
+00:11:15.354 --> 00:11:18.573
+that explains why moving
+more air lowers fuel burn
+
+129
+00:11:18.613 --> 00:11:22.418
+from the turbojet to the
+turbofan and the open rotor.
+
+130
+00:11:22.468 --> 00:11:27.468
+Lock the required thrust and flight
+speed at one fixed mission target.
+
+131
+00:11:27.518 --> 00:11:31.319
+Now watch the streamtube widen
+as the engine captures a
+
+132
+00:11:31.359 --> 00:11:35.969
+larger mass of air and gives it
+a much smaller velocity kick.
+
+133
+00:11:36.019 --> 00:11:40.363
+Because wasted wake kinetic energy
+scales with the square of the
+
+134
+00:11:40.403 --> 00:11:44.748
+velocity jump while thrust scales
+linearly, moving more air more
+
+135
+00:11:44.788 --> 00:11:50.550
+slowly pushes propulsive efficiency
+steadily upward toward 100 percent.
+
+136
+00:11:50.600 --> 00:11:54.673
+Watch the three families plot
+along that very same curve.
+
+137
+00:11:54.723 --> 00:12:00.181
+Pure turbojets sit at the low-flow,
+fast-jet end, the turbofan climbs into the
+
+138
+00:12:00.221 --> 00:12:06.000
+middle, and the open rotor reaches the
+high-efficiency peak at the top right.
+
+139
+00:12:07.680 --> 00:12:11.988
+Put the engine families side by
+side using the exact same gas
+
+140
+00:12:12.028 --> 00:12:18.404
+generator core, overall pressure
+ratio 20, firing temperature 1600
+
+141
+00:12:18.444 --> 00:12:24.283
+kelvin, and 18 kilograms per second
+of core air on the same flight day.
+
+142
+00:12:24.333 --> 00:12:29.133
+First look at the turbojets:
+the dry turbojet gives 16.8
+
+143
+00:12:29.173 --> 00:12:34.653
+kilonewtons at 35.3 milligrams
+per newton second, while adding
+
+144
+00:12:34.693 --> 00:12:42.200
+reheat jumps thrust to 21.7 kilonewtons
+at a steep fuel cost of 44.3.
+
+145
+00:12:42.250 --> 00:12:46.782
+Second look at the turbofans:
+moving to bypass ratio 4 delivers
+
+146
+00:12:46.822 --> 00:12:53.431
+21.8 kilonewtons while cutting
+fuel consumption to 27.2, and
+
+147
+00:12:53.471 --> 00:13:01.787
+pushing to bypass ratio 8 raises thrust
+to 24.9 kilonewtons at just 23.8.
+
+148
+00:13:01.837 --> 00:13:05.600
+Third look at the combined
+propeller or open rotor row.
+
+149
+00:13:05.650 --> 00:13:08.708
+Converting core power
+into an unducted shaft
+
+150
+00:13:08.748 --> 00:13:14.167
+load slashes jet speed to
+625 metres per second.
+
+151
+00:13:14.217 --> 00:13:18.784
+That lifts total thrust
+to 33.0 kilonewtons and
+
+152
+00:13:18.824 --> 00:13:24.339
+drives fuel burn down to 18.0
+milligrams per newton second.
+
+153
+00:13:24.389 --> 00:13:28.786
+Every single bar comes from the
+same core, the same day, and the
+
+154
+00:13:28.826 --> 00:13:33.890
+same firing temperature—only how we
+spend the turbine power changed.
+
+155
+00:13:35.568 --> 00:13:39.897
+To make the exam feel completely
+systematic, remember that every
+
+156
+00:13:39.937 --> 00:13:44.996
+engine in this course runs the exact
+same seven-step off-design loop.
+
+157
+00:13:45.046 --> 00:13:48.868
+Step one: solve the freestream
+and inlet to fix inlet
+
+158
+00:13:48.908 --> 00:13:53.192
+total temperature, total
+pressure, and throttle ratio.
+
+159
+00:13:53.242 --> 00:13:57.085
+Step two: lock every
+turbine trapped between two
+
+160
+00:13:57.125 --> 00:14:00.806
+choked stations, and
+initialise every unlocked
+
+161
+00:14:00.846 --> 00:14:06.374
+variable—last turbine, fan, or
+bypass ratio—at its design value.
+
+162
+00:14:06.424 --> 00:14:10.872
+Step three: march forward through
+the compressors from low pressure to
+
+163
+00:14:10.912 --> 00:14:15.685
+high pressure so every intermediate
+temperature feeds the next stage.
+
+164
+00:14:15.735 --> 00:14:21.147
+Step four: solve the burner fuel fraction
+and expand through the turbines.
+
+165
+00:14:21.197 --> 00:14:24.897
+Step five: solve every
+exhaust nozzle with its own
+
+166
+00:14:24.937 --> 00:14:29.326
+gas properties and run every
+choking check explicitly.
+
+167
+00:14:29.376 --> 00:14:34.194
+Step six: update any unlocked
+turbine, fan, or bypass ratio
+
+168
+00:14:34.234 --> 00:14:41.747
+and loop back to step three until
+all changes fall below 0.0001.
+
+169
+00:14:41.797 --> 00:14:46.996
+Step seven: rebuild the final station
+table and compute physical mass
+
+170
+00:14:47.036 --> 00:14:52.776
+flow, shaft power, thrust, specific
+fuel consumption, and efficiencies.
+
+171
+00:14:54.448 --> 00:14:56.786
+Close your preparation by checking five
+
+172
+00:14:56.826 --> 00:15:00.104
+essentials on your two
+double-sided exam sheets.
+
+173
+00:15:00.154 --> 00:15:04.669
+First, put the sonic flow parameter
+peak and critical pressure ratio
+
+174
+00:15:04.709 --> 00:15:10.765
+for cold air and hot gas right at
+the top so you never swap 1.893 with
+
+175
+00:15:10.805 --> 00:15:19.730
+1.832, or with 1.851 when the hot gas
+has a specific heat ratio of 1.33.
+
+176
+00:15:19.780 --> 00:15:24.261
+Second, keep the compressor work
+balances, shaft speed ratios, and
+
+177
+00:15:24.301 --> 00:15:28.988
+turbine capacity rematch equations
+grouped together, remembering that
+
+178
+00:15:29.028 --> 00:15:34.174
+higher turbine temperature ratio
+always lowers the capacity parameter.
+
+179
+00:15:34.224 --> 00:15:38.330
+Third, write the bypass ratio
+continuity equation clearly
+
+180
+00:15:38.370 --> 00:15:42.259
+for both single-spool and
+two-spool fans, noting where
+
+181
+00:15:42.299 --> 00:15:46.941
+fan pressure ratio cancels and
+when to use throat eighteen.
+
+182
+00:15:46.991 --> 00:15:50.660
+Fourth, include the complete
+nozzle decision tree table,
+
+183
+00:15:50.700 --> 00:15:54.237
+especially the convergent
+retraction rule for variable
+
+184
+00:15:54.277 --> 00:15:59.661
+convergent-divergent nozzles and the
+subsonic-root threshold for fixed ones.
+
+185
+00:15:59.711 --> 00:16:03.621
+Fifth, write a quick unit and
+sign checklist—pascals in
+
+186
+00:16:03.661 --> 00:16:07.572
+areas, joules in heating
+value, pressure thrust kept on
+
+187
+00:16:07.612 --> 00:16:11.840
+choked or fixed exits—and
+you are ready for the final.

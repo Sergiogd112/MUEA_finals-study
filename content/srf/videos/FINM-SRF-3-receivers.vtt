@@ -1,0 +1,911 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.912
+Imagine a weak aircraft transmission
+next to a much stronger station.
+
+2
+00:00:05.962 --> 00:00:08.185
+A receiver must separate the signals
+
+3
+00:00:08.225 --> 00:00:11.467
+without burying the weak
+one in its own noise.
+
+4
+00:00:11.517 --> 00:00:15.953
+The first band filter restricts
+the energy entering the front end.
+
+5
+00:00:16.003 --> 00:00:21.315
+A low-noise amplifier raises the
+desired level before noisier stages.
+
+6
+00:00:21.365 --> 00:00:23.811
+An image filter removes frequencies that
+
+7
+00:00:23.851 --> 00:00:27.122
+would become indistinguishable
+after the mixer.
+
+8
+00:00:27.172 --> 00:00:31.834
+The first local oscillator then
+translates the wanted channel to a
+
+9
+00:00:31.874 --> 00:00:37.425
+fixed intermediate frequency, where
+BPF3 begins channel selection.
+
+10
+00:00:37.475 --> 00:00:40.057
+A second conversion feeds a second
+
+11
+00:00:40.097 --> 00:00:45.305
+channel-selection filter,
+BPF4, before the IF amplifier.
+
+12
+00:00:45.355 --> 00:00:49.111
+That split permits a high first
+intermediate frequency for
+
+13
+00:00:49.151 --> 00:00:53.885
+image separation and a lower final
+frequency for sharp selectivity.
+
+14
+00:00:53.935 --> 00:00:57.507
+Finally amplify, detect and
+drive the audio output,
+
+15
+00:00:57.547 --> 00:01:01.934
+while automatic gain control
+feeds a level estimate back.
+
+16
+00:01:03.614 --> 00:01:06.576
+If the question gives an
+image of a filter, look
+
+17
+00:01:06.616 --> 00:01:10.093
+for its physical principle
+before using frequency.
+
+18
+00:01:10.143 --> 00:01:15.678
+A ladder of individual inductors and
+capacitors suggests lumped design.
+
+19
+00:01:15.728 --> 00:01:18.112
+The components become less ideal when
+
+20
+00:01:18.152 --> 00:01:21.385
+parasitic inductance
+and capacitance matter.
+
+21
+00:01:21.435 --> 00:01:24.648
+A compact monolithic
+ceramic filter is another
+
+22
+00:01:24.688 --> 00:01:28.291
+low-cost choice for radio
+frequency selection.
+
+23
+00:01:28.341 --> 00:01:32.275
+A surface acoustic wave filter
+turns energy into a travelling
+
+24
+00:01:32.315 --> 00:01:36.899
+mechanical disturbance on a
+piezoelectric surface and back again.
+
+25
+00:01:36.949 --> 00:01:40.769
+Closely spaced electrode
+fingers are a useful clue.
+
+26
+00:01:40.819 --> 00:01:44.745
+Printed sections of line
+suggest a distributed filter.
+
+27
+00:01:44.795 --> 00:01:48.016
+Their dimensions depend
+directly on wavelength.
+
+28
+00:01:48.066 --> 00:01:51.840
+Notice how many of the course
+frequency ranges overlap.
+
+29
+00:01:51.890 --> 00:01:55.551
+Frequency alone rarely
+identifies the construction.
+
+30
+00:01:57.213 --> 00:02:01.786
+The problem asks for six poles
+with fifty ohms at each end.
+
+31
+00:02:01.836 --> 00:02:08.294
+The upper edge is 525 megahertz and
+the bandwidth is fifty megahertz.
+
+32
+00:02:08.344 --> 00:02:13.079
+Subtract to obtain the lower edge of 475.
+
+33
+00:02:13.129 --> 00:02:20.271
+The resonators tune to the geometric
+mean, about 499.37 megahertz.
+
+34
+00:02:20.321 --> 00:02:22.585
+Start with one series arm.
+
+35
+00:02:22.635 --> 00:02:27.104
+Divide fifty ohms by two pi
+times fifty million hertz.
+
+36
+00:02:27.154 --> 00:02:31.184
+That gives about 159 nanohenries.
+
+37
+00:02:31.234 --> 00:02:34.280
+The series capacitor has
+bandwidth on top and the
+
+38
+00:02:34.320 --> 00:02:37.944
+product of both edge
+frequencies in the denominator.
+
+39
+00:02:37.994 --> 00:02:43.444
+Insert the frequencies in hertz and
+convert farads to picofarads at the end.
+
+40
+00:02:43.494 --> 00:02:47.613
+You should get about 0.638 picofarads.
+
+41
+00:02:47.663 --> 00:02:50.681
+Keep these base values
+for the joining step.
+
+42
+00:02:52.345 --> 00:02:56.210
+The parallel tank connects from
+the signal path to ground.
+
+43
+00:02:56.260 --> 00:02:59.534
+It should offer a high
+impedance at the desired centre
+
+44
+00:02:59.574 --> 00:03:03.667
+frequency, while the series arm
+offers a low impedance there.
+
+45
+00:03:03.717 --> 00:03:08.030
+Calculate parallel inductance by
+multiplying fifty ohms and the
+
+46
+00:03:08.070 --> 00:03:13.118
+bandwidth, then dividing by two pi
+times the edge frequency product.
+
+47
+00:03:13.168 --> 00:03:17.233
+The result is 1.596 nanohenries.
+
+48
+00:03:17.283 --> 00:03:20.057
+The parallel capacitor is the reciprocal
+
+49
+00:03:20.097 --> 00:03:23.471
+of two pi times fifty
+ohms times bandwidth.
+
+50
+00:03:23.521 --> 00:03:27.598
+That gives 63.66 picofarads.
+
+51
+00:03:27.648 --> 00:03:30.516
+Check both pairs with
+the resonance formula.
+
+52
+00:03:30.566 --> 00:03:33.323
+Although the inductances
+differ by roughly a
+
+53
+00:03:33.363 --> 00:03:37.083
+factor of one hundred, their
+capacitances compensate.
+
+54
+00:03:37.133 --> 00:03:40.374
+Both products give the
+same centre frequency.
+
+55
+00:03:42.048 --> 00:03:47.162
+Draw the half-section as a series
+resonator followed by a parallel one.
+
+56
+00:03:47.212 --> 00:03:50.464
+Mirror the next half so equal arms meet.
+
+57
+00:03:50.514 --> 00:03:53.620
+At a shunt join,
+capacitors in parallel add
+
+58
+00:03:53.660 --> 00:03:57.082
+and identical inductors in parallel halve.
+
+59
+00:03:57.132 --> 00:04:02.381
+At a series join the inductors add and
+the equivalent capacitance halves.
+
+60
+00:04:02.431 --> 00:04:07.782
+In both operations the product of
+inductance and capacitance stays the same.
+
+61
+00:04:07.832 --> 00:04:11.627
+Read the six resulting
+resonators from left to right.
+
+62
+00:04:11.677 --> 00:04:16.143
+Start with a single series arm,
+then a doubled parallel arm.
+
+63
+00:04:16.193 --> 00:04:18.989
+Alternate doubled series
+and parallel values
+
+64
+00:04:19.029 --> 00:04:22.925
+through the interior, ending
+in a single parallel tank.
+
+65
+00:04:22.975 --> 00:04:26.015
+Page sixty one rounds the components.
+
+66
+00:04:26.065 --> 00:04:30.469
+The deck counts each resonator
+as one pole in this exercise.
+
+67
+00:04:32.161 --> 00:04:37.103
+An exam diagram may show two
+ladders joined at a single input.
+
+68
+00:04:37.153 --> 00:04:39.529
+Follow each branch to its load.
+
+69
+00:04:39.579 --> 00:04:41.737
+If the branches tune to different
+
+70
+00:04:41.777 --> 00:04:44.991
+frequencies, the common
+feed is a diplexer.
+
+71
+00:04:45.041 --> 00:04:49.367
+Compute the resonant frequency
+of one pair in each branch.
+
+72
+00:04:49.417 --> 00:04:54.873
+For example, take one hundred
+nanohenries and one hundred picofarads.
+
+73
+00:04:54.923 --> 00:04:57.727
+In base units these are ten to the minus
+
+74
+00:04:57.767 --> 00:05:01.387
+seven henries and ten to
+the minus ten farads.
+
+75
+00:05:01.437 --> 00:05:05.871
+Divide one by two pi times the
+square root of their product.
+
+76
+00:05:05.921 --> 00:05:10.084
+The branch selects around 50.33 megahertz.
+
+77
+00:05:10.134 --> 00:05:15.212
+A broadband power divider would send
+both frequencies to both outputs.
+
+78
+00:05:15.262 --> 00:05:21.054
+A radar duplexer instead shares an antenna
+between transmission and reception.
+
+79
+00:05:22.742 --> 00:05:25.428
+Transducer gain compares
+power delivered to
+
+80
+00:05:25.468 --> 00:05:28.734
+the load with power
+available from the source.
+
+81
+00:05:28.784 --> 00:05:31.970
+The first factor accounts
+for input matching.
+
+82
+00:05:32.020 --> 00:05:37.188
+The middle term is the magnitude squared
+of the forward transmission coefficient.
+
+83
+00:05:37.238 --> 00:05:40.356
+The final factor accounts
+for output matching, even
+
+84
+00:05:40.396 --> 00:05:43.967
+though the slide repeats
+the total gain label there.
+
+85
+00:05:44.017 --> 00:05:47.643
+For a unilateral transistor,
+reverse transmission
+
+86
+00:05:47.683 --> 00:05:52.224
+is negligible, so input
+reflection reduces to S11.
+
+87
+00:05:52.274 --> 00:05:55.084
+With both external
+terminations matched to the
+
+88
+00:05:55.124 --> 00:05:58.448
+reference, their reflection
+coefficients vanish.
+
+89
+00:05:58.498 --> 00:06:01.911
+Both extra factors become one immediately.
+
+90
+00:06:01.961 --> 00:06:07.869
+If the magnitude of S21 is four,
+the linear power gain is sixteen.
+
+91
+00:06:07.919 --> 00:06:12.778
+Ten log of sixteen gives 12.04 decibels.
+
+92
+00:06:12.828 --> 00:06:15.719
+Phase disappears in this matched example.
+
+93
+00:06:17.393 --> 00:06:19.632
+The mixer has three ports.
+
+94
+00:06:19.682 --> 00:06:22.595
+Feed it the selected
+radio signal and a local
+
+95
+00:06:22.635 --> 00:06:25.938
+oscillator, then inspect
+the output spectrum.
+
+96
+00:06:25.988 --> 00:06:31.815
+Multiplying two cosines produces one term
+at the difference and another at the sum.
+
+97
+00:06:31.865 --> 00:06:36.372
+Each has half the product amplitude
+in the ideal multiplier model.
+
+98
+00:06:36.422 --> 00:06:40.750
+With an 880 megahertz
+station and an oscillator at
+
+99
+00:06:40.790 --> 00:06:49.077
+967, the difference is 87
+megahertz and the sum is 1847.
+
+100
+00:06:49.127 --> 00:06:52.090
+Select the lower product
+for this receiver.
+
+101
+00:06:52.140 --> 00:06:55.003
+A transmitter can select
+a higher product to
+
+102
+00:06:55.043 --> 00:06:58.427
+move a modulated signal
+up to radio frequency.
+
+103
+00:06:58.477 --> 00:07:02.693
+Real designs use switching,
+diodes or transistors.
+
+104
+00:07:02.743 --> 00:07:07.228
+Balanced circuits arrange
+cancellation of unwanted feedthrough.
+
+105
+00:07:08.898 --> 00:07:11.827
+For every tuned channel,
+the oscillator can
+
+106
+00:07:11.867 --> 00:07:15.394
+sit one intermediate
+frequency below or above.
+
+107
+00:07:15.444 --> 00:07:19.832
+Subtract 87 from both band
+edges for the low choice.
+
+108
+00:07:19.882 --> 00:07:23.010
+Add 87 to both for the high choice.
+
+109
+00:07:23.060 --> 00:07:25.552
+Now consider the higher oscillator.
+
+110
+00:07:25.602 --> 00:07:30.425
+On the plot, a wanted station
+at 880 and an unwanted
+
+111
+00:07:30.465 --> 00:07:37.942
+station at 1054 are equally far
+from the oscillator at 967.
+
+112
+00:07:37.992 --> 00:07:40.537
+Both differences are 87.
+
+113
+00:07:40.587 --> 00:07:43.147
+As tuning sweeps the receive band, that
+
+114
+00:07:43.187 --> 00:07:50.068
+unwanted image sweeps from
+1043 to 1068 megahertz.
+
+115
+00:07:50.118 --> 00:07:53.770
+It lies completely outside
+the receive passband.
+
+116
+00:07:53.820 --> 00:07:56.225
+An input filter can reject it.
+
+117
+00:07:56.275 --> 00:07:59.220
+Once mixed, even a
+perfect thirty kilohertz
+
+118
+00:07:59.260 --> 00:08:03.566
+channel filter cannot tell
+those two contributions apart.
+
+119
+00:08:05.224 --> 00:08:08.909
+Suppose the input signal
+is minus twenty dBm and
+
+120
+00:08:08.949 --> 00:08:12.801
+its translated component
+is minus twenty seven.
+
+121
+00:08:12.851 --> 00:08:18.604
+Subtract input from output to get
+conversion gain of minus seven decibels.
+
+122
+00:08:18.654 --> 00:08:22.636
+Equivalently, the conversion
+loss is seven decibels.
+
+123
+00:08:22.686 --> 00:08:26.069
+Use the power ratio on page sixty seven.
+
+124
+00:08:26.119 --> 00:08:31.024
+Taking another logarithm of a value
+already in decibels would be wrong.
+
+125
+00:08:31.074 --> 00:08:34.524
+For isolation, track a
+different pair of lines.
+
+126
+00:08:34.574 --> 00:08:38.821
+The oscillator drives its
+input at plus seven dBm.
+
+127
+00:08:38.871 --> 00:08:42.300
+At the intermediate frequency
+port, the line still at
+
+128
+00:08:42.340 --> 00:08:46.094
+the oscillator frequency
+measures minus forty three.
+
+129
+00:08:46.144 --> 00:08:50.376
+Drive minus leakage gives
+fifty decibels of isolation.
+
+130
+00:08:50.426 --> 00:08:54.668
+The wanted output power plays
+no role in that subtraction.
+
+131
+00:08:56.354 --> 00:08:59.734
+What happens when the
+image contains no station?
+
+132
+00:08:59.784 --> 00:09:02.090
+It can still contribute noise.
+
+133
+00:09:02.140 --> 00:09:05.057
+The desired signal
+occupies one side of the
+
+134
+00:09:05.097 --> 00:09:09.847
+oscillator, but independent thermal
+noise arrives on both sides.
+
+135
+00:09:09.897 --> 00:09:14.490
+A real difference mixer folds both
+into the selected output band.
+
+136
+00:09:14.540 --> 00:09:16.689
+Their average powers add.
+
+137
+00:09:16.739 --> 00:09:19.519
+With equal input noise contributions, that
+
+138
+00:09:19.559 --> 00:09:23.064
+doubles the noise for a
+single wanted sideband.
+
+139
+00:09:23.114 --> 00:09:26.417
+The slide writes twice the
+intrinsic noise factor, using
+
+140
+00:09:26.457 --> 00:09:30.448
+equivalent temperature relative
+to the reference temperature.
+
+141
+00:09:30.498 --> 00:09:34.501
+Set equivalent temperature
+to zero for the ideal case.
+
+142
+00:09:34.551 --> 00:09:38.940
+Twice unity is two linear,
+or about three decibels.
+
+143
+00:09:38.990 --> 00:09:42.195
+If a preselector strongly
+suppresses image noise,
+
+144
+00:09:42.235 --> 00:09:46.758
+revisit the equal-band assumption
+before applying this penalty.
+
+145
+00:09:48.438 --> 00:09:51.183
+For the final mixer problem the two inputs
+
+146
+00:09:51.223 --> 00:09:54.556
+around the oscillator
+are coherent sidebands.
+
+147
+00:09:54.606 --> 00:09:59.335
+The upper voltage is labelled
+U here and the lower one D.
+
+148
+00:09:59.385 --> 00:10:04.115
+Multiply each by the oscillator voltage
+and the multiplier coefficient.
+
+149
+00:10:04.165 --> 00:10:09.185
+The low-pass filter removes the terms
+near twice the oscillator frequency.
+
+150
+00:10:09.235 --> 00:10:11.473
+One remaining cosine has positive
+
+151
+00:10:11.513 --> 00:10:14.832
+intermediate frequency,
+the other negative.
+
+152
+00:10:14.882 --> 00:10:20.621
+Cosine is even, so these two waveforms
+coincide for the phases in the question.
+
+153
+00:10:20.671 --> 00:10:22.752
+Add their peak voltages.
+
+154
+00:10:22.802 --> 00:10:26.906
+The multiplier contributes a
+factor of one half to each.
+
+155
+00:10:26.956 --> 00:10:29.894
+To obtain average power,
+square the combined
+
+156
+00:10:29.934 --> 00:10:33.329
+peak and divide by twice
+the load resistance.
+
+157
+00:10:33.379 --> 00:10:36.716
+The denominator becomes
+eight times resistance.
+
+158
+00:10:38.394 --> 00:10:41.358
+Test the expression with
+numbers so that you can
+
+159
+00:10:41.398 --> 00:10:44.814
+spot a missing factor of
+two under exam pressure.
+
+160
+00:10:44.864 --> 00:10:47.673
+Choose a multiplier coefficient of one per
+
+161
+00:10:47.713 --> 00:10:50.979
+volt and an oscillator
+with two volts peak.
+
+162
+00:10:51.029 --> 00:10:54.559
+Give each sideband one
+tenth of a volt peak.
+
+163
+00:10:54.609 --> 00:11:00.122
+After mixing, each contributes one tenth
+of a volt at the selected frequency.
+
+164
+00:11:00.172 --> 00:11:02.251
+They add to two tenths.
+
+165
+00:11:02.301 --> 00:11:06.678
+Square that and divide by one
+hundred for a fifty ohm load.
+
+166
+00:11:06.728 --> 00:11:09.794
+The result is four tenths of a milliwatt.
+
+167
+00:11:09.844 --> 00:11:13.465
+One sideband alone would
+give a tenth of a milliwatt.
+
+168
+00:11:13.515 --> 00:11:17.418
+Doubling a coherent voltage
+gives four times the power.
+
+169
+00:11:17.468 --> 00:11:21.970
+Reversing one contribution could
+instead cancel the output.
+
+170
+00:11:23.636 --> 00:11:27.282
+Here is the short prerequisite
+check for receiver design.
+
+171
+00:11:27.332 --> 00:11:32.696
+Convert noise figures and power gains
+to linear ratios before cascading.
+
+172
+00:11:32.746 --> 00:11:39.534
+Take a first noise factor of 1.5 with
+gain eight, followed by a factor of five.
+
+173
+00:11:39.584 --> 00:11:45.040
+Divide the excess second-stage
+noise by eight and add to 1.5.
+
+174
+00:11:45.090 --> 00:11:49.844
+The total factor is two, or 3.01 decibels.
+
+175
+00:11:49.894 --> 00:11:57.542
+At room reference temperature, start the
+input floor at minus 174 dBm per hertz.
+
+176
+00:11:57.592 --> 00:12:00.445
+A megahertz adds sixty decibels.
+
+177
+00:12:00.495 --> 00:12:05.712
+Add the noise figure and ten decibels
+of required signal to noise ratio.
+
+178
+00:12:05.762 --> 00:12:11.313
+The resulting input sensitivity
+is about minus 101 dBm.
+
+179
+00:12:11.363 --> 00:12:14.939
+Early gain suppresses
+later noise contributions.
+
+180
+00:12:16.613 --> 00:12:20.379
+Too much early gain can
+overload later stages.
+
+181
+00:12:20.429 --> 00:12:26.290
+Two nearby input tones generate third-
+order products close to the wanted band.
+
+182
+00:12:26.340 --> 00:12:31.125
+In the small-signal extrapolation,
+every decibel of input raises a
+
+183
+00:12:31.165 --> 00:12:36.413
+fundamental by one decibel and an
+intermodulation product by three.
+
+184
+00:12:36.463 --> 00:12:39.648
+The gap therefore closes twice as fast.
+
+185
+00:12:39.698 --> 00:12:44.896
+For minus thirty two dBm per input
+tone and a gap of fifty four
+
+186
+00:12:44.936 --> 00:12:50.684
+decibels, add half the gap to get
+minus five dBm input intercept.
+
+187
+00:12:50.734 --> 00:12:56.824
+The cubic estimate places input
+compression about 9.6 decibels below that.
+
+188
+00:12:56.874 --> 00:13:02.188
+Subtract input sensitivity to
+obtain usable input dynamic range.
+
+189
+00:13:02.238 --> 00:13:05.486
+For a cascade, add
+reciprocal input intercept
+
+190
+00:13:05.526 --> 00:13:09.895
+powers weighted by preceding
+linear gains, then invert.

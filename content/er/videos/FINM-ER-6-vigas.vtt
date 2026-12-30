@@ -1,0 +1,300 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:06.113
+La viga añade el giro como grado de
+libertad y resiste cortante y flexión.
+
+2
+00:00:06.163 --> 00:00:09.315
+Es la base del tercer
+trabajo, el fuselaje en
+
+3
+00:00:09.355 --> 00:00:13.393
+voladizo, así que veremos
+con calma la convergencia.
+
+4
+00:00:15.053 --> 00:00:18.225
+El convenio del curso:
+eje equis a lo largo de
+
+5
+00:00:18.265 --> 00:00:21.896
+la viga, flecha y carga
+positivas hacia arriba.
+
+6
+00:00:21.946 --> 00:00:27.250
+El momento es E I por la curvatura,
+la segunda derivada de la flecha.
+
+7
+00:00:27.300 --> 00:00:30.455
+La derivada del momento
+es menos el cortante,
+
+8
+00:00:30.495 --> 00:00:34.040
+y la derivada del cortante
+es menos la carga.
+
+9
+00:00:34.090 --> 00:00:39.108
+Juntando, la cuarta derivada de
+la flecha por E I es la carga.
+
+10
+00:00:39.158 --> 00:00:43.677
+Las condiciones de contorno típicas
+son flecha y giro nulos en un
+
+11
+00:00:43.717 --> 00:00:48.696
+empotramiento, y cortante y momento
+conocidos en un extremo libre.
+
+12
+00:00:50.374 --> 00:00:56.072
+Cada nodo tiene flecha y giro, así que el
+elemento tiene cuatro grados de libertad.
+
+13
+00:00:56.122 --> 00:01:00.692
+Necesitamos cuatro coeficientes
+para imponerlos, es decir, un
+
+14
+00:01:00.732 --> 00:01:06.523
+polinomio cúbico; estas son sus cuatro
+funciones de forma, las de Hermite.
+
+15
+00:01:06.573 --> 00:01:10.004
+Garantizan que la flecha y
+el giro son continuos entre
+
+16
+00:01:10.044 --> 00:01:13.801
+elementos, que es lo que
+exige la energía de flexión.
+
+17
+00:01:13.851 --> 00:01:17.237
+Y como la elástica sin carga
+en el vano es cúbica, el
+
+18
+00:01:17.277 --> 00:01:21.247
+elemento es exacto cuando las
+cargas están en los nodos.
+
+19
+00:01:22.917 --> 00:01:26.506
+La matriz de rigidez de
+cuatro por cuatro tiene doce,
+
+20
+00:01:26.546 --> 00:01:30.615
+seis l y cuatro l al cuadrado;
+cada columna es el vector
+
+21
+00:01:30.655 --> 00:01:35.045
+de fuerzas y momentos que produce
+un desplazamiento unidad.
+
+22
+00:01:35.095 --> 00:01:38.854
+Las cargas repartidas se
+sustituyen por fuerzas nodales
+
+23
+00:01:38.894 --> 00:01:43.734
+consistentes: la integral de las
+funciones de forma por la carga.
+
+24
+00:01:43.784 --> 00:01:48.884
+Para una carga uniforme salen la mitad
+de la carga en cada nodo y momentos
+
+25
+00:01:48.924 --> 00:01:54.552
+de más y menos q l al cuadrado entre
+doce, los de empotramiento perfecto.
+
+26
+00:01:54.602 --> 00:01:58.035
+Si la carga varía, la guía
+usa su valor medio en cada
+
+27
+00:01:58.075 --> 00:02:01.638
+elemento; eso pierde el primer
+momento de la carga y da
+
+28
+00:02:01.678 --> 00:02:05.763
+un error que baja con el
+cuadrado del tamaño de elemento.
+
+29
+00:02:07.437 --> 00:02:10.820
+Tras resolver, las fuerzas
+internas en los nodos de
+
+30
+00:02:10.860 --> 00:02:14.767
+cada elemento son su rigidez
+por sus desplazamientos.
+
+31
+00:02:14.817 --> 00:02:19.652
+La guía define el cortante y el momento
+cambiando el signo en el primer nodo,
+
+32
+00:02:19.692 --> 00:02:24.916
+porque allí la fuerza sobre el elemento
+es opuesta al esfuerzo de la sección.
+
+33
+00:02:24.966 --> 00:02:29.004
+Así el cortante sale constante
+y el momento lineal en cada
+
+34
+00:02:29.044 --> 00:02:33.894
+elemento, y los diagramas son
+escalonados; convergen al refinar.
+
+35
+00:02:33.944 --> 00:02:37.089
+La flecha dentro de cada
+elemento es la cúbica
+
+36
+00:02:37.129 --> 00:02:41.358
+cuyos coeficientes da la guía,
+y el giro es su derivada.
+
+37
+00:02:43.042 --> 00:02:46.229
+Con flecha y giro nulos en
+el empotramiento queda un
+
+38
+00:02:46.269 --> 00:02:50.342
+sistema de dos por dos para la
+flecha y el giro de la punta.
+
+39
+00:02:50.392 --> 00:02:58.132
+Resolviendo salen P L al cubo entre tres
+E I y P L al cuadrado entre dos E I.
+
+40
+00:02:58.182 --> 00:03:02.770
+Con los datos, la flecha
+en la punta es 13.33
+
+41
+00:03:02.810 --> 00:03:05.973
+milímetros, y el postproceso
+da un momento en
+
+42
+00:03:06.013 --> 00:03:10.208
+el empotramiento de P por
+L, dos kilonewtons metro.
+
+43
+00:03:10.258 --> 00:03:13.554
+Es exactamente la solución
+analítica, porque con
+
+44
+00:03:13.594 --> 00:03:17.489
+una carga puntual en un
+nodo la elástica es cúbica.
+
+45
+00:03:19.179 --> 00:03:22.871
+Un voladizo de diez metros
+con una carga en coseno y
+
+46
+00:03:22.911 --> 00:03:27.495
+otra en la punta, resuelto con
+uno, dos y cuatro elementos.
+
+47
+00:03:27.545 --> 00:03:32.887
+Como referencia tomamos una malla muy
+fina, igual que pide el tercer trabajo.
+
+48
+00:03:32.937 --> 00:03:38.338
+Medimos el error relativo de la flecha en
+la punta para mallas cada vez más finas.
+
+49
+00:03:38.388 --> 00:03:41.294
+En escala logarítmica
+los puntos quedan en una
+
+50
+00:03:41.334 --> 00:03:44.886
+recta, y su pendiente es
+el orden de convergencia.
+
+51
+00:03:44.936 --> 00:03:47.735
+Aquí la pendiente es
+dos: el error viene de
+
+52
+00:03:47.775 --> 00:03:51.362
+sustituir la carga por su
+media en cada elemento.
+
+53
+00:03:51.412 --> 00:03:54.714
+Con una carga uniforme y
+fuerzas consistentes, los
+
+54
+00:03:54.754 --> 00:03:58.512
+valores nodales serían
+exactos con cualquier malla.
+
+55
+00:04:00.202 --> 00:04:02.581
+Las preguntas del oral de vigas.
+
+56
+00:04:02.631 --> 00:04:08.225
+Por qué cúbicas: cuatro grados de
+libertad y elástica cúbica sin carga.
+
+57
+00:04:08.275 --> 00:04:11.077
+Qué son las fuerzas
+nodales equivalentes y de
+
+58
+00:04:11.117 --> 00:04:14.752
+dónde sale el momento q l
+al cuadrado entre doce.
+
+59
+00:04:14.802 --> 00:04:20.102
+Por qué el cortante y el momento salen
+escalonados y cómo mejoran al refinar.
+
+60
+00:04:20.152 --> 00:04:25.424
+Y de dónde viene el error de tu estudio
+de convergencia y qué pendiente esperas.

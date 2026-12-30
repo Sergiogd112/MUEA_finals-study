@@ -1,0 +1,317 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:06.542
+El cortante no se reparte uniformemente:
+fluye por las paredes como un caudal.
+
+2
+00:00:06.592 --> 00:00:10.098
+Veremos el flujo de cortante
+en secciones abiertas y
+
+3
+00:00:10.138 --> 00:00:14.052
+cerradas, el centro de cortante
+y cómo combinar cortante y
+
+4
+00:00:14.092 --> 00:00:18.738
+flexión con von Mises, que es el
+apartado E del tercer trabajo.
+
+5
+00:00:20.418 --> 00:00:25.247
+El equilibrio longitudinal de un elemento
+de pared relaciona la variación del flujo
+
+6
+00:00:25.287 --> 00:00:30.507
+a lo largo de la pared con la variación de
+la tensión normal a lo largo de la viga.
+
+7
+00:00:30.557 --> 00:00:34.645
+Derivando la fórmula de flexión y
+usando que los cortantes son las
+
+8
+00:00:34.685 --> 00:00:39.975
+derivadas de los momentos, obtenemos esa
+variación en función de los cortantes.
+
+9
+00:00:40.025 --> 00:00:44.888
+Integrando desde un borde libre, donde
+el flujo es cero, sale la fórmula
+
+10
+00:00:44.928 --> 00:00:50.181
+del flujo en una sección abierta; las
+integrales son momentos estáticos.
+
+11
+00:00:50.231 --> 00:00:54.102
+Con un eje de simetría se
+simplifica a dos términos.
+
+12
+00:00:54.152 --> 00:00:59.091
+Ojo con el convenio: aquí el momento
+es un vector, y respecto a la viga
+
+13
+00:00:59.131 --> 00:01:04.390
+del tema seis el momento cambia de
+signo pero el cortante es el mismo.
+
+14
+00:01:06.060 --> 00:01:09.262
+Un canal de alma doscientos
+milímetros, alas
+
+15
+00:01:09.302 --> 00:01:13.188
+de cien y cortante vertical
+de diez kilonewtons.
+
+16
+00:01:13.238 --> 00:01:16.644
+En las alas el flujo crece
+linealmente desde la punta
+
+17
+00:01:16.684 --> 00:01:22.560
+libre hasta 37.5 newtons por
+milímetro en la unión con el alma.
+
+18
+00:01:22.610 --> 00:01:25.492
+En el alma es una
+parábola, con el máximo de
+
+19
+00:01:25.532 --> 00:01:31.326
+56.25 newtons por milímetro
+donde cruza el eje neutro.
+
+20
+00:01:31.376 --> 00:01:36.171
+El centro de cortante es el punto por
+el que debe pasar la carga para que la
+
+21
+00:01:36.211 --> 00:01:41.778
+sección no gire; se obtiene igualando el
+momento de la carga con el de los flujos.
+
+22
+00:01:41.828 --> 00:01:46.011
+Para el canal sale tres b al
+cuadrado entre h más seis b,
+
+23
+00:01:46.051 --> 00:01:51.697
+37.5 milímetros por detrás del
+alma, fuera de la sección.
+
+24
+00:01:53.365 --> 00:01:55.376
+Algunas reglas rápidas.
+
+25
+00:01:55.426 --> 00:02:00.740
+Si la sección tiene un eje de simetría,
+el centro de cortante está sobre él.
+
+26
+00:02:00.790 --> 00:02:04.901
+En secciones en ángulo, en T
+o en cruz, donde todas las
+
+27
+00:02:04.941 --> 00:02:10.183
+paredes se cortan en un punto, el
+centro de cortante es ese punto.
+
+28
+00:02:10.233 --> 00:02:14.221
+En un canal queda fuera de
+la sección, detrás del alma.
+
+29
+00:02:14.271 --> 00:02:18.012
+Y si la carga no pasa por el
+centro de cortante, se descompone
+
+30
+00:02:18.052 --> 00:02:22.244
+en un cortante por el centro de
+cortante más un momento torsor.
+
+31
+00:02:23.932 --> 00:02:27.572
+En una sección cerrada no
+hay borde libre, así que
+
+32
+00:02:27.612 --> 00:02:31.789
+el flujo en el origen es
+una incógnita, q s cero.
+
+33
+00:02:31.839 --> 00:02:34.941
+Se corta la sección, se
+calcula el flujo como
+
+34
+00:02:34.981 --> 00:02:38.404
+si fuera abierta y se
+le suma una constante.
+
+35
+00:02:38.454 --> 00:02:43.315
+Esa constante sale del equilibrio de
+momentos, usando que la integral de r
+
+36
+00:02:43.355 --> 00:02:48.415
+vectorial tangente a lo largo del
+contorno es dos veces el área encerrada.
+
+37
+00:02:48.465 --> 00:02:52.434
+Si la sección es simétrica,
+la carga actúa en el plano de
+
+38
+00:02:52.474 --> 00:02:56.655
+simetría y ninguna pared está
+sobre el eje, el flujo es nulo
+
+39
+00:02:56.695 --> 00:03:01.969
+donde las paredes cortan el eje, y
+cortando allí la constante es cero.
+
+40
+00:03:03.641 --> 00:03:07.237
+Con varias células hay
+una incógnita por célula.
+
+41
+00:03:07.287 --> 00:03:10.385
+Las ecuaciones son el
+equilibrio de momentos y la
+
+42
+00:03:10.425 --> 00:03:15.386
+compatibilidad: todas las células
+giran lo mismo por unidad de longitud.
+
+43
+00:03:15.436 --> 00:03:19.855
+El giro de cada célula es la
+integral del flujo entre el espesor,
+
+44
+00:03:19.895 --> 00:03:24.451
+dividida por dos veces su área y
+por el módulo de cortadura; en una
+
+45
+00:03:24.491 --> 00:03:29.574
+pared compartida el flujo es la
+diferencia de los de las dos células.
+
+46
+00:03:29.624 --> 00:03:33.633
+Un caso útil es el tubo de
+pared delgada: el flujo varía
+
+47
+00:03:33.673 --> 00:03:37.826
+con el coseno y la tensión
+máxima, en el eje neutro, es el
+
+48
+00:03:37.866 --> 00:03:41.947
+doble del cortante medio; para
+un tubo de cien milímetros
+
+49
+00:03:41.987 --> 00:03:48.409
+de radio, dos de espesor y veinte
+kilonewtons, 31.8 megapascales.
+
+50
+00:03:50.069 --> 00:03:55.457
+En un estado plano de tensión normal y
+cortante, el criterio de von Mises da
+
+51
+00:03:55.497 --> 00:04:01.489
+una tensión equivalente: la raíz de sigma
+al cuadrado más tres tau al cuadrado.
+
+52
+00:04:01.539 --> 00:04:05.231
+Hay que recorrer la sección
+más solicitada punto a punto,
+
+53
+00:04:05.271 --> 00:04:09.616
+porque los máximos de cada tensión
+están en sitios distintos.
+
+54
+00:04:09.666 --> 00:04:12.059
+Y conviene revisar varias secciones
+
+55
+00:04:12.099 --> 00:04:16.412
+candidatas: la de momento
+máximo y la de cortante máximo.
+
+56
+00:04:16.462 --> 00:04:20.781
+Por ejemplo, con 120
+megapascales de tensión normal y
+
+57
+00:04:20.821 --> 00:04:27.051
+40 de cortante, la equivalente
+es 138.6 megapascales.
+
+58
+00:04:28.725 --> 00:04:31.321
+Las preguntas típicas de cortante.
+
+59
+00:04:31.371 --> 00:04:36.292
+Deducir la ecuación del flujo a partir
+del equilibrio de un elemento de pared.
+
+60
+00:04:36.342 --> 00:04:38.622
+Por qué el flujo es cero en un borde
+
+61
+00:04:38.662 --> 00:04:41.784
+libre, y qué cambia en
+una sección cerrada.
+
+62
+00:04:41.834 --> 00:04:45.617
+Definir el centro de cortante
+y situarlo en un canal.
+
+63
+00:04:45.667 --> 00:04:48.497
+Y explicar cómo combinas
+flexión y cortante
+
+64
+00:04:48.537 --> 00:04:52.023
+para encontrar el punto
+crítico de una sección.

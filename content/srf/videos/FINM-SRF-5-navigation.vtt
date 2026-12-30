@@ -1,0 +1,614 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.893
+Automatic direction finding measures the
+bearing to a ground nondirectional beacon.
+
+2
+00:00:05.943 --> 00:00:12.928
+The aircraft receiver tunes
+across 190 to 1750 kilohertz, a
+
+3
+00:00:12.968 --> 00:00:17.150
+wider span than the beacon
+allocations listed on page three.
+
+4
+00:00:17.200 --> 00:00:21.931
+Inside the receiver, an electronically
+rotated loop antenna produces a
+
+5
+00:00:21.971 --> 00:00:27.433
+figure-of-eight pattern with two sharp
+nulls directly opposite one another.
+
+6
+00:00:27.483 --> 00:00:31.473
+Those nulls align accurately with
+the station line, yet a bare
+
+7
+00:00:31.513 --> 00:00:37.584
+loop cannot tell whether the beacon
+lies ahead or 180 degrees behind.
+
+8
+00:00:37.634 --> 00:00:41.046
+Combining the loop output
+with a nondirectional sense
+
+9
+00:00:41.086 --> 00:00:45.800
+antenna breaks that symmetry and
+resolves the reciprocal ambiguity.
+
+10
+00:00:47.486 --> 00:00:56.265
+VHF omnidirectional range operates
+from 108 to 117.95 megahertz on a
+
+11
+00:00:56.305 --> 00:01:02.176
+fifty kilohertz grid, sharing the lower
+four megahertz with ILS localizers.
+
+12
+00:01:02.226 --> 00:01:07.045
+Aircraft receive it with a horizontally
+polarised V-shaped dipole.
+
+13
+00:01:07.095 --> 00:01:11.159
+A VOR station radiates two
+thirty-hertz signals whose phase
+
+14
+00:01:11.199 --> 00:01:16.730
+difference equals the magnetic bearing
+from the station, known as the radial.
+
+15
+00:01:16.780 --> 00:01:20.289
+At magnetic north the
+two waves are in phase.
+
+16
+00:01:20.339 --> 00:01:23.522
+Convert any time lag
+directly into degrees by
+
+17
+00:01:23.562 --> 00:01:29.856
+multiplying 360 degrees by 30
+hertz and the lag in seconds.
+
+18
+00:01:29.906 --> 00:01:33.826
+A five-millisecond lag
+yields fifty-four degrees.
+
+19
+00:01:33.876 --> 00:01:38.936
+On the plot, a quarter-cycle
+lag of 8.33 milliseconds
+
+20
+00:01:38.976 --> 00:01:43.363
+corresponds to ninety degrees,
+the zero nine zero radial.
+
+21
+00:01:45.037 --> 00:01:48.413
+Follow the receiver block
+diagram on pages seventy
+
+22
+00:01:48.453 --> 00:01:52.357
+and seventy-one after the
+superheterodyne front end.
+
+23
+00:01:52.407 --> 00:01:55.044
+An amplitude detector recovers both the
+
+24
+00:01:55.084 --> 00:01:58.591
+voice identification and
+the navigation tones.
+
+25
+00:01:58.641 --> 00:02:03.657
+From that detector the signal splits
+into two parallel phase paths.
+
+26
+00:02:03.707 --> 00:02:07.487
+One branch passes straight
+through a thirty-hertz filter.
+
+27
+00:02:07.537 --> 00:02:12.347
+The second branch selects the
+9.96 kilohertz subcarrier,
+
+28
+00:02:12.387 --> 00:02:16.514
+strips off amplitude variations
+in a limiter, runs through an
+
+29
+00:02:16.554 --> 00:02:21.550
+FM frequency discriminator, and
+extracts its own thirty-hertz tone.
+
+30
+00:02:21.600 --> 00:02:26.177
+Only then can the phase comparator
+measure two equal frequencies.
+
+31
+00:02:26.227 --> 00:02:30.137
+Note a conflict in the slides:
+page sixty-eight calls the
+
+32
+00:02:30.177 --> 00:02:34.712
+reference signal AM and the
+directional signal FM, reversing the
+
+33
+00:02:34.752 --> 00:02:40.092
+conventional rotating-pattern receiver
+on pages seventy and seventy-one.
+
+34
+00:02:40.142 --> 00:02:43.434
+State explicitly which
+description you follow.
+
+35
+00:02:45.112 --> 00:02:49.609
+Distance measuring equipment
+operates from 960 to
+
+36
+00:02:49.649 --> 00:02:55.337
+1215 megahertz using
+secondary radar principles.
+
+37
+00:02:55.387 --> 00:02:59.357
+The aircraft transmits
+interrogation pulse pairs, and the
+
+38
+00:02:59.397 --> 00:03:03.757
+ground transponder replies
+after a specified reply delay.
+
+39
+00:03:03.807 --> 00:03:09.722
+Subtract the specified transponder reply
+delay before halving the propagation time.
+
+40
+00:03:09.772 --> 00:03:13.267
+In this example the delay
+given in the problem is fifty
+
+41
+00:03:13.307 --> 00:03:17.959
+microseconds, leaving 120
+microseconds of radio flight
+
+42
+00:03:17.999 --> 00:03:23.555
+time out of 170 total, or eighteen
+kilometres of slant range.
+
+43
+00:03:23.605 --> 00:03:28.071
+Keep reply delay distinct from X
+and Y pulse-pair spacings and the
+
+44
+00:03:28.111 --> 00:03:35.016
+adjustable 50 to 150 microsecond
+transponder dead time on page seventy-six.
+
+45
+00:03:35.066 --> 00:03:38.728
+Because DME measures the
+hypotenuse directly to the
+
+46
+00:03:38.768 --> 00:03:42.359
+ground beacon, flat-earth
+horizontal distance is the
+
+47
+00:03:42.399 --> 00:03:46.800
+square root of slant range
+squared minus altitude squared.
+
+48
+00:03:46.850 --> 00:03:53.331
+On page seventy-five, 13 nautical
+miles slant at 12 000 feet gives 12.8
+
+49
+00:03:53.371 --> 00:03:59.199
+nautical miles over the ground, and right
+over the beacon the readout equals height.
+
+50
+00:04:00.887 --> 00:04:05.267
+The instrument landing system
+guides lateral alignment with a VHF
+
+51
+00:04:05.307 --> 00:04:12.260
+localizer from 108 to 112 megahertz
+and vertical descent with a UHF
+
+52
+00:04:12.300 --> 00:04:21.688
+glide slope from 328.6 to 335.4
+megahertz at roughly three degrees.
+
+53
+00:04:21.738 --> 00:04:25.957
+Both transmitters radiate two
+overlapping amplitude-modulated
+
+54
+00:04:25.997 --> 00:04:32.560
+lobes, one carrying a 90 hertz tone
+and the other a 150 hertz tone.
+
+55
+00:04:32.610 --> 00:04:36.555
+Inside the receiver, an AM
+detector separates the envelope
+
+56
+00:04:36.595 --> 00:04:41.688
+and feeds two narrow audio
+filters at 90 and 150 hertz
+
+57
+00:04:41.728 --> 00:04:46.604
+before a comparator computes the
+difference in depth of modulation.
+
+58
+00:04:46.654 --> 00:04:53.319
+The course defines DDM as 150
+hertz depth minus 90 hertz depth.
+
+59
+00:04:53.369 --> 00:05:03.127
+With 24 percent at 150 hertz and 16
+percent at 90 hertz, DDM is plus 0.08.
+
+60
+00:05:03.177 --> 00:05:09.584
+When both depths match, DDM is zero and
+the aircraft sits on the target path.
+
+61
+00:05:11.268 --> 00:05:16.109
+Be alert to inconsistent
+labels inside the ILS slides.
+
+62
+00:05:16.159 --> 00:05:19.409
+Page seventy-eight states
+ninety hertz on the right and
+
+63
+00:05:19.449 --> 00:05:23.716
+150 hertz on the left without
+stating whether you look
+
+64
+00:05:23.756 --> 00:05:27.636
+from the approaching cockpit
+or from the localizer antenna.
+
+65
+00:05:27.686 --> 00:05:32.995
+Even more sharply, page eighty
+writes ninety hertz down and 150
+
+66
+00:05:33.035 --> 00:05:37.486
+hertz up in the bullet text, yet
+the drawing right beneath it places
+
+67
+00:05:37.526 --> 00:05:43.819
+the ninety-hertz lobe above the glide
+path and the 150-hertz lobe below.
+
+68
+00:05:43.869 --> 00:05:49.600
+On an exam, never guess a blind steering
+command from memorised prose alone.
+
+69
+00:05:49.650 --> 00:05:54.116
+Inspect the diagram printed in
+the question, compute DDM in the
+
+70
+00:05:54.156 --> 00:05:57.998
+deck's order, state which lobe
+dominates, and explicitly
+
+71
+00:05:58.038 --> 00:06:03.656
+distinguish where the aircraft sits from
+which way it must fly to re-centre.
+
+72
+00:06:05.326 --> 00:06:09.686
+ILS approaches mark key distances
+along the extended runway
+
+73
+00:06:09.726 --> 00:06:15.198
+centreline using upward-pointing
+75 megahertz marker beacons.
+
+74
+00:06:15.248 --> 00:06:19.384
+All three share the same 75
+megahertz carrier, so the
+
+75
+00:06:19.424 --> 00:06:23.816
+cockpit identifies them by audio
+tone and panel light colour.
+
+76
+00:06:23.866 --> 00:06:27.919
+The outer marker sits roughly 7300 metres
+
+77
+00:06:27.959 --> 00:06:31.583
+out with a 400 hertz
+tone and a blue light.
+
+78
+00:06:31.633 --> 00:06:39.928
+The middle marker sits near 1050 metres
+with a 1300 hertz tone and an amber light.
+
+79
+00:06:39.978 --> 00:06:43.159
+The inner marker sits close
+to the threshold at about
+
+80
+00:06:43.199 --> 00:06:48.531
+350 metres with a 3000 hertz
+tone and a white light.
+
+81
+00:06:48.581 --> 00:06:52.742
+Notice the simple memory hook:
+as the aircraft gets closer to
+
+82
+00:06:52.782 --> 00:07:00.363
+touchdown, the tone pitch climbs
+from 400 to 1300 to 3000 hertz.
+
+83
+00:07:02.039 --> 00:07:06.326
+A radio altimeter measures height
+directly above terrain using a
+
+84
+00:07:06.366 --> 00:07:13.274
+frequency-modulated continuous-wave
+carrier between 4.2 and 4.4 gigahertz.
+
+85
+00:07:13.324 --> 00:07:17.545
+A voltage-controlled oscillator
+sweeps linearly across frequency,
+
+86
+00:07:17.585 --> 00:07:21.937
+sending part of its signal downwards
+through a transmit antenna and
+
+87
+00:07:21.977 --> 00:07:27.572
+coupling a sample directly to the receiver
+mixer as a homodyne local oscillator.
+
+88
+00:07:27.622 --> 00:07:31.059
+Because the terrain echo
+arrives delayed by twice height
+
+89
+00:07:31.099 --> 00:07:34.287
+over the speed of light,
+the transmitter has already
+
+90
+00:07:34.327 --> 00:07:38.463
+moved to a higher frequency on
+the orange and blue ramp plot.
+
+91
+00:07:38.513 --> 00:07:41.818
+Mixing the two produces a
+constant beat frequency
+
+92
+00:07:41.858 --> 00:07:45.689
+equal to the ramp slope
+times the round-trip delay.
+
+93
+00:07:45.739 --> 00:07:48.934
+With a slope of twenty
+megahertz per millisecond
+
+94
+00:07:48.974 --> 00:07:53.907
+and a twenty kilohertz
+beat, height is 150 metres.
+
+95
+00:07:53.957 --> 00:07:57.782
+Watch page eighty-four: the
+bullet mentions fifty megahertz
+
+96
+00:07:57.822 --> 00:08:02.630
+while the schematic labels a 50
+to 300 hertz sweep generator,
+
+97
+00:08:02.670 --> 00:08:07.147
+so always distinguish frequency
+excursion from repetition rate.
+
+98
+00:08:08.825 --> 00:08:16.282
+The microwave landing system
+operates from 5031 to 5090.7
+
+99
+00:08:16.322 --> 00:08:21.737
+megahertz across two hundred
+channels spaced 300 kilohertz apart.
+
+100
+00:08:21.787 --> 00:08:26.503
+Unlike fixed ILS lobes that
+restrict aircraft to a straight-in
+
+101
+00:08:26.543 --> 00:08:31.407
+path, MLS sweeps narrow azimuth
+and elevation beams rapidly back
+
+102
+00:08:31.447 --> 00:08:37.147
+and forth across a wide sector, enabling
+curved or segmented approaches.
+
+103
+00:08:37.197 --> 00:08:41.007
+Each cycle scans outbound,
+called TO, and then
+
+104
+00:08:41.047 --> 00:08:45.750
+returns, called FRO, at a
+known angular speed omega.
+
+105
+00:08:45.800 --> 00:08:49.503
+The time interval between the
+two beam peaks received by
+
+106
+00:08:49.543 --> 00:08:53.770
+the aircraft depends linearly
+on its angle off centreline.
+
+107
+00:08:53.820 --> 00:08:58.244
+Subtract the measured gap from the
+centreline reference interval,
+
+108
+00:08:58.284 --> 00:09:03.304
+multiply by scan speed, and divide
+by two because both sweeps shift.
+
+109
+00:09:03.354 --> 00:09:06.813
+For a ten millisecond
+reference, an eight millisecond
+
+110
+00:09:06.853 --> 00:09:12.022
+reading, and 4000 degrees per
+second, the angle is four degrees.
+
+111
+00:09:13.698 --> 00:09:17.264
+Before leaving radio
+navigation, map each system to
+
+112
+00:09:17.304 --> 00:09:21.190
+the exact physical quantity
+its receiver compares.
+
+113
+00:09:21.240 --> 00:09:25.730
+ADF locates an NDB null with
+an electronically rotated loop
+
+114
+00:09:25.770 --> 00:09:31.872
+and uses a sense antenna to
+resolve the 180 degree ambiguity.
+
+115
+00:09:31.922 --> 00:09:37.017
+VOR recovers two thirty-hertz tones,
+one direct and one from an FM
+
+116
+00:09:37.057 --> 00:09:42.915
+subcarrier, and compares their phase
+to read a radial from magnetic north.
+
+117
+00:09:42.965 --> 00:09:46.933
+DME subtracts the specified
+transponder reply delay
+
+118
+00:09:46.973 --> 00:09:51.482
+from total pulse round-trip
+time to report slant range.
+
+119
+00:09:51.532 --> 00:09:56.463
+ILS detects amplitude modulation
+and subtracts ninety-hertz depth
+
+120
+00:09:56.503 --> 00:10:04.347
+from 150-hertz depth to form DDM,
+supplemented by 75 megahertz markers.
+
+121
+00:10:04.397 --> 00:10:08.901
+Radio altimeters count the
+FMCW beat frequency against
+
+122
+00:10:08.941 --> 00:10:13.125
+a linear sweep slope, while
+MLS converts the TO–FRO
+
+123
+00:10:13.165 --> 00:10:18.139
+beam timing gap directly into
+azimuth and elevation angle.

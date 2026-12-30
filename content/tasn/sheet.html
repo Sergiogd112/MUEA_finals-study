@@ -1,0 +1,405 @@
+<!-- {"fs": 8.05, "cols": 2, "lang": "en"} -->
+<section class="face" title="Review, Wind &amp; Bearings, Passband Signals &amp; Modulations">
+
+<div class="box" data-topic="review">
+<h2>1. First-Half Tools [repàs] &amp; Constants</h2>
+<p>Speed of light $c\simeq 3\times 10^8\text{ m/s}$ ($300\text{ m}/\mu\text{s}$), wavelength $\lambda=c/f\text{ [m]}$ for $f\text{ [Hz]}$, $1\text{ NM}=1852\text{ m}$, $1\text{ kt}=1\text{ NM/h}$, $1\text{ ft}=0.3048\text{ m}$ <small>(outside slides)</small>.</p>
+$$G_{\rm dB}=10\log_{10}\!\left(\frac{P_2}{P_1}\right)=20\log_{10}\!\left(\frac{V_2}{V_1}\right)\;\text{(equal }Z\text{)}$$
+$$P_{\rm dBm}=10\log_{10}\!\left(\frac{P}{1\text{ mW}}\right),\qquad \lambda=\frac{c}{f}$$
+<p><b>Sampling:</b> baseband bandlimited to $W\text{ [Hz]}$ $\Rightarrow$ ideal Nyquist $f_s\ge 2W$, practical $f_s&gt;2W$ (non-ideal anti-aliasing filter). $n$ bits/sample $\Rightarrow 2^n$ levels, raw bit rate $R_b=nf_s\text{ [bit/s]}$. <small>(Conversió A/D pp. 6, 11)</small></p>
+<div class="warn"><b>Trap:</b> Add gains [dB] to <em>one</em> absolute power [dBm]. Never add two dBm values as powers.</div>
+</div>
+
+<div class="box" data-topic="wind">
+<h2>2. Sign Conventions &amp; Wind Triangle [triangle de vent]</h2>
+<p><b>Compass angles:</b> one north reference (magnetic or true), clockwise $[0^\circ,360^\circ)$, East = $x$, North = $y$. Heading [rumb] $H$ = nose; track [derrota] $T$ = ground path; drift [deriva] $=T-H$ (wrapped to $\pm 180^\circ$). Bearing [demora] $B$ = from north; relative bearing [marcació] $\beta=(B-H)\bmod 360^\circ$ = clockwise from nose.</p>
+<p><b>Wind FROM convention:</b> wind vector points <em>downwind</em> ($F+180^\circ$); always report where wind blows <b>from</b>, $F$. Speeds $G$ (ground), $A$ (TAS), $W$ (wind) all in kt.</p>
+<svg viewBox="0 0 260 44" style="height:38pt;margin:1pt auto">
+  <line x1="16" y1="38" x2="16" y2="8" stroke="currentColor" stroke-width="0.9"/>
+  <polygon points="16,6 13.5,11 18.5,11" fill="currentColor"/>
+  <text x="19" y="12" font-size="7.5" fill="currentColor">N (000°)</text>
+  <line x1="68" y1="36" x2="152" y2="12" stroke="currentColor" stroke-width="1.3"/>
+  <polygon points="152,12 145,11 147,16" fill="currentColor"/>
+  <line x1="152" y1="12" x2="218" y2="28" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <polygon points="218,28 211,23.5 210,29" fill="currentColor"/>
+  <line x1="68" y1="36" x2="218" y2="28" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="218,28 211,25.5 211.5,31" fill="currentColor"/>
+  <text x="92" y="20" font-size="7.5" fill="currentColor">Air (A, H)</text>
+  <text x="168" y="13" font-size="7.5" fill="currentColor">w → F+180°</text>
+  <text x="130" y="42" font-size="7.5" fill="currentColor">Ground (G, T)</text>
+  <text x="222" y="30" font-size="7" fill="currentColor">w = G−A</text>
+</svg>
+$$\mathbf v(s,\theta)=(s\sin\theta,\,s\cos\theta),\qquad \mathbf w=\mathbf v(G,T)-\mathbf v(A,H)=(w_E,w_N)$$
+$$W=\sqrt{w_E^2+w_N^2},\qquad F=\operatorname{atan2}(-w_E,-w_N)\bmod 360^\circ\quad(W&gt;0)$$
+<p><b>Assigned track $T$ (given $A,W,F$):</b> wind components along/across track ($|w_\perp|\le A$, $G&gt;0$):</p>
+$$w_\perp=W\sin(F+180^\circ-T),\qquad w_\parallel=W\cos(F+180^\circ-T)$$
+$$H=(T-\arcsin(w_\perp/A))\bmod 360^\circ,\qquad G=A\cos(H-T)+w_\parallel$$
+<h3>How to solve (wind or heading)</h3>
+<ol>
+<li>Pair $(G,T)$ and $(A,H)$; convert wind FROM $F$ to downwind $F+180^\circ$.</li>
+<li>Find wind: $\mathbf w=\mathbf v(G,T)-\mathbf v(A,H)$, then $W=\|\mathbf w\|$ and $F=\operatorname{atan2}(-w_E,-w_N)\bmod 360^\circ$.</li>
+<li>Find heading: compute $w_\perp, w_\parallel$, verify $|w_\perp|\le A$, solve $H$ and $G&gt;0$.</li>
+</ol>
+<p><b>Check:</b> $G=130\text{ kt}$ on $070^\circ$, $A=100\text{ kt}$ on $060^\circ\Rightarrow \mathbf w=(35.56,-5.54)\text{ kt}\Rightarrow W=36.0\text{ kt}$, $F=279^\circ$. <small>(Col·lecció §1, F17/F20 p. 1)</small></p>
+<div class="warn"><b>Trap:</b> Subtracting speeds ($G-A$) drops crosswind; forgetting $+180^\circ$ gives wind <em>toward</em> instead of <em>from</em>.</div>
+</div>
+
+<div class="box" data-topic="wind">
+<h2>3. Moving Bearing Fix [marcacions]</h2>
+<p>One stationary beacon, straight no-wind leg ($T=H$, speed $G$ [kt], elapsed $\Delta t$ [s], baseline $L$ and ranges $r_1,r_2$ [NM]):</p>
+$$L=\frac{G\,\Delta t}{3600},\qquad \beta_i=(B_i-H)\bmod 360^\circ\quad(i=1,2)$$
+<p>For increasing right-side bearings $0^\circ&lt;\beta_1&lt;\beta_2&lt;180^\circ$, interior angles at P1, P2 (backward leg!), and beacon are $a=\beta_1$, $b=180^\circ-\beta_2$, $g=\beta_2-\beta_1$:</p>
+$$r_1=L\,\frac{\sin b}{\sin g},\qquad r_2=L\,\frac{\sin a}{\sin g}\qquad(\sin g\neq 0)$$
+<svg viewBox="0 0 260 64" style="height:50pt;margin:1pt auto">
+  <line x1="22" y1="50" x2="176" y2="50" stroke="currentColor" stroke-width="1.3"/>
+  <polygon points="176,50 169,47 169,53" fill="currentColor"/>
+  <line x1="22" y1="50" x2="192" y2="10" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="142" y1="50" x2="192" y2="10" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="22" cy="50" r="2.2" fill="currentColor"/><circle cx="142" cy="50" r="2.2" fill="currentColor"/>
+  <polygon points="192,6 188,13 196,13" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="14" y="61" font-size="7.5" fill="currentColor">P1</text>
+  <text x="136" y="61" font-size="7.5" fill="currentColor">P2</text>
+  <text x="64" y="61" font-size="7.5" fill="currentColor">L = GΔt/3600</text>
+  <text x="199" y="12" font-size="7.5" fill="currentColor">Beacon (g=β₂−β₁)</text>
+  <text x="58" y="47" font-size="7.2" fill="currentColor">a=β₁</text>
+  <text x="97" y="47" font-size="7.2" fill="currentColor">b=180°−β₂</text>
+  <text x="155" y="47" font-size="7.2" fill="currentColor">β₂→</text>
+  <text x="95" y="25" font-size="7.5" fill="currentColor">r₁</text>
+  <text x="171" y="34" font-size="7.5" fill="currentColor">r₂</text>
+</svg>
+<h3>How to solve</h3>
+<ol>
+<li>Compute $L=G\Delta t/3600$ and relative bearings $\beta_1,\beta_2$.</li>
+<li>Sketch triangle with <em>backward</em> baseline at P2; verify $a+b+g=180^\circ$.</li>
+<li>Apply sine rule ($r_1$ faces $b$, $r_2$ faces $a$). With wind: use $T$ for leg geometry, $H$ for nose-relative ADF readings.</li>
+</ol>
+<p><b>Check:</b> $G=150\text{ kt}$, $H=310^\circ$, $B_1=030^\circ$, $B_2=060^\circ$, $\Delta t=96\text{ s}\Rightarrow \beta_1=80^\circ,\beta_2=110^\circ$, $L=4\text{ NM}$, $a=80^\circ,b=70^\circ,g=30^\circ\Rightarrow r_1=7.52\text{ NM}$, $r_2=7.88\text{ NM}$. <small>(58 pp. 13–14, F17 Q1)</small></p>
+<div class="warn"><b>Trap:</b> Never use $\beta_2$ directly as the interior angle at P2; small $g$ (near-parallel rays) gives a weak fix.</div>
+</div>
+
+<div class="box" data-topic="band">
+<h2>4. Passband, Analytic Signal &amp; Complex Envelope [senyals pas-banda]</h2>
+<p>Real passband signal $x(t)$ [V] around carrier $f_0$ ($\omega_0=2\pi f_0$ [rad/s], $W\ll f_0$). Pure carrier $A\cos(2\pi f_0 t)\leftrightarrow \frac{A}{2}[\delta(f-f_0)+\delta(f+f_0)]$.</p>
+<p><b>Hilbert transform [transformada de Hilbert]:</b> shifts $+f$ by $-90^\circ$, $-f$ by $+90^\circ$ ($\cos\to\sin$, $\sin\to -\cos$). With unit step $U(f)$ and convolution $*$:</p>
+$$\widehat X(f)=-j\operatorname{sgn}(f)X(f),\qquad \hat x(t)=x(t)*\frac{1}{\pi t}$$
+<p><b>Analytic signal [senyal analític]:</b> deletes $f&lt;0$, doubles $f&gt;0$:</p>
+$$a(t)=x(t)+j\hat x(t)=e(t)e^{j\theta_i(t)},\qquad A_x(f)=2U(f)X(f)$$
+<p><b>Complex envelope [envolupant complex]:</b> shifts $+f$ band down to baseband ($f=0$), same units as $x$:</p>
+$$b(t)=a(t)e^{-j\omega_0 t}=I(t)+jQ(t)=e(t)e^{j\phi(t)},\quad B_x(f)=A_x(f+f_0)$$
+$$x(t)=\Re\{b(t)e^{j\omega_0 t}\}=I(t)\cos\omega_0 t - Q(t)\sin\omega_0 t=e(t)\cos(\omega_0 t+\phi(t))$$
+$$e(t)=|b(t)|=\sqrt{I^2+Q^2}\ge 0,\qquad \phi(t)=\operatorname{atan2}(Q,I)$$
+$$\theta_i(t)=\omega_0 t+\phi(t),\qquad f_i(t)=\frac{1}{2\pi}\frac{d\theta_i}{dt}=f_0+\frac{\dot\phi(t)}{2\pi}\;\text{[Hz]}$$
+<p>Unwrap $\phi$ in radians before differentiating (away from $e=0$). In an I/Q constellation: <b>radial</b> spread = amplitude noise, <b>tangential</b> spread = phase noise; $M$ points carry $\log_2 M$ bits/symbol (e.g. $2\times 8=16\Rightarrow 4\text{ bit/sym}$).</p>
+<p><b>Low-pass equivalent filter:</b> when both $x$ and impulse response $h$ use this doubled analytic convention:</p>
+$$B_y(f)=\frac{1}{2}B_h(f)B_x(f),\qquad b_y(t)=\frac{1}{2}(b_h*b_x)(t)$$
+<h3>How to extract $b, e, \phi, f_i$</h3>
+<ol>
+<li>Rewrite $x$ as $I\cos\omega_0 t - Q\sin\omega_0 t$ (note the minus!).</li>
+<li>Form $b=I+jQ$, compute $e=\sqrt{I^2+Q^2}$ and $\phi=\operatorname{atan2}(Q,I)$.</li>
+<li>For instantaneous freq., unwrap $\phi$ [rad] and take $f_i=f_0+\dot\phi/(2\pi)$.</li>
+</ol>
+<p><b>Check:</b> $x=3\cos\omega_0 t+4\sin\omega_0 t\text{ V}\Rightarrow I=3,Q=-4\Rightarrow b=3-j4\text{ V}$, $e=5\text{ V}$, $\phi=-53.13^\circ$. <small>(Tractament pp. 3–14)</small></p>
+<div class="warn"><b>Trap:</b> Missing the minus on $-Q\sin\omega_0 t$ flips $\phi$; omitting $1/2$ in $b_y=\frac{1}{2}b_h*b_x$ double-counts the analytic factor of 2.</div>
+</div>
+
+<div class="box" data-topic="band">
+<h2>5. Four Modulations: AM, DSB-SC, PM, FM</h2>
+<p>Zero-mean normalised message $u(t)$, $|u(t)|\le 1$, baseband bandwidth $W\ll f_0$ [Hz], carrier amplitude $A$ [V].</p>
+<table>
+<tr><th>Type</th><th>Passband $x(t)$ / $\phi(t)$</th><th>Envelope $e(t)$ &amp; Spectrum</th></tr>
+<tr><td><b>AM</b> [mod. d'amp.]</td><td>$A(1+mu)\cos\omega_0 t$<br>($0\le m\le 1$)</td><td>$e=A(1+mu)$; carrier $\delta$ at $\pm f_0$ + USB/LSB width $2W$. Tone $f_m$: side amp $Am/2$ at $f_0\pm f_m$.</td></tr>
+<tr><td><b>DSB-SC</b> [doble banda lat.]</td><td>$Au(t)\cos\omega_0 t$</td><td>$e=A|u|$ (loses sign!). $\frac{A}{2}[U(f-f_0)+U(f+f_0)]$: width $2W$, <b>no carrier $\delta$</b>.</td></tr>
+<tr><td><b>PM</b> [mod. de fase]</td><td>$\phi=k_p u$ ($k_p$ [rad])<br>$f_i=f_0+\frac{k_p}{2\pi}\dot u$</td><td>Constant $e=A$ (even in BPSK sign flips, e.g. GPS). Infinite BW (truncated).</td></tr>
+<tr><td><b>FM</b> [mod. de freq.]</td><td>$f_i=f_0+\Delta f\,u$<br>$\phi=2\pi\Delta f\!\int u\,dt$</td><td>Constant $e=A$. Peak dev. $\Delta f$ [Hz]. Tone $f_m$: index $\beta=\Delta f/f_m$. Infinite BW.</td></tr>
+</table>
+$$m=\frac{e_{\max}-e_{\min}}{e_{\max}+e_{\min}}\;\text{(full-scale AM, }0\le m\le 1\text{)}$$
+$$B_{\rm FM}\approx 2(\Delta f_{\rm peak}+W)\;\text{[Hz] (Carson's rule, outside slides)}$$
+<p><b>Trade-off &amp; constant message:</b> angular modulation (PM/FM) spends far more bandwidth than AM/baseband for superior $S/N$ and $S/I$ immunity. Envelope detection fails for signed DSB-SC (needs coherent phase ref., outside slides). Constant $u$: PM holds fixed $\phi$; FM holds fixed $f_i$.</p>
+<h3>How to identify &amp; compute</h3>
+<ol>
+<li>Envelope first: constant = PM/FM (look at phase or frequency). If it varies, linear AM type: carrier $\delta$ present = AM; absent (zero-mean $u$) = DSB-SC, envelope $|u|$.</li>
+<li>For full-scale AM use $m=(e_{\max}-e_{\min})/(e_{\max}+e_{\min})$; for FM tone use $\beta=\Delta f/f_m$.</li>
+</ol>
+<p><b>Checks:</b> AM $A=6\text{ V}, m=0.5\Rightarrow e_{\max}=9, e_{\min}=3\text{ V}$; $e\in[2,10]\text{ V}\Rightarrow m=8/12=0.667$; FM $\Delta f=480\text{ Hz}, f_m=30\text{ Hz}\Rightarrow \beta=16$, Carson $B\approx 2(480+30)=1020\text{ Hz}$. <small>(Notes I pp. 23–27, Tractament pp. 10–12)</small></p>
+</div>
+
+</section>
+
+<section class="face" title="Direction Finding I, ADF/VOR &amp; IFR Charts, DME">
+
+<div class="box" data-topic="df">
+<h2>6. Antenna Reception &amp; Direction Finding I [radiogoniometria I]</h2>
+<p>Matched polarisation, electric field $E$ [V/m], effective length $\ell_{\rm eff}$ [m], wave impedance $\eta\simeq 120\pi\ \Omega$, antenna resistance $R_{\rm ant}=R_{\rm rad}+R_\Omega\simeq R_{\rm rad}$ [$\Omega$], linear directivity $D$:</p>
+$$A_{\rm eff}=\frac{\ell_{\rm eff}^2\,\eta}{4R_{\rm ant}}\;\text{[m}^2\text{]},\qquad V=\ell_{\rm eff}E=\lambda E\sqrt{\frac{R_{\rm ant}D}{\pi\eta}}=\text{const}\cdot\sqrt{D}\,E\;\text{[V]}$$
+<p><b>Check:</b> $\ell_{\rm eff}=0.5\text{ m}, R_{\rm ant}=75\ \Omega\Rightarrow A_{\rm eff}=0.25(120\pi)/300=0.314\text{ m}^2$. <small>(57 p. 3, Notes I pp. 3–5)</small></p>
+<h3>Six direction-finding observables</h3>
+<p>Incidence from broadside $\varphi$ [rad], baseline $d$ [m], wavenumber $k=2\pi/\lambda$ [rad/m].</p>
+<ol>
+<li><b>Rotating narrow beam:</b> angular speed $\Omega$ [rad/s]; peak at time $t$ from north $\Rightarrow \varphi=\Omega t$. Reject sidelobes by comparing against an omni control channel seeing the <em>same</em> field $E$. <small>(57 p. 6)</small></li>
+<li><b>Two squinted beams (monopulse amplitude):</b> Gaussian power patterns $t_{1,2}(\varphi)=e^{-\gamma(\varphi\mp\alpha)^2}$ ($\gamma$ [rad$^{-2}$], $\alpha$ [rad], beam 1 at $+\alpha$). Envelope $y_i\propto\sqrt{t_i}\Rightarrow$ log difference cancels $E$:
+$$\ln(y_2/y_1)=-2\gamma\alpha\varphi\qquad\text{(linear in }\varphi\text{ near crossover)}$$
+<small>(57 pp. 7–8, Notes I pp. 9–11)</small></li>
+<li><b>Interferometer [interferòmetre]:</b> origin at baseline centre $\Rightarrow \psi_{1,2}=\pm(kd/2)\sin\varphi$. Chain: superhet $\to$ <b>hard limiter [limitador]</b> (comparator clipping to $\pm A$ square wave with odd harmonics $f_0,3f_0,5f_0,\dots$ + BPF keeping fundamental $f_0$ for constant envelope) $\to$ phase detectors $\to$ subtractor $w=v_1-v_2$:
+$$\Delta\psi=\psi_1-\psi_2=kd\sin\varphi=\frac{2\pi d}{\lambda}\sin\varphi\pmod{2\pi}$$
+Unambiguous forward sector requires $d\le\lambda/2$; $d&gt;\lambda/2$ causes ambiguities. Reversing ports flips sign. <b>Check:</b> $d=\lambda/2$, $\Delta\psi=\pi/2\Rightarrow \varphi=\arcsin(1/2)=30^\circ$. <small>(57 pp. 9–11, Notes I pp. 12–15)</small></li>
+<li><b>Doppler shift:</b> $f_D=-v_r/\lambda$ [Hz] (recession speed $v_r$ [m/s]).
+<ul>
+<li><em>Linear motion</em> at speed $v$ along baseline: path $vt\sin\varphi\Rightarrow f_D=-(v/\lambda)\sin\varphi$; FM discriminator outputs $y\propto\sin\varphi$ (impractical: must stop/reverse). <small>(57 p. 12)</small></li>
+<li><em>Circular scan</em> (radius $a$ [m], rate $\Omega$ [rad/s]): $\phi(t)=ka\cos(\Omega t-\varphi)$,
+$$f_i(t)=f_0-\frac{a\Omega}{\lambda}\sin(\Omega t-\varphi)\;\text{[Hz]}$$
+FM demod + phase comparison with rotation ref. yields $\varphi$ (keep I/Q to resolve $\cos$ sign ambiguity). <small>(57 pp. 13–15)</small></li>
+</ul></li>
+<li><b>Pulse arrival delay [retard]:</b> one-way $\Delta t=d\sin\varphi/c\text{ [s]}$ ($|c\Delta t|\le d$). <b>Check:</b> $d=12\text{ m}, \varphi=30^\circ\Rightarrow \Delta t=20\text{ ns}$. <small>(57 p. 16)</small></li>
+<li><b>Multibeam [multifeix]:</b> fixed parallel beams or electronic weight/phase steering (no moving parts). <small>(57 pp. 17–19)</small></li>
+</ol>
+<div class="warn"><b>Trap:</b> Squinted beams use $\sqrt{t_i}$ (voltage), giving $-2\gamma\alpha\varphi$ (not $-4\gamma\alpha\varphi$). Interferometer needs a hard limiter so amplitude fading does not corrupt phase.</div>
+</div>
+
+<div class="box" data-topic="radio">
+<h2>7. NDB &amp; ADF [radiogoniometria II]</h2>
+<p><b>NDB [radiofar no direccional]:</b> ~300 kHz, vertically polarised ground wave. Small vertical loop / elemental dipole power pattern $t(\theta,\varphi)=\sin^2\theta$: max at $\theta=90^\circ$, <b>two opposite nulls</b> at $0^\circ,180^\circ$ (180° ambiguity). Adding a phased omnidirectional <b>sense monopole</b> forms a cardioid with <b>one unique null</b>. <small>(58 pp. 2–5)</small></p>
+<p><b>Bellini–Tosi:</b> two fixed perpendicular external loops feed crossed internal coils; rotatable pickup coil at angle $\alpha$ outputs $V\propto\cos(\varphi+\alpha)$, nulls at $\varphi=-\alpha\pm 90^\circ$ (sense still needed; servo seeks null). <small>(58 pp. 6–10)</small></p>
+<p><b>Electronic ADF chain:</b> <small>(58 p. 11)</small></p>
+<div class="chain">v₁=cosφ·cosωt, v₂=sinφ·cosωt → ×(cosΩt, sinΩt, 90°)
+→ 180° hybrid: v=cos(Ωt+φ)cosωt → AM det: v'=cos(Ωt+φ)
+→ ×cosΩt: w=½[cosφ+cos(2Ωt+φ)] → LPF: w'=½cosφ</div>
+<p>Digital ADF samples loop channels directly. <b>Fixing:</b> north-referenced bearing $B=(H+\beta)\bmod 360^\circ$. Intersect 2 NDBs; add a <b>3rd NDB</b> when 2 bearing lines cross at a shallow angle to shrink/verify the error zone. <small>(58 pp. 12–15)</small></p>
+<div class="warn"><b>Trap:</b> Loop alone has two opposite nulls ($180^\circ$ ambiguity); always need the phased sense monopole. Always add heading $H$ (not track $T$) to nose-relative $\beta$.</div>
+</div>
+
+<div class="box" data-topic="radio">
+<h2>8. VOR [radiofar omnidireccional de VHF] &amp; IFR Charts</h2>
+<p><b>Operating specs:</b> <b>108–118 MHz</b> (108–112 MHz shared with ILS), horizontal polarisation, line-of-sight up to <b>150 NM</b> (lecture example), terrain-limited, automatic monitors. <small>(58 pp. 16–27)</small></p>
+<p><b>Radial, QDR/QDM &amp; TO/FROM sign conventions:</b></p>
+<ul>
+<li><b>Radial $R$:</b> magnetic azimuth <b>from</b> station to aircraft (= <b>QDR</b>, outside slides), independent of aircraft heading. Shown when CDI centres with <b>FROM</b>.</li>
+<li><b>Inbound course:</b> magnetic bearing <b>to</b> station (= <b>QDM</b>, outside slides) $=(R+180^\circ)\bmod 360^\circ$. Shown when CDI centres with <b>TO</b>.</li>
+<li>Under p. 18 polar lag convention (coincide at mag. north; variable lags clockwise by $\Delta t$ [s]):
+$$R=360^\circ\,(30\text{ Hz})\,\Delta t\pmod{360^\circ}$$
+<b>Check:</b> $\Delta t=5\text{ ms}\Rightarrow R=360\times 30\times 0.005=54^\circ$. <small>(58 p. 18; note p. 22 prints $+\phi$ in $\sin(2\pi\cdot 30t+\phi)$—use p. 18 lag rule for radials)</small></li>
+</ul>
+<p><b>Composite VOR baseband</b> (summed into $x_{\rm BB}$ before RF AM $A[1+m\,x_{\rm BB}]\cos 2\pi f_0 t$): (1) <b>30 Hz</b> variable tone; (2) <b>1020 Hz</b> AM Morse ID (+ optional voice); (3) FM subcarrier ($\Delta f=480\text{ Hz}$, $\beta=16$) carrying 30 Hz ref. <b>Discrepancy:</b> 58 pp. 22–23 &amp; Notes II p. 9 print <b>9660 Hz</b>, while 58 p. 26 datasheet &amp; SRF give <b>9960 Hz</b> (standard; treat 9660 Hz as transcription error).</p>
+<table>
+<tr><th>Feature</th><th>Conventional VOR (CVOR)</th><th>Doppler VOR (DVOR)</th></tr>
+<tr><td>Ground array</td><td>4 fixed antennas (4 pairs of Alford loops) in a square, phased electronically</td><td>Central antenna + circular ring of ~48 switched Alford loops (simulates rotation)</td></tr>
+<tr><td>Modulation</td><td>AM = 30 Hz variable; FM = 30 Hz ref.</td><td>AM = 30 Hz ref.; FM = 30 Hz variable (reversed rotation keeps Rx identical)</td></tr>
+</table>
+<h3>How to use CDI &amp; read IFR chart</h3>
+<ol>
+<li>Tune freq., verify <b>Morse ID</b>, check <b>OFF flag</b> is cleared.</li>
+<li>Turn <b>OBS</b> to centre needle; read course + <b>TO/FROM</b> flag (overflying station flips flag; $H=\text{course}$ only if no wind).</li>
+<li><b>Chart symbols:</b> hexagon in square = VOR/DME; dotted circle = NDB; filled $\blacktriangle$ = compulsory reporting; open $\triangle$ = voluntary.</li>
+<li>Sum boxed NM between adjacent fixes (ignore FLs). <b>Check:</b> RES $049^\circ$ inbound $\Rightarrow 049+180=229^\circ$ FROM ($\approx 230^\circ$ on $5^\circ$ dial); legs $16+15+39=70\text{ NM}$. <small>(Exercici VOR pp. 1–4, LE_ENR_6_1_1_en)</small></li>
+</ol>
+<div class="warn"><b>Trap:</b> Centred needle alone is ambiguous by $180^\circ$—always state TO or FROM (e.g. $235^\circ\text{ FROM}\leftrightarrow 055^\circ\text{ TO}$).</div>
+</div>
+
+<div class="box" data-topic="range">
+<h2>9. DME [mesura de distància]</h2>
+<p><b>Who asks:</b> aircraft interrogates; ground transponder replies (opposite of SSR!). Gaussian RF pulse pairs limit BW while preserving sharp timing &amp; multipath rejection. Fixed intra-pair spacing + <b>irregular (jittered)</b> inter-pair intervals let each aircraft correlate its own replies (~100 aircraft share ~3000 replies/s; coasts up to 10 s).</p>
+<table>
+<tr><th>DME parameter</th><th>Course value (59 pp. 2–6)</th></tr>
+<tr><td>Band &amp; channel step</td><td><b>962–1213 MHz</b>, <b>1 MHz</b> spacing</td></tr>
+<tr><td>Pulse shape &amp; timing</td><td>Gaussian; width <b>3.5 ± 0.5 µs</b> (rise/fall 2.5 ± 0.5 µs); ~<b>6 µs/NM</b> one-way</td></tr>
+<tr><td>Intra-pair spacing</td><td>X channels: <b>12 µs</b>; Y channels: <b>36 µs</b></td></tr>
+<tr><td>Transponder delay $t_b$</td><td><b>50 µs</b> (round-trip $\simeq 50\ \mu\text{s}+12\ \mu\text{s/NM}$)</td></tr>
+<tr><td>Interrogation rate</td><td>Spec (p. 6): <b>120–150 ppps</b> search, <b>22–30 ppps</b> track. Illus. (p. 4): <b>62.5 ms</b> (= 16 ppps)</td></tr>
+<tr><td>Power &amp; sensitivity</td><td>Peak pulsed <b>1–2.5 kW</b>; Rx sensitivity <b>−90 dBm</b></td></tr>
+<tr><td>Station ID</td><td><b>1350 Hz</b> pure Morse tone, <b>3 s every 37 s</b></td></tr>
+<tr><td>Accuracy &amp; coverage</td><td><b>±(0.1 NM + 0.2% dist.)</b>; max <b>195 NM @ 40,000 ft</b></td></tr>
+</table>
+$$s=\frac{c(T-t_b)}{2}\;\text{[m]},\qquad x=\sqrt{s^2-h^2}\;\text{[m]}\qquad(s\ge |h|)$$
+<p>Round-trip $T$ [s], delay $t_b$ [s], slant range [distància obliqua] $s$, ground range $x$, height diff. $h$ [m]. Overhead: $s=|h|$. <b>Checks:</b> $T=250\ \mu\text{s}, t_b=50\ \mu\text{s}\Rightarrow s=30\text{ km}$, $h=6\text{ km}\Rightarrow x=29.39\text{ km}$; error @ $150\text{ NM}=0.1+0.002(150)=0.4\text{ NM}$.</p>
+<div class="warn"><b>Trap:</b> Subtract $t_b=50\ \mu\text{s}$ <em>once</em>; never subtract intra-pair spacing (12/36 µs). DME reads slant range, not ground distance.</div>
+</div>
+
+</section>
+
+<section class="face" title="TACAN, ILS, Other Radio Aids &amp; PSR/SMR">
+
+<div class="box" data-topic="range">
+<h2>10. TACAN [navegació tàctica] &amp; VORTAC</h2>
+<p>Combines DME ranging with azimuth by amplitude-modulating the pulse train (replies + ref. bursts + <b>filler / squitter pairs [polsos de farciment]</b> so envelope stays visible at low traffic). Two coaxial dielectric cylinders with parasitic metal reflectors rotate around the central DME antenna at <b>15 rev/s (900 rpm)</b>: <small>(59 pp. 9–18)</small></p>
+<table>
+<tr><th>Pattern / Burst</th><th>Hardware &amp; Timing</th><th>Function</th></tr>
+<tr><td><b>15 Hz</b> coarse AM</td><td>Inner cylinder (1 reflector)</td><td>Coarse cardioid sector</td></tr>
+<tr><td><b>135 Hz</b> fine AM</td><td>Outer cylinder (9 reflectors)</td><td>Fine ripple (repeats every <b>40°</b>)</td></tr>
+<tr><td><b>MRB</b> (Main Ref.)</td><td><b>12 pairs spaced 30 µs</b></td><td>Emitted when 15 Hz peak points mag. N</td></tr>
+<tr><td><b>ARB</b> (Aux. Ref.)</td><td><b>6 pairs spaced 24 µs</b></td><td>Emitted every <b>40°</b> (combined lobe east)</td></tr>
+</table>
+$$\theta_{\rm coarse}=360^\circ\,(15\text{ Hz})\,\Delta t_{\rm MRB}\pmod{360^\circ},\qquad\text{Azimuth precision: }\pm 0.5^\circ$$
+<p><b>How to solve:</b> find coarse sector from MRB $\to$ 15 Hz peak ($\Delta t_{\rm MRB}$), then refine from preceding ARB $\to$ 135 Hz peak. <b>Check:</b> $\Delta t_{\rm MRB}=1/60\text{ s}\Rightarrow \theta=90^\circ$. <b>VORTAC</b> = collocated VOR + TACAN.</p>
+<div class="warn"><b>Trap:</b> 135 Hz alone is ambiguous every $40^\circ$ (9 fine peaks/rev); filler (squitter) pairs are required so the AM envelope remains detectable when traffic is low.</div>
+</div>
+
+<div class="box" data-topic="ils">
+<h2>11. ILS [aterratge instrumental]: Layout, Localizer &amp; Glide</h2>
+<p>Course VFR example: ceiling <b>&gt; 1000 ft</b>, visibility <b>&gt; 3 NM</b> (60 p. 2). Non-precision IFR = lateral only; precision = lateral + vertical. <b>40 paired channels</b> (tuning localizer selects glide automatically), horizontal polarisation.</p>
+<svg viewBox="0 0 280 54" style="height:46pt;margin:1pt auto">
+  <line x1="8" y1="30" x2="172" y2="30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="240" y1="30" x2="270" y2="30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <rect x="172" y="24" width="68" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="195" y="33" font-size="7.5" font-weight="bold" fill="currentColor">RWY</text>
+  <line x1="254" y1="18" x2="254" y2="42" stroke="currentColor" stroke-width="1.6"/>
+  <text x="245" y="13" font-size="7.5" font-weight="bold" fill="currentColor">LOC</text>
+  <rect x="178" y="11" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="165" y="9" font-size="7.5" font-weight="bold" fill="currentColor">GS (+DME)</text>
+  <circle cx="30" cy="30" r="3.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="96" cy="30" r="3.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="144" cy="30" r="3.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <text x="15" y="44" font-size="7" fill="currentColor">OM 4-7NM</text>
+  <text x="78" y="44" font-size="7" fill="currentColor">MM 3-4kft</text>
+  <text x="130" y="44" font-size="7" fill="currentColor">IM ~1kft</text>
+  <text x="10" y="12" font-size="7.5" fill="currentColor">Inbound →</text>
+  <text x="58" y="21" font-size="7.3" fill="currentColor">Left/High: 90 Hz (DDM&lt;0)</text>
+  <text x="178" y="51" font-size="7.3" fill="currentColor">Right/Low: 150 Hz (DDM&gt;0)</text>
+</svg>
+<table>
+<tr><th>Subsystem</th><th>Band &amp; Power (deck 60)</th><th>Coverage / Angle &amp; ID</th><th>90 Hz &gt;</th><th>150 Hz &gt;</th></tr>
+<tr><td><b>Localizer</b> [localitzador]</td><td><b>108–112 MHz</b> (40 ch), <b>200 W</b></td><td>~<b>25 NM</b>, <b>1020 Hz</b> AM Morse</td><td><b>Left</b></td><td><b>Right</b></td></tr>
+<tr><td><b>Glide slope</b> [camí de descens]</td><td><b>328.6–335.4 MHz</b> (329–335 p. 11), <b>50 W</b></td><td><b>2–4°</b> descent (typ. 3°)</td><td><b>High</b></td><td><b>Low</b></td></tr>
+</table>
+<p><b>DDM sign convention (inbound pilot view):</b> central dipoles radiate <b>CSB</b> (carrier + sidebands, symmetric $\cos$); outer pairs radiate <b>SBO</b> (sidebands only, antisymmetric $\sin$, opposite signs for 90 &amp; 150 Hz). Receiver compares fractional modulation depths (not carrier power):</p>
+$$\mathrm{DDM}=m_{150}-m_{90}\quad(\mathrm{DDM}&gt;0\Rightarrow\text{right / low};\;\mathrm{DDM}&lt;0\Rightarrow\text{left / high})$$
+<p><b>Localizer array</b> (positions $d_i$ [m], feeds $A_i$, $k=2\pi/\lambda$, lateral angle $\varphi$, common depth $m$, $\alpha_i=kd_i\sin\varphi$):</p>
+$$m_{150,90}=m\pm\frac{\sum_{i\ge 1}A_i\sin\alpha_i}{\cos\alpha_0},\qquad \mathrm{DDM}=\frac{2\sum_{i\ge 1}A_i\sin\alpha_i}{\cos\alpha_0}$$
+<p>With $d_0=d, d_1=2d$ and small $\varphi$ [rad]: $\mathrm{DDM}\approx 8\pi A_1 d\varphi/\lambda$. <b>Check:</b> $m_{150}=0.24, m_{90}=0.16\Rightarrow \mathrm{DDM}=+0.08$ (right of centreline or below glide). <small>(60 pp. 14–21)</small></p>
+<p><b>Glide slope image array:</b> vertical stack of 2–3 <b>horizontal</b> $\lambda/2$ dipoles over conducting ground plane $\Rightarrow$ opposite-current images double effective elements without a tall mast. Heights $h_i$ [m], elevation $\gamma$:</p>
+$$\mathrm{DDM}'=2A_1\frac{\sin(kh_1\sin\gamma)}{\sin(kh_0\sin\gamma)}$$
+$$h_1=\frac{\lambda}{2\sin\gamma}\qquad\text{(first valid zero: }kh_1\sin\gamma=\pi\text{)}$$
+<p><b>How to solve glide height:</b> compute $\lambda=c/f$ [m], then $h_1=\lambda/(2\sin\gamma)$. <b>Check:</b> $f=330\text{ MHz}$, $\gamma=3^\circ\Rightarrow h_1=8.69\text{ m}$ ($2.5^\circ\Rightarrow 10.42\text{ m}$). <small>(60 pp. 25–30, Notes ILS p. 8)</small></p>
+<div class="warn"><b>Traps:</b> (1) State <em>position</em> before opposite correction! (2) At $\gamma=0$ both fields vanish ($\mathrm{DDM}'=0/0$, undefined—cannot guide). (3) Higher periodic zeros create <b>false glide paths</b> $\Rightarrow$ intercept <b>from below</b>.</div>
+</div>
+
+<div class="box" data-topic="ils">
+<h2>12. ILS Markers [balises] &amp; ICAO Categories</h2>
+<p><b>Marker beacons:</b> all at <b>75 MHz</b>, upward fan beams (some airports omit markers). <small>(60 pp. 33–36)</small></p>
+<table>
+<tr><th>Marker</th><th>Dist. before threshold</th><th>Tone &amp; Keying</th><th>Light</th></tr>
+<tr><td><b>Outer (OM)</b></td><td>4–7 NM</td><td>400 Hz dashes (— —)</td><td>Blue/purple</td></tr>
+<tr><td><b>Middle (MM)</b></td><td>3000–4000 ft</td><td>1300 Hz alt. (— ·)</td><td>Amber</td></tr>
+<tr><td><b>Inner (IM)</b></td><td>~1000 ft</td><td>3000 Hz dots (· · ·)</td><td>White</td></tr>
+</table>
+<p><b>Visibility categories</b> (course model, 60 pp. 5–8; DH = decision height [alçada de decisió], RVR = runway visual range [abast visual en pista]):</p>
+<table>
+<tr><th>Cat.</th><th>DH &amp; RVR limits (deck 60)</th><th>Airborne equipment / notes</th></tr>
+<tr><td><b>I</b></td><td>DH <b>&gt; 200 ft</b>; vis. <b>&gt; 2600 ft</b> (<b>RVR &gt; 1800 ft</b> w/ lighting)</td><td>Single ILS Rx + marker beacon Rx</td></tr>
+<tr><td><b>II</b></td><td>DH <b>&gt; 100 ft</b>; RVR <b>&gt; 1200 ft</b> (350 m)</td><td><b>Dual ILS Rx</b> + <b>radio altimeter or IM Rx</b> + missed-app. attitude (autoland/redundancy starts)</td></tr>
+<tr><td><b>IIIA</b></td><td>DH <b>&lt; 100 ft</b>; RVR <b>&gt; 700 ft</b> (200 m)</td><td>"See to land"</td></tr>
+<tr><td><b>IIIB</b></td><td>DH <b>&lt; 50 ft</b>; RVR <b>&gt; 150 ft</b> (50 m)</td><td>"See to taxi"</td></tr>
+<tr><td><b>IIIC</b></td><td>Zero visibility, no DH/RVR limits</td><td>Unrestricted in lecture model</td></tr>
+</table>
+<div class="warn"><b>Trap:</b> Airport category alone is not enough—airport, aircraft equipment, <em>and</em> crew must all be certified.</div>
+</div>
+
+<div class="box" data-topic="other">
+<h2>13. Other Radio Aids [altres sistemes]</h2>
+<p><b>Hyperbolic systems</b> (recognition level, Notes altres p. 2): after removing Tx offsets, TDOA $\Delta t$ [s] gives $\Delta r=r_1-r_2=c\Delta t$ [m] (one hyperbola branch). Need <b>≥ 3 synchronised stations</b> for 2D fix. <b>Check:</b> $\Delta t=20\ \mu\text{s}\Rightarrow \Delta r=6000\text{ m}$.</p>
+<ul>
+<li><b>Decca:</b> early hyperbolic radio aid (61 p. 2).</li>
+<li><b>Omega (1971–1997):</b> <b>8 stations</b>, global (5,000–15,000 NM; ≤500 m diff.), <b>continuous VLF 10–14 kHz</b> (4 common freqs, time/freq mux; carrier phase comparison, outside slides). <small>(61 pp. 4–7)</small></li>
+<li><b>Loran-C:</b> <b>90–110 kHz</b> ground-wave pulse groups (master + secondaries, ≥3 stations, <b>&gt; 1000 NM</b>, chain ID = GRI), TDOA + <b>phase</b>. <small>(61 pp. 8–13)</small></li>
+<li><b>MLS:</b> ICAO <b>1985</b>, <b>~5 GHz</b> scanning arrays (fwd/back az. &amp; el.) + <b>DME/P</b> (<b>&lt; 100 ft</b>, DME-compat.). <b>Curved &amp; missed approaches</b>; low uptake (cost + DGPS). <b>ACARS:</b> digital air-ground messaging. <small>(61 pp. 14–15)</small></li>
+</ul>
+</div>
+
+<div class="box" data-topic="surv">
+<h2>14. Surveillance [vigilància aèria]: Classes, PSR &amp; SMR</h2>
+<p>Civil: safe separation. Military: detect &amp; identify every aircraft. <small>(R pp. 2–9)</small></p>
+<table>
+<tr><th>Class</th><th>Position source</th><th>Course systems</th></tr>
+<tr><td><b>Indep. non-coop.</b></td><td>Ground (echo)</td><td><b>PSR</b>, <b>SMR</b> (X/Ku <b>8–18 GHz</b>, <b>1 rev/s</b>, clutter, no ID)</td></tr>
+<tr><td><b>Indep. coop.</b></td><td>Ground (xpdr Tx)</td><td><b>SSR</b>, <b>Mode S</b>, <b>MLAT</b></td></tr>
+<tr><td><b>Dependent</b></td><td>Onboard + report</td><td>Manual (VHF/HF voice); Auto (<b>ADS-C</b>, <b>ADS-B</b>)</td></tr>
+</table>
+<p><b>PSR timing &amp; power:</b> single rotating antenna uses a <b>duplexer [duplexor]</b> (not diplexer!). Echo delay $t$, uncompressed pulse width $\tau$, recovery $t_r$, PRT $T=1/\text{PRF}$ [s], ranges [m], powers [W]:</p>
+$$R=\frac{ct}{2},\qquad R_{\min}=\frac{c(\tau+t_r)}{2},\qquad R_{\max}=\frac{c(T-\tau)}{2}$$
+$$\Delta R\simeq\frac{c\tau}{2},\qquad P_{\rm avg}=P_{\rm pk}\frac{\tau}{T},\qquad P_r=\frac{P_t\,G^2\,\sigma\,\lambda^2}{(4\pi)^3\,R^4}$$
+<p>Deck subtracts $\tau$ so full echo finishes before next Tx ($R_{\max}\approx (T-\tau)[\mu\text{s}]/6.66$ km). $G$ linear antenna gain ($=D$ if lossless). Echo at $T-\tau&lt;t&lt;T$ overlaps the next Tx; later echoes look like near targets $\Rightarrow$ <b>staggering</b> PRT exposes range ambiguity. Narrow azimuth beam (wide dish), broad vertical fan (2D: no elevation). $2\times R\Rightarrow P_r/16$ (<b>−12 dB</b>). RCS [secció recta radar] $\sigma$ [m²]. <b>Clutter:</b> unwanted reflections (≠ thermal noise).</p>
+<p><b>Check:</b> $\tau=2\ \mu\text{s}, t_r=1\ \mu\text{s}, T=1\text{ ms}, P_{\rm pk}=1\text{ MW}\Rightarrow R_{\min}=450\text{ m}$, $\Delta R=300\text{ m}$, $R_{\max}=149.7\text{ km}$, $P_{\rm avg}=2000\text{ W}$. <small>(R pp. 8–22)</small></p>
+<div class="warn"><b>Trap:</b> <em>Duplexer</em> = Tx/Rx switch (same freq); <em>diplexer</em> = combines different freqs. PSR is $R^{-4}$; SSR links are $R^{-2}$ each way.</div>
+</div>
+
+</section>
+
+<section class="face" title="SSR, Sidelobe Suppression, Mode S/ADS &amp; GNSS">
+
+<div class="box" data-topic="surv">
+<h2>15. SSR Waveforms, Octal Decoding &amp; Sidelobe Suppression</h2>
+<p>Ground interrogates on <b>1030 MHz</b>, aircraft replies on <b>1090 MHz</b> (two $R^{-2}$ links; subtract fixed transponder delay before halving time). Vertical dipole array atop PSR dish: vertical pol., narrow azimuth, wide elevation. <small>(R pp. 23–37)</small></p>
+<p><b>Interrogation (1030 MHz):</b> <b>0.8 µs</b> pulses P1, P3; omni control pulse P2 follows <b>2 µs</b> after P1. P1–P3 spacing selects mode:</p>
+<table>
+<tr><th>Mode</th><th>1</th><th>2</th><th><b>3/A</b></th><th>B</th><th><b>C</b></th><th>D</th></tr>
+<tr><td>P1–P3 [µs]</td><td>3 (mil)</td><td>5 (mil)</td><td><b>8 (ID)</b></td><td>17 (un.)</td><td><b>21 (alt)</b></td><td>25 (un.)</td></tr>
+</table>
+<p>Transponder set to C replies to alternating A (ID) and C (std. pressure altitude in <b>100 ft</b> steps; Mode S = 25 ft) requests separately.</p>
+<p><b>Reply (1090 MHz):</b> <b>0.45 µs</b> pulses, <b>1 µs</b> gap (1.45 µs pitch). Permanent brackets <b>F1, F2</b> spaced <b>20.3 µs</b> (12 data slots + unused centre slot <b>X</b>). <b>SPI</b> (IDENT) follows <b>4.35 µs</b> after F2:</p>
+<div class="chain">F1 C1A1 C2A2 C4A4 [X] B1D1 B2D2 B4D4 F2 (4.35µs) SPI</div>
+<p><b>Octal decoding:</b> group 4 digits <code>(A4 A2 A1)(B4 B2 B1)(C4 C2 C1)(D4 D2 D1)</code> with weights $4,2,1\Rightarrow 8^4=4096$ codes (<code>0000</code>–<code>7777</code>). <b>Check:</b> pulses at <code>A4,A1,B2,C4,C2,D1</code> $\Rightarrow (4+1)(2)(4+2)(1)=$ <b>5261</b>. Special: <b>7500</b> hijack, <b>7600</b> comms fail, <b>7700</b> emergency.</p>
+<h3>Sidelobe suppression [supressió de lòbuls secundaris]</h3>
+<ul>
+<li><b>ISLS (at aircraft):</b> omni $\Omega$ sends P2 (2 µs after P1); transponder replies if $\Sigma\ge\Omega+9\text{ dB}$ (deck), inhibits for <b>35 µs</b> in sidelobes.</li>
+<li><b>RSLS (at ground Rx):</b> compares directional $\Sigma$ and omni $\Omega$ seeing the <b>same field $E$</b> (cancel common path/field terms!).</li>
+</ul>
+<p><b>Omni amplifier gain problem:</b> let $M=D_d+G_d$ (directional peak directivity + amp gain), $L&gt;0$ (main-to-side drop), $D_o$ (omni directivity), $G_o$ (omni amp gain), $K$ (comparator margin), all in dB. Main must pass, strongest sidelobe ($M-L$) must be rejected:</p>
+$$\begin{aligned}
+\Sigma\ge\Omega+K:&\quad M-L-D_o-K\;&lt;\;G_o\;\le\;M-D_o-K\\
+\Sigma&gt;\Omega+K:&\quad M-L-D_o-K\;\le\;G_o\;&lt;\;M-D_o-K
+\end{aligned}$$
+<h3>How to solve RSLS gain interval</h3>
+<ol>
+<li>Compute peak $M=D_d+G_d$ and strongest sidelobe $S=M-L$ [dB].</li>
+<li>Write omni threshold $D_o+G_o+K$ and read the <b>exact inequality</b> printed in the exam ($\ge$ vs $&gt;$).</li>
+<li>Solve for $G_o$ and verify endpoints: main passes, sidelobe fails.</li>
+</ol>
+<p><b>Check:</b> $D_d=28, G_d=54, L=18, D_o=3, K=9\text{ dB}\Rightarrow M=82, S=64$: for $\Sigma\ge\Omega+K$ (2017 Q2), $52&lt;G_o\le 70\text{ dB}$; for strict $\Sigma&gt;\Omega+K$ (R pp. 43–44), $52\le G_o&lt;70\text{ dB}$. <small>(R pp. 38–44, 57 p. 6)</small></p>
+<div class="warn"><b>Trap:</b> Endpoint inclusion <b>depends on the inequality sign printed in the question</b> ($\ge$ excludes lower &amp; includes upper; strict $&gt;$ includes lower &amp; excludes upper)!</div>
+</div>
+
+<div class="box" data-topic="surv">
+<h2>16. SSR Artefacts, Mode S, MLAT &amp; ADS</h2>
+<ul>
+<li><b>FRUIT:</b> asynchronous 1090 MHz replies to <em>other</em> interrogators (removed by PRF sync).</li>
+<li><b>Garbling:</b> replies to <em>our</em> interrogation overlap when two aircraft lie in the same azimuth beam and radar range difference is <b>&lt; ~3 km</b> (1.7 NM in slide; $c\cdot 20.3\ \mu\text{s}/2=3.045\text{ km}=1.64\text{ NM}$), regardless of altitude. <b>Synchronous garbling</b> (congruent pulse timing) is worst.</li>
+<li><b>Reflections/multipath/split:</b> off-angle reflections $\to$ false range &amp; azimuth; multipath $\to$ lost replies/false range/range split; high-PRF <b>target split [partició]</b> splits one burst into two plots.</li>
+<li><b>6 missed-reply causes:</b> (1) busy with other radar; (2) <b>125 µs</b> post-reply dead time; (3) <b>35 µs</b> ISLS lockout; (4) airframe shielding (2 antennas fix); (5) high interrogation rate (auto sensitivity drop); (6) failure.</li>
+<li><b>Extractor output:</b> range, azimuth, ID, altitude, confidence (valid/invalid), timestamp. <small>(R pp. 45–57)</small></li>
+<li><b>Mode S:</b> 1030/1090 MHz, A/C compatible; <b>all-call</b> discovers, <b>roll-call</b> addresses selectively (no garbling, less FRUIT, 25 ft alt.), predicts tracks using heading/speed/climb rate.</li>
+<li><b>MLAT:</b> TDOA of 1090 MHz replies at synchronised ground stations (coop., indep.; e.g. Palma taxiways).</li>
+<li><b>ADS-C</b> (point-to-point contract, satellite over oceans) vs <b>ADS-B</b> (periodic broadcast of ID, onboard position &amp; velocity, no interrogation/ack). Course carrier for 1090 MHz ADS-B: <b>Mode S (1090 MHz)</b> <small>(extended squitter, outside slides)</small>. <small>(R pp. 58–77)</small></li>
+</ul>
+</div>
+
+<div class="box" data-topic="gnss">
+<h2>17. GNSS [navegació per satèl·lit]: Ranging, Codes &amp; Link</h2>
+<p><b>Broadcast GNSS (passive):</b> GPS, GLONASS, Galileo, BeiDou (historic Doppler: <b>Transit</b>). Point-to-point (paid/bidir.): Geostar, Starfix, Inmarsat-C, Argos. <b>3 segments:</b> Space (broadcast), Control (monitors $\to$ Master Control <b>Colorado Springs</b> $\to$ upload), User (passive). <b>GPS:</b> ≤32 SVs, 6 planes @ 55°, ~20,180 km, ~12 h period (<b>23 h 56 min</b> ground-track repeat); atomic Rb/Cs clocks on SVs, quartz in Rx. <small>(65b pp. 2–22, 47–52)</small></p>
+<p><b>Observables:</b> one-way pseudorange [pseudodistància] $\rho_i$ [m] to SV $i$ at <em>tx time</em> $(X_i,Y_i,Z_i)$, Rx $(x,y,z)$ [m], clock bias $b$ [s] ($b&gt;0$ = fast Rx), residual $\epsilon_i$ [m]:</p>
+$$\rho_i=c(t_{\rm rx}-t_{\rm tx})=\sqrt{(X_i-x)^2+(Y_i-y)^2+(Z_i-z)^2}+cb+\epsilon_i$$
+<p><b>4 SVs</b> solve $(x,y,z,b)$ (Taylor + iteration). Bias: $\delta r=c\delta t=300\text{ m}/\mu\text{s}$ (<b>no /2!</b> <b>Check:</b> $2.5\ \mu\text{s}\Rightarrow 750\text{ m}$). Carrier phase $r=\lambda(N+\phi/2\pi)$ (~3 mm, $\lambda\simeq 20\text{ cm}$, unknown integer $N$). Doppler $f_D=-\dot r/\lambda$ (4 SVs $\to$ 3D vel. + clock drift).</p>
+<p><b>Waveform:</b> <b>RHCP</b>, L-band, BPSK (constant envelope), DSSS + CDMA, $n=10$ Gold PRNs (autocorr. peak $2^{10}-1=1023$; cross-corr. $\le 2^{(n+2)/2}+1=65$).</p>
+<table>
+<tr><th>Property</th><th>Legacy Civil C/A</th><th>Military P(Y)</th></tr>
+<tr><td>Carriers</td><td>L1 (<b>1575.42 MHz</b>) I-phase</td><td>L1 Q &amp; L2 (<b>1227.60 MHz</b>). Separate civil L5: <b>1176.45 MHz</b></td></tr>
+<tr><td>Rate &amp; null BW</td><td><b>1.023 Mchip/s</b>, <b>2.046 MHz</b></td><td><b>10.23 Mchip/s</b>, <b>20.46 MHz</b></td></tr>
+<tr><td>Period &amp; $\ell_{\rm chip}$</td><td><b>1023 chips</b>, <b>1 ms</b>, <b>~293 m</b></td><td><b>1 week</b> ($6.19\times 10^{12}$ chips*), <b>~30 m</b> (Y enc.)</td></tr>
+</table>
+<p><small>*65b pp. 35, 42 print faded/typo chip counts ($10.23\text{ Mchip/s}\times 7\text{ d}=6.187\times 10^{12}$).</small></p>
+$$\begin{aligned}
+s^k(t)=&\sqrt{2P_C}(C^k\!\oplus\! D^k)\cos\omega_{L1}t+\sqrt{2P_{PL1}}(P^k\!\oplus\! D^k)\sin\omega_{L1}t\\
+&+\sqrt{2P_{PL2}}(P^k\!\oplus\! D^k)\sin\omega_{L2}t
+\end{aligned}$$
+<p>$T_{\rm code}=N_c/R_c$, $\ell_{\rm chip}=c/R_c$, $n_{\rm chip/bit}=R_c/R_b$ (<b>check $R_b=50\text{ bit/s}$:</b> $20\,460$ chips/bit = 20 C/A periods). <b>Link budget (65b pp. 23–24):</b> $P_r=P_tD_tD_r(\lambda/4\pi R)^2\prod c_i$; in dB: $43.4+13.4-3.4-184.4-2+3=\mathbf{-130\text{ dBm}}$ ($10^{-16}\text{ W}=100\text{ aW}$). Over 2 MHz BW, thermal noise $-174+10\log_{10}2\times 10^6=-111\text{ dBm}\Rightarrow$ <b>$S/N\approx -19\text{ dB}$</b> ($S/N&lt;1$ before despreading; p. 24 16 dB arrow compares PSD $-190$ vs $-174\text{ dBm/Hz}$).</p>
+</div>
+
+<div class="box" data-topic="gnss">
+<h2>18. Nav Message, Acquisition, Errors &amp; Augmentation</h2>
+<p><b>Nav message (50 bit/s):</b> ten 30-bit words (0.6 s) = <b>6 s subframe</b> (300 bits); 5 SF = <b>30 s frame</b> (1500 bits); 25 frames = <b>12.5 min</b> (37,500 bits). Each SF starts with <b>TLM</b> (sync) + <b>HOW</b> (17-bit TOW of <em>next</em> SF). <b>SF1:</b> time, health, clock; <b>SF2–3:</b> precise <b>ephemerides [efemèrides]</b> (this SV); <b>SF4–5:</b> mux coarse <b>almanac</b>, iono, dUTC. <small>(65b pp. 44–46)</small></p>
+<p><b>Acquisition &amp; tracking:</b> search 32 PRNs over Doppler (<b>±5 kHz</b> static = <b>21 bins</b>; <b>±10 kHz</b> fast = <b>41 bins</b> @ <b>500 Hz</b>) $\times$ <b>1023</b> code shifts $\Rightarrow$ serial $41\times 1023=\mathbf{41\,943}$ trials/PRN (static $21\,483$), par. freq 1023, par. FFT code 41 (fastest). <b>DLL:</b> Early/Prompt/Late ($\frac{1}{2}$-chip) code lock; <b>Costas PLL:</b> I/Q + NCO carrier &amp; 50 bit/s data. <b>Rx:</b> cont. multich. (~1.3 min, 10 g), slow-seq (0.5–2 s dwell, ~4 min, 1 g), fast-seq (1/200 s, ~2.5 min, 4 g). <b>NEO-7P (p. 90):</b> 56 ch, cold 30 s, warm 28 s, hot 1 s, aided 5 s; −161/−147 dBm. <small>(65b pp. 53–66, 90)</small></p>
+<p><b>Errors (65b pp. 67–88):</b> ephem. 2–5 m; SV clock 8.64–17.28 ns/d (2.6–5.2 m, + relativistic offset); Rx noise ~0.6 m; <b>ionosphere</b> (dispersive, 5–15 m, ≤150 m solar); <b>troposphere</b> (non-dispersive, 2.3 m zenith, 9.3 m @ 15°, 20–28 m @ 5°); multipath tens of m. Historic SA degraded civil clock/orbit; anti-spoofing encrypts P$\to$Y.</p>
+$$R_{\rm true}=\frac{f_1^2 R_1 - f_2^2 R_2}{f_1^2 - f_2^2},\quad \mathrm{UERE}=\sqrt{\sum_i \sigma_i^2},\quad \mathrm{Err}\simeq\mathrm{DOP}\times\mathrm{UERE}$$
+<p><b>Checks:</b> L1/L2 $R_2-R_1=7.8\text{ m}\Rightarrow$ L1 iono bias $f_2^2(R_2-R_1)/(f_1^2-f_2^2)=\mathbf{12.06\text{ m}}$; $\sigma=3,4\text{ m}$, $\text{PDOP}=2\Rightarrow \mathbf{10\text{ m}}$. DOP dimensionless; <b>VDOP &gt; HDOP</b> (no SVs below horizon).</p>
+<p><b>Augmentation:</b> <b>DGPS</b> (surveyed ref. cancels shared errors: RSS 31.1/5.85 m $\to$ <b>0.8 m</b>; local multipath 0.6 m &amp; Rx noise 0.3 m stay). <b>SBAS</b> (GEO): WAAS (US), EGNOS (EU), MSAS/QZSS (JP), GAGAN (IN), SDCM (RU). <b>GBAS:</b> local airport (&lt;50 cm). <b>ABAS:</b> onboard integrity. <b>A-GPS:</b> network almanac/pos speeds acquisition (not range corr.!).</p>
+<div class="warn"><b>Traps:</b> $\ell_{\rm chip}=293\text{ m}$ is <em>not</em> GPS accuracy! One-way $c\delta t$ has no /2. Dual freq. cancels iono, <em>not</em> troposphere.</div>
+</div>
+
+</section>

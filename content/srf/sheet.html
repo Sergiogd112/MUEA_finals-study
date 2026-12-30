@@ -1,0 +1,383 @@
+<!-- {"fs": 8.2, "cols": 2, "lang": "en"} -->
+<section class="face" title="Constants, Foundations (Noise/Lin/Match), Patterns &amp; Wire/Yagi/LPDA">
+
+<div class="box" data-topic="review">
+<h2>1 · Constants &amp; Conversions</h2>
+<p>$c = 3\cdot10^8\text{ m/s}$, $\lambda = c/f = 300/f_{\rm MHz} = 0.3/f_{\rm GHz}$ [m], $\omega = 2\pi f$ [rad/s], $k = 1.38\cdot10^{-23}\text{ J/K}$, $T_0 = 290\text{ K}$ ($kT_0 \simeq -174\text{ dBm/Hz}$). $\log = \log_{10}$; gains/losses inside products are <b>linear power ratios</b>.</p>
+<table class="num">
+<tr><th>Quantity</th><th>Formula / Exact factor</th><th>Quick anchor</th></tr>
+<tr><td>Power / Voltage dB</td><td>$g_{\rm dB}=10\log g$ · $20\log(V_2/V_1)$ (eq. $R$)</td><td>$1\text{ dB}\!\approx\!1.26$, $3\!\approx\!2$, $6\!\approx\!4$, $10\!=\!10$</td></tr>
+<tr><td>dBm / dBW</td><td>$P_{\rm dBm}=10\log(P/1\text{ mW})=P_{\rm dBW}+30$</td><td>$1\text{ W}=30\text{ dBm}$, $1\text{ mW}=0$</td></tr>
+<tr><td>dBi vs dBd</td><td>$G_{\rm dBi}=G_{\rm dBd}+2.15$ ($\lambda/2$ dipole $2.16$)</td><td>M3 p. 27 uses $+2.1$ to $+2.15$</td></tr>
+<tr><td>Aviation units</td><td>$1\text{ nmi}=1.852\text{ km}$, $1\text{ ft}=0.3048\text{ m}$</td><td>$4000\text{ ft}=1219.2\text{ m}$</td></tr>
+</table>
+</div>
+
+<div class="box" data-topic="review">
+<h2>2 · Noise Figure [figura de soroll] &amp; Linearity [linealitat]</h2>
+<p>$F=\mathrm{SNR}_{\rm in}/\mathrm{SNR}_{\rm out}$, $NF=10\log F$ [dB], $T_e=290(F-1)$ [K], thermal noise $kTB$ [W] ($B$ Hz). Cascade ($G_i, F_i$ linear): <small>M1 pp. 42–64</small></p>
+$$ F = F_1 + \frac{F_2-1}{G_1} + \frac{F_3-1}{G_1G_2} + \cdots,\qquad G = \prod G_i $$
+$$ N_i = -174 + 10\log B + NF\ [\text{dBm}],\quad N_o = kBG(T_A+T_e)\ [\text{W}] $$
+<p><b>How to solve sensitivity [sensibilitat]:</b> (1) convert stage $G,NF$ to linear; (2) Friis cascade $\to F\to NF$; (3) $S_{\min}=N_i+\mathrm{SNR}_{\rm req}$ [dBm] (passive loss before LNA adds its dB directly to $NF$ at 290 K). <b>Check:</b> two 10 dB / 2 dB stages $\Rightarrow F=1.585+0.585/10=1.643$, $NF=2.16$ dB; at 3 MHz, 10 dB SNR $\Rightarrow S_{\min}=-97.07$ dBm.</p>
+<p><b>Linearity:</b> tones $f_1,f_2 \Rightarrow$ IM3 at $2f_1-f_2$, $2f_2-f_1$. Per-tone input $P$ [dBm], output fund.-to-IM3 gap $\Delta$ [dB], stage input intercepts $I_i$ [mW]:</p>
+$$ IIP3 = P + \Delta/2,\qquad OIP3 = IIP3 + G_{\rm dB} $$
+$$ \frac{1}{I} = \frac{1}{I_1} + \frac{G_1}{I_2} + \frac{G_1G_2}{I_3} + \cdots,\qquad P_{1,\rm in} \simeq IIP3 - 9.6\ [\text{dBm}] $$
+<p>Convert $OIP3\to IIP3$ before cascading! $DR_{\rm out}=P_{1,\rm out}-N_o$ with $N_o[\text{dBm}]=10\log(N_o[\text{W}]/10^{-3})$ $=-174+10\log B+NF+G_{\rm dB}$ (if $T_A=290$ K), $DR_{\rm in}=P_{1,\rm in}-S_{\min}$ (same port). <b>Check:</b> $P=-32$ dBm, $\Delta=54$ dB $\Rightarrow IIP3=-5$ dBm.</p>
+<div class="warn"><b>Trap:</b> Use linear $G,F,I$ in cascades; convert $OIP3\to IIP3$ first; keep $DR$ limits at the same port.</div>
+</div>
+
+<div class="box" data-topic="review">
+<h2>3 · Lines, Smith Chart &amp; Lumped Matching [adaptació]</h2>
+<p>Real $Z_0$ [$\Omega$], load $Z_L$, lossless line length $\ell$, $\beta=2\pi/\lambda_g$ [rad/m]: <small>M2 pp. 7–36</small></p>
+$$ \Gamma = \frac{Z_L-Z_0}{Z_L+Z_0},\qquad RL = -20\log|\Gamma|\ [\text{dB}],\qquad \mathrm{ROE} = \frac{1+|\Gamma|}{1-|\Gamma|} $$
+$$ Z_{\rm in} = Z_0\frac{Z_L+jZ_0\tan\beta\ell}{Z_0+jZ_L\tan\beta\ell},\qquad \ell=\frac{\lambda_g}{4} \Rightarrow Z_{\rm in}=\frac{Z_0^2}{Z_L},\ Z_0'=\sqrt{R_LR_0} $$
+<table class="num">
+<tr><th>ROE</th><th>$|\Gamma|$</th><th>Reflected $|\Gamma|^2$</th><th>Return loss $RL$</th></tr>
+<tr><td>$1.5$</td><td>$0.200$</td><td>$4.0\%$</td><td>$13.98$ dB</td></tr>
+<tr><td>$2.0$</td><td>$0.333$</td><td>$11.1\%$ ($1/9$)</td><td>$9.54$ dB</td></tr>
+<tr><td>$3.0$</td><td>$0.500$</td><td>$25.0\%$ ($1/4$)</td><td>$6.02$ dB</td></tr>
+</table>
+<p><b>Smith chart:</b> normalise $z=Z/Z_0$, invert $y=1/z$ diametrically; add series $X$ on const-$r$ circles, shunt $B$ on const-$g$ circles; move CW toward generator (1 turn $=\lambda_g/2$).</p>
+<p><b>Recipe — shunt $C$ at load, then series $L$ to $R_0$:</b></p>
+<ol>
+<li>Compute $Y_L=1/Z_L=g+jb$ [S]; enforce $\Re[1/(g+jb')]=R_0$.</li>
+<li>Solve $b'$ (both signs); shunt-$C$/series-$L$ needs $b'-b&gt;0$ and $b'&gt;0$ (else swap $L\leftrightarrow C$, or series first).</li>
+</ol>
+$$ b' = \pm\sqrt{\frac{g}{R_0}-g^2},\qquad C = \frac{b'-b}{\omega},\qquad L = \frac{b'}{\omega(g^2+b'^2)} $$
+<p><b>Check:</b> $100+j100\,\Omega\to 50\,\Omega$ @ 10 MHz: $Y_L=5-j5$ mS, $b'=8.66$ mS $\Rightarrow C=217.4$ pF, $L=1.378\,\mu$H (halve both at 20 MHz).</p>
+<p><b>Series first</b> ($R&lt;R_0$, $Z_L=R+jX$): $u=\pm\sqrt{R(R_0-R)}$, series $X_s=u-X$, then shunt $B_p=u/(RR_0)$. $X_s&gt;0$: $L=X_s/\omega$, $&lt;0$: $C=-1/(\omega X_s)$; $B_p&gt;0$: $C=B_p/\omega$, $&lt;0$: $L=-1/(\omega B_p)$. <b>Check:</b> $25+j15\to50\,\Omega$, 2 GHz: $0.796$ nH, then $1.592$ pF.</p>
+<p><b>$\lambda/4$ bandwidth:</b> $\ell=\frac{c}{4f_0\sqrt{\varepsilon_{\rm eff}}}$, $\Gamma_m=\frac{ROE_{\max}-1}{ROE_{\max}+1}$, $\frac{\Delta f}{f_0}=\frac4\pi\arcsin\frac{2\Gamma_m\sqrt{R_0R_L}}{|R_L-R_0|\sqrt{1-\Gamma_m^2}}$ (argument $\le1$).</p>
+</div>
+
+<div class="box" data-topic="patterns">
+<h2>4 · Patterns, Directivity, Aperture &amp; Polarisation</h2>
+<p>$Z_A=R_r+R_l+jX_A$ [$\Omega$]; conjugate match $Z_A=Z_g^*\Rightarrow P_{\rm rad}=|V_g|^2R_r/[8(R_r+R_l)^2]$ (peak $V_g$). Efficiency [rendiment] $\eta=R_r/(R_r+R_l)$ (excludes mismatch). <b>Plot:</b> HPBW $=\theta_R-\theta_L$ at $-3$ dB power ($1/\sqrt2$ field); FNBW = nearest nulls. <small>M3 pp. 3–16</small></p>
+$$ S = \Re(\mathbf E\times\mathbf H^*),\qquad D = \frac{4\pi r^2 S_{\max}}{P_{\rm rad}} = \frac{4\pi}{\int p\,d\Omega} $$
+$$ G = \eta D,\qquad A_e(\theta,\phi) = \frac{G\lambda^2}{4\pi}\ [\text{m}^2],\qquad P_{\rm load} = A_e S_{\rm inc} $$
+<p>$p=S/S_{\max}$; $P_{\rm rad}=r^2\iint S\sin\theta\,d\theta\,d\phi$. Azimuth sym.: $D=2/\int_0^\pi p(\theta)\sin\theta\,d\theta$:</p>
+<table class="num">
+<tr><th>Power pattern $p(\theta)$</th><th>$\int_0^\pi p\sin\theta\,d\theta$</th><th>$D$ (lin)</th><th>$D$ [dBi]</th></tr>
+<tr><td>$1$ (isotropic)</td><td>$2$</td><td>$1.000$</td><td>$0.00$</td></tr>
+<tr><td>$\sin^2\theta$ (small dipole)</td><td>$4/3$</td><td>$1.500$</td><td>$1.76$</td></tr>
+<tr><td>$\sin^3\theta$ (approx.)</td><td>$3\pi/8$</td><td>$1.698$</td><td>$2.30$</td></tr>
+</table>
+<p><b>Polarisation [polarització]:</b> linear $\psi\Rightarrow\cos^2\psi$ ($45^\circ\Rightarrow -3$ dB); circ $\leftrightarrow$ lin $\Rightarrow -3$ dB; orthog. lin / opp. circ $\Rightarrow 0$. <b>Check:</b> $D=8,\eta=.75$ @ 600 MHz $\Rightarrow A_e=0.1194\text{ m}^2$.</p>
+<div class="warn"><b>Trap:</b> Square a <b>field</b> pattern first; include $\sin\theta$ once. Match $\neq \eta=1$!</div>
+</div>
+
+<div class="box" data-topic="design">
+<h2>5 · Wire Antennas: Dipole &amp; Monopole Recipes</h2>
+<p>Size at $f_c=(f_1+f_2)/2$. Ideal ground plane halves length &amp; $Z_{\rm in}$ and doubles $D$ ($+3$ dB, upper hemisphere). <small>M3 pp. 17–24</small></p>
+<table>
+<tr><th>Antenna</th><th>Length &amp; lossless $Z_{\rm in}$</th><th>$D$, HPBW</th></tr>
+<tr><td>Small ($\frac{\lambda}{50}&lt;\ell\le\frac{\lambda}{10}$)</td><td>$R_r=20\pi^2(\ell/\lambda)^2\,\Omega$</td><td>$1.5$ ($1.76$ dBi), $90^\circ$</td></tr>
+<tr><td>$\lambda/2$ dipole [dipol]</td><td>$\lambda/2$; $73+j42.5\,\Omega$</td><td>$1.643$ ($2.16$ dBi), $78^\circ$</td></tr>
+<tr><td>$\lambda/4$ monopole</td><td>$\lambda/4$; $36.5+j21.25\,\Omega$</td><td>$3.286$ ($5.16$ dBi)</td></tr>
+</table>
+<p><b>With $R_l$:</b> $f_c\to\lambda$; add $R_l$ to $R_r$; $G_{\rm dBi}=D_{\rm dBi}+10\log[R_r/(R_r+R_l)]$. <b>Check (118–136.975 MHz, $R_l=3\,\Omega$):</b> $f_c=127.49$ MHz $\Rightarrow$ dipole $1.177$ m, $76+j42.5\,\Omega$, $1.99$ dBi; monopole $0.588$ m, $39.5+j21.25\,\Omega$, $4.82$ dBi. Airframe in-phase: $\Delta r=n\lambda$. Loops/helices = wire; lens collimates; arrays trade steerability &amp; $D$ vs feed &amp; BW.</p>
+</div>
+
+<div class="box" data-topic="design">
+<h2>6 · Yagi–Uda &amp; Log-Periodic Recipes (Reduced Tables)</h2>
+<p><b>Yagi–Uda</b> (1 fed folded dipole, reflector, parasitic directors; narrow band; $d/\lambda=.0085$, $S_1=.20\lambda$). Check <b>dBd vs dBi</b> $\to$ pick col $\to \times\lambda \to$ boom $=$ sum of gaps. <small>M3 pp. 25–28</small></p>
+<table class="num">
+<tr><th>Boom/$\lambda$</th><th>dBd</th><th>dBi</th><th>$L_1/\lambda$</th><th>$L_2/\lambda$</th><th>Dir. $L_3..L_5/\lambda$</th><th>$S_{\rm dir}/\lambda$</th></tr>
+<tr><td>$0.4$</td><td>$7.1$</td><td>$9.2$</td><td>$.482$</td><td>$\approx.47$</td><td>$.442$ (1 dir)</td><td>$.20$</td></tr>
+<tr><td>$0.8$</td><td>$9.2$</td><td>$11.3$</td><td>$.482$</td><td>$\approx.47$</td><td>$.428,.423,.428$ (3)</td><td>$.20$</td></tr>
+</table>
+<p><b>Checks:</b> 100 MHz, 9.2 <b>dBd</b> (0.8) $\Rightarrow$ $1.446,1.410,1.284,1.269,1.284$ m, boom $2.4$ m. 470 MHz, 9.2 <b>dBi</b> (0.4) $\Rightarrow$ $0.308,0.300,0.282$ m, boom $0.255$ m.</p>
+<p><b>Log-periodic [logoperiòdica]</b> (all fed; wideband). Pick $\tau,\sigma,\alpha$; round $N$ <b>up</b>; use slide $L_1=c/f_{\min}$ (do <b>not</b> silently halve!); state gap indexing. <small>M3 pp. 29–32</small></p>
+$$ N = \left\lceil 1 + \frac{\log(f_{\min}/f_{\max})}{\log\tau}\right\rceil,\qquad L_1=\frac{c}{f_{\min}} $$
+$$ L_n = L_1\tau^{n-1},\qquad S_n = 2\sigma L_n $$
+<p><b>Reduced row:</b> $7.5\text{ dBi} \Rightarrow \tau=.824,\ \sigma=.146,\ \alpha=16.77^\circ$ (higher $D$ uses larger $\tau,\sigma$, smaller $\alpha$). <b>Check (ILS 108–335 MHz):</b> $N=7$, $L=2.778, 2.289, 1.886, 1.554, 1.281, 1.055, 0.869$ m; $S_1..S_6=0.811..0.308$ m.</p>
+<table>
+<tr><th>Feature</th><th>Yagi–Uda</th><th>Log-Periodic</th></tr>
+<tr><td>Feed / BW</td><td>1 folded dipole (parasitic); narrow</td><td>All dipoles fed; wideband</td></tr>
+<tr><td>Sizing rule</td><td>Table $\times\lambda$ (check dBd vs dBi)</td><td>$L_n=L_1\tau^{n-1}$, $S_n=2\sigma L_n$</td></tr>
+</table>
+<div class="warn"><b>Traps:</b> Yagi 9.2 <b>dBd</b> uses 0.8 col while 9.2 <b>dBi</b> uses 0.4 col! LPDA uses slide $L_1=c/f_{\min}$ (do not halve silently) and rounds $N$ <b>up</b>.</div>
+</div>
+
+</section>
+<section class="face" title="Dish/Patch/Placement, Friis &amp; Radar Links, Filters, S-Params &amp; Mixers">
+
+<div class="box" data-topic="design">
+<h2>7 · Dish, Horn, Slots, Patch &amp; Aircraft Placement</h2>
+<p><b>Parabolic dish [reflector parabòlic]:</b> diameter $d$ [m], $A=\pi d^2/4$, aperture eff. $\eta_a$. <b>Horn [botzina]:</b> 10–20 dBi, wideband (no resonant elements). <b>Slotted waveguide:</b> narrow pencil beam, orthogonal pol. to dipole. <small>M3 pp. 33–38</small></p>
+$$ G = \frac{4\pi A\eta_a}{\lambda^2} = \eta_a\left(\frac{\pi d}{\lambda}\right)^2,\qquad \mathrm{HPBW} \simeq 70\frac{\lambda}{d}\ [^\circ] \iff \frac{d}{\lambda} \simeq \frac{70}{\mathrm{HPBW}} $$
+<p><b>Check:</b> 10 GHz ($\lambda=0.03$ m), $d=1$ m, $\eta_a=0.55 \Rightarrow G=6031=37.80$ dBi, $\mathrm{HPBW}=2.1^\circ$; or $2^\circ, 60\% \Rightarrow d/\lambda=35, G=38.61$ dBi.</p>
+<p><b>Rectangular patch [antena de pegat] recipe</b> (thickness $h$, permittivity $\epsilon_r$; low profile, high $Q$, narrow BW, low power/eff.): <small>M3 pp. 39–42</small></p>
+<ol>
+<li>Compute width $W$ from $\epsilon_r$, then effective permittivity $\epsilon_e$.</li>
+<li>Compute fringing $\Delta L$, then <b>shorten</b> $L$ by $2\Delta L$; evaluate $Z_a$ and fractional BW.</li>
+</ol>
+$$ W = \frac{\lambda}{2}\sqrt{\frac{2}{\epsilon_r+1}},\qquad \epsilon_e = \frac{\epsilon_r+1}{2} + \frac{\epsilon_r-1}{2\sqrt{1+12h/W}} $$
+$$ \Delta L = 0.412\,h\,\frac{(\epsilon_e+0.3)(W/h+0.264)}{(\epsilon_e-0.258)(W/h+0.8)},\qquad L = \frac{\lambda}{2\sqrt{\epsilon_e}} - 2\Delta L $$
+$$ Z_a \simeq 90\frac{\epsilon_r^2}{\epsilon_r-1}\left(\frac{L}{W}\right)^2\ [\Omega],\qquad \frac{\Delta f}{f_0} \simeq \frac{16}{3\sqrt2}\frac{\epsilon_r-1}{\epsilon_r^2}\frac{Lh}{\lambda W}\quad (\mathrm{ROE}&lt;2) $$
+<p>$D\simeq 6.6\text{ (lin)}=8.2\text{ dBi}$ ($W\ll\lambda$), $8W/\lambda$ ($W\gg\lambda$). <b>Check (4.3 GHz, $\epsilon_r=4.5, h=1.6$ mm):</b> $\lambda=69.77$, $W=21.04$, $\epsilon_e=4.015$, $\Delta L=0.728$, $L=15.95$ mm, $Z_a\approx 299.5\,\Omega$, BW $1.13\%$ ($48.7$ MHz).</p>
+<p><b>Placement (M4 pp. 108–110):</b> Comm = vertical blades; VOR = horiz V-dipole; GPS = top sky view; Rad Alt = belly patches; WX radar = nose dish/slots; HF = tail notch.</p>
+<div class="warn"><b>Trap:</b> Fringing extends electrical length at both ends, so <b>subtract</b> $2\Delta L$.</div>
+</div>
+
+<div class="box" data-topic="links">
+<h2>8 · Friis Link Budget [radioenllaç] &amp; Weather Loss</h2>
+<p>Far-field, matched, aligned antennas; $P_t,P_r$ [W], $R$ [m], $\mathrm{EIRP}=P_tG_t$ [W]: <small>M3 pp. 48–50</small></p>
+$$ P_r = P_tG_tG_r\left(\frac{\lambda}{4\pi R}\right)^2,\qquad R_{\max} = \frac{\lambda}{4\pi}\sqrt{\frac{P_tG_tG_r}{S_{\min}}}\ [\text{W, m}] $$
+$$ L_0 = 20\log\frac{4\pi R}{\lambda} \simeq 32.5 + 20\log f_{\rm MHz} + 20\log R_{\rm km}\ [\text{dB}] $$
+$$ P_r[\text{dBm}] = P_t + G_t + G_r - L_0 - L_{\rm extra},\qquad M = P_r - S_{\min} \ge 0 $$
+<p><b>Steps:</b> (1) convert $P_t$ to dBm &amp; compute $L_0$ (exact const $32.44$ vs slide $32.5$); (2) add $L_{\rm extra}=\gamma_R R_{\rm km}+L_{\rm gas,tot}+L_{\rm feed}$ (positive dB); (3) check $P_r\ge S_{\min}$ (more negative $S_{\min}$ is better!). <b>Checks:</b> 10 GHz, 1 W, 30 dBi×2, $-50$ dBm $\Rightarrow 23.87$ km (exact) / $23.71$ km (32.5). 6 km @ 2.45 GHz, 25 mW, 2.15 dBi×2 $\Rightarrow -97.57$ dBm. 5 GHz, 10 km, 50 mW, 100 mm/h rain ($\gamma_R\approx 0.3$ dB/km $\Rightarrow 3$ dB) $\Rightarrow -108.2$ dBm.</p>
+<div class="warn"><b>Trap:</b> Rain chart is <b>dB/km</b> ($\times R_{\rm km}$); zenith gas chart is <b>total dB</b> (never $\times R$).</div>
+</div>
+
+<div class="box" data-topic="links">
+<h2>9 · Monostatic Radar Equation &amp; RCS</h2>
+<p>RCS [secció radar] $\sigma=4\pi R^2|E_s/E_i|^2$ [m²], $\sigma_{\rm dBsm}=10\log(\sigma/1\text{ m}^2)$. Same ant. gain $G$, one-way extra loss $L_t\ge 1$ ($L_s=L_t^2$): <small>M3 pp. 51–55</small></p>
+$$ P_r = \frac{P_tG^2\lambda^2\sigma}{(4\pi)^3R^4L_t^2},\qquad R_{\max} = \left(\frac{P_tG^2\lambda^2\sigma}{(4\pi)^3S_{\min}L_t^2}\right)^{1/4} $$
+$$ P_r[\text{dBm}] = P_t[\text{dBm}] + 2G[\text{dBi}] + 2A_{fs} + G_{\rm tar} - 2L_t[\text{dB}] $$
+<p>with $A_{fs}=-L_0$, $G_{\rm tar}=10\log(4\pi\sigma/\lambda^2)$. <b>Friis vs Radar scaling:</b></p>
+<table class="num">
+<tr><th>Change</th><th>Friis (1-way)</th><th>Radar (2-way)</th></tr>
+<tr><td>Double range ($2R$)</td><td>$-6.02$ dB</td><td>$-12.04$ dB</td></tr>
+<tr><td>To double $R_{\max}$</td><td>$4\times P_t$ or $2\times G$ (both)</td><td>$16\times P_t$ or $4\times G$ (lin)</td></tr>
+<tr><td>Extra loss $L_t$ [dB]</td><td>$-L_t$ (once)</td><td>$-2L_t$ (each leg!)</td></tr>
+</table>
+<p><b>Check (p. 55):</b> 2.4 GHz, 100 W, $G=10^3$, $R=1$ km, $\sigma=140\text{ m}^2$, $L_t=\sqrt{10}$ (5 dB/way) $\Rightarrow 1.10\cdot10^{-8}\text{ W}=-49.58$ dBm.</p>
+</div>
+
+<div class="box" data-topic="filters">
+<h2>10 · Superhet Receiver, Filter Tech &amp; 6-Pole BPF</h2>
+<div class="chain">Ant → BPF1 → LNA → BPF2(img) → Mix1(+LO1) → BPF3
+    → Mix2(+LO2) → BPF4 → IF amp → Det → Audio (+AGC)</div>
+<p>Early BPF blocks interferers; early LNA sets cascade $NF$; high IF1 aids image rej., low IF2 aids channel selectivity. Recognise BJT/CMOS LNA (p. 64). <small>M3 pp. 56–64</small></p>
+<table>
+<tr><th>Filter [filtre]</th><th>Deck range</th><th>Key feature</th></tr>
+<tr><td>Lumped LC</td><td>1 kHz–2 GHz</td><td>Cheap; parasitics limit high $f$</td></tr>
+<tr><td>Monolithic ceramic</td><td>up to 5.8 GHz</td><td>Small RF band-pass</td></tr>
+<tr><td>SAW (piezo)</td><td>20 MHz–2.4 GHz</td><td>Interdigital electrodes, sharp selectivity</td></tr>
+<tr><td>Distributed</td><td>500 MHz–40 GHz</td><td>PCB lines scale with $\lambda$</td></tr>
+</table>
+<p><b>6-pole BPF recipe (pp. 59–61):</b> 1 LC pair = 1 pole; $B=f_2-f_1$, $f_0=\sqrt{f_1f_2}=1/(2\pi\sqrt{LC})$, termination $R_0$ [$\Omega$].</p>
+<ol>
+<li>Compute half-section $L_s, C_s, L_p, C_p$:</li>
+</ol>
+$$ L_s = \frac{R_0}{2\pi B},\quad C_s = \frac{B}{2\pi R_0f_1f_2},\quad L_p = \frac{R_0B}{2\pi f_1f_2},\quad C_p = \frac{1}{2\pi R_0B} $$
+<ol start="2">
+<li>Mirror &amp; join 6 arms: <b>S, 2P, 2S, 2P, 2S, P</b>. Joined series $= (2L_s, C_s/2)$; joined shunt $= (L_p/2, 2C_p)$.</li>
+</ol>
+<p><b>Check (475–525 MHz, $50\,\Omega$):</b> $L_s=159.2$ nH, $C_s=0.638$ pF, $L_p=1.596$ nH, $C_p=63.66$ pF; 2S $(318.3\text{ nH}, .319\text{ pF})$, 2P $(.798\text{ nH}, 127.3\text{ pF})$, all $f_0=499.4$ MHz. <b>Diplexer</b> splits bands; <b>duplexer</b> shares ant. TX/RX.</p>
+<div class="warn"><b>Trap:</b> Joining parallel tanks halves $L$ &amp; doubles $C$ ($L_p/2, 2C_p$); series join gives $(2L_s, C_s/2)$.</div>
+</div>
+
+<div class="box" data-topic="filters">
+<h2>11 · Transducer Gain [guany de transducció]</h2>
+<p>Load power / available source power from dimensionless $S_{ij}$ and $\Gamma_S,\Gamma_L$: <small>M3 p. 63</small></p>
+$$ G_T = \frac{1-|\Gamma_S|^2}{|1-\Gamma_{\rm in}\Gamma_S|^2}\,|S_{21}|^2\,\frac{1-|\Gamma_L|^2}{|1-S_{22}\Gamma_L|^2},\qquad \Gamma_{\rm in} = S_{11}+\frac{S_{12}S_{21}\Gamma_L}{1-S_{22}\Gamma_L} $$
+<p>Unilateral ($S_{12}\approx0$): $\Gamma_{\rm in}\approx S_{11}$. Matched ($\Gamma_S=\Gamma_L=0$): $G_T=|S_{21}|^2$ ($20\log|S_{21}|$ dB; phase drops out). <b>Check:</b> $|S_{21}|=4 \Rightarrow 16\text{ lin}=12.04$ dB. (Last factor is $G_L$, despite p. 63 misprint.)</p>
+</div>
+
+<div class="box" data-topic="mix">
+<h2>12 · Frequency Conversion [mesclador]</h2>
+<p>$\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$. Select sum (upconv.) or diff (IF): <small>M3 pp. 65–72</small></p>
+$$ f_{IF} = |f_{RF}-f_{LO}|,\qquad f_{LO} = f_{RF}\pm f_{IF} $$
+$$ f_{\rm image} = 2f_{LO}-f_{RF} = f_{RF}\pm 2f_{IF}\quad (\text{reject BEFORE mixer!}) $$
+<svg viewBox="0 0 360 44" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.1">
+  <line x1="12" y1="30" x2="348" y2="30"/>
+  <line x1="50" y1="30" x2="50" y2="14" stroke-dasharray="2,2"/><text x="50" y="10" text-anchor="middle" fill="currentColor" stroke="none" font-size="8">f<tspan dy="2" font-size="6">img</tspan><tspan dy="-2"> (low)</tspan></text>
+  <line x1="115" y1="30" x2="115" y2="12"/><text x="115" y="9" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" font-weight="bold">f<tspan dy="2" font-size="6">LO</tspan><tspan dy="-2"> (low)</tspan></text>
+  <line x1="180" y1="30" x2="180" y2="9" stroke-width="2"/><text x="180" y="7" text-anchor="middle" fill="currentColor" stroke="none" font-size="8.5" font-weight="bold">f<tspan dy="2" font-size="6">RF</tspan></text>
+  <line x1="245" y1="30" x2="245" y2="12"/><text x="245" y="9" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" font-weight="bold">f<tspan dy="2" font-size="6">LO</tspan><tspan dy="-2"> (high)</tspan></text>
+  <line x1="310" y1="30" x2="310" y2="14" stroke-dasharray="2,2"/><text x="310" y="10" text-anchor="middle" fill="currentColor" stroke="none" font-size="8">f<tspan dy="2" font-size="6">img</tspan><tspan dy="-2"> (high)</tspan></text>
+  <text x="82" y="40" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5">← f<tspan dy="1.5" font-size="5.5">IF</tspan><tspan dy="-1.5"> →</tspan></text>
+  <text x="147" y="40" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5">← f<tspan dy="1.5" font-size="5.5">IF</tspan><tspan dy="-1.5"> →</tspan></text>
+  <text x="212" y="40" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5">← f<tspan dy="1.5" font-size="5.5">IF</tspan><tspan dy="-1.5"> →</tspan></text>
+  <text x="277" y="40" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5">← f<tspan dy="1.5" font-size="5.5">IF</tspan><tspan dy="-1.5"> →</tspan></text>
+</svg>
+<p><b>Check:</b> RF 869–894 MHz, IF 87 MHz $\Rightarrow$ LO 782–807 (low) or 956–981 (high); high-side image 1043–1068 MHz. (Channel width does not set image offset.)</p>
+<ul>
+<li><b>Gain / Loss / Isolation:</b> $G_c=10\log(P_{IF}/P_{RF})$ dB, $L_c=-G_c$ dB (ignore extra log on p. 67). $I_{a\to b}=P_{a,\rm drive}-P_{b,\rm leak}$ [dB, both dBm at <b>same drive freq</b>]. Check: RF $-20$, IF $-27$, LO $+7$ leak $-43 \Rightarrow G_c=-7$ dB, $I=50$ dB.</li>
+<li><b>SSB noise folding (p. 69):</b> equal noise in both bands $\Rightarrow F_{\rm SSB}=2(1+T_e/T_0)$ (ideal $0$ dB $\to +3.01$ dB; intrinsic $F=1.25\Rightarrow 3.98$ dB).</li>
+<li><b>Coherent DSB (p. 70):</b> in-phase peaks $V_U,V_L$ at $\omega_{LO}\pm\omega_{IF}$, peak $V_{LO}$, multiplier $K$ [$\text{V}^{-1}$], load $R$ [$\Omega$]:</li>
+</ul>
+$$ v_o(t) = \frac{KV_{LO}}{2}(V_U+V_L)\cos\omega_{IF}t,\qquad P_o = \frac{K^2V_{LO}^2(V_U+V_L)^2}{8R} $$
+<p><b>Check:</b> $K=1, V_{LO}=2\text{ V}, V_U=V_L=0.1\text{ V}, R=50\,\Omega \Rightarrow P_o=0.4$ mW. Add coherent voltages before squaring; independent noise adds in power. Recognise switch, diode (coupler+choke), FET, single/double-balanced CMOS mixers (pp. 71–72; balancing cancels feedthrough).</p>
+</div>
+
+</section>
+<section class="face" title="Aviation Frequencies, Voice/Data, Distress, SATCOM/GNSS &amp; Navigation">
+
+<div class="box" data-topic="voice">
+<h2>13 · Aircraft Radio Services Frequency Table</h2>
+<table>
+<tr><th>Service</th><th>Band / Carrier</th><th>Modulation / Key note</th></tr>
+<tr><td>CVR ULB (acoustic)</td><td><b>37.5 kHz</b></td><td>Underwater acoustic pinger (NOT RF)</td></tr>
+<tr><td>NDB / ADF</td><td>190–535 kHz (RX 190–1750)</td><td>Loop + sense aerial (resolves $180^\circ$)</td></tr>
+<tr><td>HF Voice / HFDL</td><td>2–30 MHz (M4 p. 3: 2.1–28)</td><td>USB (~3.5 kHz); HFDL PSK 0.3–1.8 kbps</td></tr>
+<tr><td>ILS Marker beacons</td><td><b>75 MHz</b></td><td>OM 400 (B), MM 1300 (A), IM 3000 Hz (W)</td></tr>
+<tr><td>VOR / ILS LOC</td><td>108–117.95 / 108–112 MHz</td><td>50 kHz; VOR 30 Hz+9.96 kHz; LOC 90/150</td></tr>
+<tr><td>VHF Voice / ACARS / VDL2</td><td><b>118–137 MHz</b> (25 / 8.33 kHz)</td><td>AM 7 kHz; ACARS 2.4k (131.725); VDL2 31.5k</td></tr>
+<tr><td>ELT Distress</td><td><b>406</b> / <b>121.5</b> / <b>243 MHz</b></td><td>406 PM sat ID; 121.5 AM homing (×2→243)</td></tr>
+<tr><td>ILS Glide Slope</td><td><b>328.6–335.4 MHz</b></td><td>$3^\circ$ path; AM 90 &amp; 150 Hz lobes</td></tr>
+<tr><td>DME</td><td><b>960–1215 MHz</b> (RX 1025–1150)</td><td>Pulse pairs: X 12/12, Y 36/30 µs (in/out)</td></tr>
+<tr><td>SSR / ADS-B</td><td><b>1030</b> (int) / <b>1090</b> (rep), <b>978</b></td><td>Modes A (8 µs), C (21 µs), S; ADS-B</td></tr>
+<tr><td>GNSS (GPS / Gal)</td><td><b>1575.42</b> (L1/E1), 1227.6, 1191.8</td><td>CDMA / BOC; GLONASS legacy FDMA</td></tr>
+<tr><td>SATCOM (L / C)</td><td><b>1.53–1.66</b> / <b>4–6 GHz</b></td><td>L: aircraft↔sat; C: sat↔GES (Ku/Ka)</td></tr>
+<tr><td>Primary ATC / WX</td><td>2.7–2.9 (S) · 4–8 (C) · 8–12.5 (X)</td><td>S: ATC; C: rain pen.; X: narrow beam (GHz)</td></tr>
+<tr><td>Radio Altimeter</td><td><b>4.2–4.4 GHz</b></td><td>FMCW beat frequency; belly patches</td></tr>
+<tr><td>MLS / ASDE-3</td><td><b>5031–5090.7 MHz</b> · 15.7–16.2 GHz</td><td>MLS 200 ch (300 kHz), TO–FRO scan</td></tr>
+</table>
+<p><small>M4 pp. 3–4, 54–102. VLF 3–30 kHz, LF 30–300 kHz, MF 0.3–3 MHz, HF 3–30 MHz, VHF 30–300 MHz, UHF 0.3–3 GHz, SHF 3–30 GHz, EHF 30–300 GHz.</small></p>
+</div>
+
+<div class="box" data-topic="voice">
+<h2>14 · HF, VHF Horizon, AM Voice &amp; Data Links</h2>
+<ul>
+<li><b>HF (2–30 MHz, 500–2500 km):</b> ionospheric hops between LUF (2–6) &amp; MUF (8–20 MHz). <b>USB:</b> mic → balanced mod (carrier $-30$ dB, DSB ~7 kHz) → sideband filter (3.4 kHz, SSB ~3.5 kHz) → PA → coupler → tail notch. Reinsert carrier at RX. <b>SWR plots (pp. 17–18):</b> bare notch ROE$&lt;2$ on ~17–25 MHz (8 MHz BW, min ~21 MHz); coupler retunes L/C by ROE feedback $\Rightarrow$ ~3–25.5 MHz. <i>Trap:</i> BW = span under ROE limit, NOT plotted span!</li>
+<li><b>SELCAL [trucada selectiva]:</b> 2 simultaneous tones (1 s) + 0.2 s gap + 2 tones (1 s). Hz, A–H: 312.6, 346.7, 384.6, 426.6, 473.2, 524.8, 582.1, 645.7; J–M: 716.1, 794.3, 881.0, 977.2; P–S: 1083.9, 1202.3, 1333.5, 1479.1. Keep pairs and order (312.6+977.2, 346.7+977.2 = <b>AM–BM</b>).</li>
+<li><b>HFDL:</b> PSK at 300/600/1200/1800 bit/s; FDMA access + TDMA slots per channel.</li>
+<li><b>VHF Line-of-Sight [línia de visió] (p. 20):</b> ground height neglected; $4\times h \Rightarrow 2\times d$:</li>
+</ul>
+$$ d_{\rm nmi} = 1.1\sqrt{h_{\rm ft}},\qquad d_{\rm km} = 1.852\,(1.1)\sqrt{h_{\rm m}/0.3048} $$
+<p><b>Checks:</b> $d=125$ nmi $\Rightarrow h=(125/1.1)^2=12\,913$ ft $=3936$ m (invert before converting!). $h=1500$ m $\Rightarrow 142.9$ km; $5000$ m $\Rightarrow 260.9$ km.</p>
+<ul>
+<li><b>VHF AM voice:</b> occupied BW ~7 kHz. Slots $N=(f_{\max}-f_{\min})/\Delta f$: $19\,000/25=760$ or $19\,000/(25/3)=2280$ (use exact $25/3$ kHz!). Depth $m=(V_{\max}-V_{\min})/(V_{\max}+V_{\min})\le1$ (check: $0.6,2.4\text{ V}\Rightarrow 60\%$). Compression raises quiet speech; squelch [silenciador] mutes idle noise.</li>
+<li><b>ACARS &amp; VDL Mode 2:</b> ACARS carries ASCII AOC (80%) &amp; ATC/WX (20%) over VHF (131.725 MHz EU), HF or SAT at 2.4 kbit/s. VDL2 = <b>31.5 kbit/s</b> on 25 kHz, CSMA, <b>D8PSK</b> ($\log_2 8=3$ b/sym $\Rightarrow R_s=31.5/3=10.5$ kbaud).</li>
+</ul>
+</div>
+
+<div class="box" data-topic="distress">
+<h2>15 · Audio, CVR &amp; Distress (ELT / Cospas–Sarsat)</h2>
+<ul>
+<li><b>Flight interphone [intercomunicador]:</b> independent RX audio selection vs TX mic routing; PTT keys TX. Separate PA, cabin, service, ground calls. <small>M4 pp. 38–48, 61–62</small></li>
+<li><b>CVR [registrador de veu]:</b> multi-channel protected memory (~120 min example) + <b>37.5 kHz acoustic ULB</b> (not RF!).</li>
+<li><b>ELT [radiobalisa]:</b> <b>406 MHz</b> PM ID burst $\to$ <b>Cospas–Sarsat</b>: <code>Sat → LUT → MCC → RCC</code>. LEO pass gives <b>Doppler location</b>; GEO gives instant relay without pass Doppler. Local homing: <b>121.5 MHz AM</b> (p. 40 doubles to <b>243 MHz</b>).</li>
+</ul>
+<div class="warn"><b>Trap:</b> Never confuse 37.5 kHz acoustic ULB, 121.5 MHz AM homing, and 406 MHz satellite alert.</div>
+</div>
+
+<div class="box" data-topic="sat">
+<h2>16 · Wi-Fi, SATCOM &amp; GNSS</h2>
+<p><b>Cabin Wi-Fi:</b> <code>Device → AP → Gateway → ATG / SAT → Ground</code> (cabin server can work even if external link fails). <b>SATCOM:</b> <code>AES ↔ L-band (1.53–1.66 GHz) ↔ Sat ↔ C-band (4–6 GHz) ↔ GES</code> (LOS both legs; broadband Ku/Ka). <small>M4 pp. 49–60</small></p>
+<p><b>GNSS timing:</b> $\rho_i = c\Delta t_i = r_i + c\,\delta t$ [m] $\Rightarrow$ <b>4 satellites</b> solve $(x,y,z,\delta t)$.</p>
+<table>
+<tr><th>System</th><th>Deck orbit</th><th>Signals to recognise</th></tr>
+<tr><td><b>GPS</b></td><td>24 / 6 planes, 20 200 km, ~12 h</td><td>CDMA (C/A, P); L1 <b>1575.42</b> QPSK (~20 MHz), L2 1227.60 BPSK/QPSK</td></tr>
+<tr><td><b>Galileo</b></td><td>30 / 3 planes, 23 616 km</td><td>E1 <b>1575.42</b> BOC(1,1) (~24 MHz), E5A–B 1191.795 Alt-BOC(15,10) (~51 MHz)</td></tr>
+<tr><td><b>GLONASS</b></td><td>24 / 3 planes, 19 100 km</td><td>Legacy <b>FDMA</b> BPSK (<i>flag:</i> p. 60 repeats Galileo freqs vs p. 54 plot!)</td></tr>
+</table>
+<div class="chain">GNSS(p.59): Ant→LNA→SAW→RF→Mix(LO from PLL)→LC→IF 20.46M
+→1-bit A/D(clock 16.368M)→I/Q+NCO→Corr   16.368M = PLL reference, not LO</div>
+<p>Sharing 1575.42 MHz (L1 &amp; E1) does <b>not</b> share codes; correlator separates spread codes.</p>
+</div>
+
+<div class="box" data-topic="nav">
+<h2>17 · Radio Navigation &amp; Precision Approach</h2>
+<p>For every aid, identify <b>what the receiver compares</b>: <small>M4 pp. 64–89</small></p>
+<table>
+<tr><th>Aid</th><th>What receiver compares</th><th>Key formula / Trap</th></tr>
+<tr><td><b>ADF</b></td><td>Loop null + sense aerial</td><td>Loop alone has $180^\circ$ ambiguity</td></tr>
+<tr><td><b>VOR</b></td><td>Phase of direct 30 Hz vs 9.96 kHz FM→30 Hz</td><td>Radial <b>from</b> station. $\Delta t$ = direct AM signal lag behind the FM reference, 0 at magnetic north (pp. 70–71; p. 68 swaps them)</td></tr>
+<tr><td><b>DME</b></td><td>Elapsed pulse-pair time minus $t_{\rm reply}$</td><td>Slant $s$, overhead reads $h$; dead time $\ne t_{\rm reply}$</td></tr>
+<tr><td><b>ILS</b></td><td>AM modulation depths $m_{150}-m_{90}$</td><td>$\mathrm{DDM}=0$ centred; flag p. 80 text vs sketch</td></tr>
+<tr><td><b>Rad Alt</b></td><td>FMCW beat $f_b$ between TX &amp; ground echo</td><td>p. 84 mixes 50 MHz exc. &amp; 50–300 Hz sweep</td></tr>
+<tr><td><b>MLS</b></td><td>Time gap $t$ between TO &amp; FRO beam scans</td><td>Curved approaches; 200 ch (300 kHz)</td></tr>
+</table>
+$$ \text{VOR:}\quad \phi = 360^\circ\,(30\text{ Hz})\,\Delta t \pmod{360^\circ} $$
+<p><b>Check:</b> $\Delta t=5\text{ ms}\Rightarrow 54^\circ$; $\Delta t=\frac{1}{120}\text{ s}\Rightarrow 90^\circ$. Horiz V-dipole → superhet → AM det → 30 Hz &amp; 9.96 kHz limiter/FM discr.</p>
+$$ \text{DME:}\quad s = \frac{c(t_{\rm elapsed}-t_{\rm reply})}{2},\qquad x = \sqrt{s^2-h^2} $$
+<p><b>Check:</b> $170-50=120\,\mu\text{s}\Rightarrow s=18$ km; $s=13, h=5\Rightarrow x=12$ km. Transponder (p. 76): RX 1025–1150 ($-94$ dBm), decode X/Y <b>12/36 µs</b>, reply X/Y <b>12/30 µs</b>, dead time 50–150 µs. Bottom ant → duplexer → diplexer → 962–1213 preselector (p. 74).</p>
+$$ \text{ILS: }\mathrm{DDM}=m_{150}-m_{90},\quad \text{Rad Alt: }h=\frac{cf_b}{2|k_f|},\quad \text{MLS: }\theta=\frac{T_0-t}{2}\omega $$
+<p><b>Checks:</b> ILS $.24-.16=+.08$ (pp. 80–81 sketch: $m_{90}&gt;m_{150}$ above, $m_{150}&gt;m_{90}$ below). <b>Marker lights:</b> OM blue, MM amber, IM white. Rad Alt $k_f=20$ MHz/ms, $f_b=20$ kHz $\Rightarrow h=150$ m. MLS $(.010-.008)\times4000/2=4^\circ$.</p>
+</div>
+
+</section>
+<section class="face" title="Radar, SSR/ADS-B, Labs 1–5 &amp; Master Exam Traps">
+
+<div class="box" data-topic="radar">
+<h2>18 · Pulse Radar, Doppler &amp; ATC / Weather Datasheets</h2>
+<div class="chain">Pulse(p.94): Gen→TX→T/R→Ant→LNA→Mix→IF→Det→Vid→Disp
+WX (p.99):   Ant→Duplexer→Limiter→Mix→IF1→IF2</div>
+<p><b>Clutter</b> = unwanted scene echoes; <b>interference</b> = other signals; <b>jamming</b> = intentional. Distances [m], times [s], PRF [Hz], powers [W]: <small>M4 pp. 90–100</small></p>
+$$ R = \frac{c\Delta t}{2},\quad R_{\rm un} = \frac{cT_r}{2} = \frac{c}{2\,\mathrm{PRF}},\quad \Delta R \simeq \frac{c\tau}{2},\quad P_{\rm avg} = P_{\rm peak}\tau\,\mathrm{PRF} $$
+<p>Uncompressed pulse blind range $\approx c\tau/2$ (+ switch recovery). <b>Check:</b> PRF 1 kHz, $\tau=2\,\mu$s $\Rightarrow R_{\rm un}=150$ km, $\Delta R=300$ m (170 km folds to 20 km). Longer $\tau \Rightarrow$ more energy, coarser $\Delta R$.</p>
+$$ \text{Doppler:}\quad f_d = \frac{2\,v\,f_0\cos\theta}{c}\ [\text{Hz}]\qquad (\theta = \angle(\mathbf v,\text{LOS});\ \theta=90^\circ\Rightarrow 0) $$
+<p><b>Check:</b> $v=150$ m/s, $f_0=10$ GHz, $\theta=60^\circ \Rightarrow f_d=5000$ Hz.</p>
+<ul>
+<li><b>Primary ATC datasheet (p. 97):</b> passive echo (range &amp; azimuth, no ID). S-band <b>2.7–2.9 GHz</b>, 19.2 kW peak, 34.5 dBi low / 32.5 dBi high beam, NF 2.35 dB, $S_{\min}=-108$ dBm (1.2 µs) / $-126$ dBm (60–90 µs), DR 84 dB. <b>How to extract max $A_e$:</b> pick <b>lowest $f$</b> (2.7 GHz, $\lambda=0.1111$ m) &amp; <b>highest $G$</b> (34.5 dBi $=2818.4$) $\Rightarrow A_e=2.77\text{ m}^2$. Common-ref upper level: $-126+84=-42$ dBm ($-130$ dBm misses both).</li>
+<li><b>Weather radar (p. 98):</b> 1–25 µs, 200–300 nmi. <b>C-band (4–8 GHz)</b> penetrates heavy rain; <b>X-band (8–12.5 GHz)</b> narrower beam at equal $d$, higher rain loss (does NOT guarantee longer range).</li>
+</ul>
+<p><b>Solve radar problems:</b> (1) separate $R_{\rm un}$ (PRF) from $\Delta R$ ($\tau$); (2) project $v\cos\theta$ first; (3) max $A_e$ uses lowest $f$ &amp; highest $G$.</p>
+</div>
+
+<div class="box" data-topic="radar">
+<h2>19 · SSR &amp; ADS-B Surveillance</h2>
+<table>
+<tr><th>System</th><th>Carrier(s)</th><th>Mechanism &amp; Timing <small>(M4 pp. 63, 96, 101–102)</small></th></tr>
+<tr><td><b>Primary</b></td><td>e.g. S-band</td><td>Passive echo; range + azimuth only (no identity)</td></tr>
+<tr><td><b>SSR</b></td><td><b>1030</b> (int)<br><b>1090 MHz</b> (rep)</td><td>Active transponder: Mode A ID (P1–P3 <b>8 µs</b>), Mode C alt (<b>21 µs</b>), P2 SLS; Mode S (<b>8.0 µs</b> preamble + <b>56/112 µs</b> data); ground azimuth</td></tr>
+<tr><td><b>ADS-B</b></td><td><b>1090</b> / <b>978 MHz</b></td><td>Unsolicited broadcast (pos, alt, speed); surveillance info only (NOT a TCAS resolution advisory)</td></tr>
+</table>
+<div class="warn"><b>Trap:</b> Receiving 1090 MHz does <b>not</b> prove interrogation (could be ADS-B). Do not mix SSR 8/21 µs with DME 12/36 &amp; 12/30 µs!</div>
+</div>
+
+<div class="box" data-topic="labs">
+<h2>20 · Lab 1 (Propagation) &amp; Lab 2 (Modulation / FFT)</h2>
+<p><b>Lab 1 (MATLAB):</b> trials at 1, 10, 100 km (535 kHz, 118.625, 978.31 MHz; 5.031, 9.375, 17.7 GHz). Equal-range shift $\Delta L_0=20\log(f_2/f_1)$ dB; distance decade $=+20$ dB ($1\to 100$ km $=+40$ dB). Rain $\gamma_R=kR^\alpha$ [dB/km] ($R$ mm/h, 2.5–150 mm/h, 1–100 GHz over 10 km, H-pol $0^\circ$ worse; check actual max ranges of MLS, WR, ASDE-3). Snow uses <b>liquid equivalent</b> (not geometric depth; rain proxy overestimates). Fog uses liquid density [g/m³] at 5 °C (10–100 GHz). Gas (pressure, $T$, vapour) peaks at <b>22 GHz (H₂O)</b> &amp; <b>60 GHz (O₂)</b> (sea level vs 35 000 ft). Convert dB/km to total dB before comparing!</p>
+<p><b>Lab 2 (2 gens + BNC tee, Hamming FFT 500 kHz span):</b> time trace sums voltages; FFT separates bands (Hamming reduces leakage, never undoes physical overlap). Carriers 100 &amp; 400 kHz + 10 kHz AM $\Rightarrow$ 90, 100, 110 &amp; 390, 400, 410 kHz.</p>
+$$ \text{AM:}\quad f_c\pm f_m,\quad V_{\rm sb}=\frac{mA_c}{2},\quad B_{\rm AM}=2f_m $$
+$$ \text{FM:}\quad \beta=\frac{\Delta f}{f_m},\quad B_{\rm Carson}=2(\Delta f+f_m) $$
+<p><b>Checks:</b> $m=0.5 \Rightarrow V_{\rm sb}=0.25A_c=-12.04$ dBc; FM $\Delta f=12, f_m=8\text{ kHz}\Rightarrow B=40$ kHz. Safe FDM carrier spacing $\ge (B_1+B_2)/2 + \text{guard}$. FSK (150/450 kHz, 10 kHz rate): rate alone $\ne$ BW (ignore Lab 2 §9 "FM" copy-paste typo).</p>
+<div class="warn"><b>Trap:</b> Snow uses liquid equivalent (not depth); Hamming window never separates overlapping spectra.</div>
+</div>
+
+<div class="box" data-topic="labs">
+<h2>21 · Lab 3 (TDR Reflectometry: Single &amp; Cascaded)</h2>
+<p>Lossless line, matched source: <b>sustained step</b> shows $E_i+E_r$ (open $2E_i$, short $0$); <b>short pulse</b> ($\tau&lt;2\ell/v_p$; bench 2.5 MHz 20% = 80 ns $&lt;121.2$ ns on 12 m RG-58 at $0.66c$, 2.42 div @ 50 ns/div) shows <b>separate echo</b> (+ open, $-$ short, 0 matched). <small>Lab 3 §§1–13, TDR 1–2</small></p>
+$$ \Gamma = \frac{E_r}{E_i},\quad Z_L = Z_0\frac{1+\Gamma}{1-\Gamma},\quad \ell = \frac{v_p\Delta t}{2},\quad \epsilon_r = \left(\frac{c}{v_p}\right)^2 = \left(\frac{c\Delta t}{2\ell}\right)^2 $$
+<p><b>Check (single):</b> 18 m, 180 ns $\Rightarrow v_p=2\cdot10^8$ m/s, $\epsilon_r=2.25$; 2 V step + 0.4 V echo on $50\,\Omega \Rightarrow \Gamma=+0.2, Z_L=75\,\Omega$; 2.4 div @ 50 ns/div ($0.66c$) $\Rightarrow 11.88$ m.</p>
+<svg viewBox="0 0 360 56" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.1">
+  <rect x="6" y="14" width="44" height="22" rx="2"/><text x="28" y="28" text-anchor="middle" fill="currentColor" stroke="none" font-size="8.5" font-weight="bold">Src Z₁</text>
+  <rect x="58" y="18" width="110" height="14"/><text x="113" y="28" text-anchor="middle" fill="currentColor" stroke="none" font-size="8.5">Line 1: Z₁, ℓ₁, vₚ₁</text>
+  <rect x="174" y="18" width="110" height="14"/><text x="229" y="28" text-anchor="middle" fill="currentColor" stroke="none" font-size="8.5">Line 2: Z₂, ℓ₂, vₚ₂</text>
+  <rect x="292" y="14" width="58" height="22" rx="2"/><text x="321" y="28" text-anchor="middle" fill="currentColor" stroke="none" font-size="8.5" font-weight="bold">Load Z<tspan dy="2" font-size="6.5">L</tspan></text>
+  <line x1="50" y1="25" x2="58" y2="25"/><line x1="168" y1="25" x2="174" y2="25"/><line x1="284" y1="25" x2="292" y2="25"/>
+  <text x="171" y="12" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" font-weight="bold">Γ₁ (1−Γ₁²)</text>
+  <text x="288" y="12" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" font-weight="bold">Γ₂</text>
+  <text x="108" y="48" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.8">Eᵣ₁ = Γ₁Eᵢ @ 2ℓ₁/vₚ₁</text>
+  <text x="248" y="48" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.8">Eᵣ₂ = (1−Γ₁²)Γ₂Eᵢ @ 2(ℓ₁/vₚ₁+ℓ₂/vₚ₂)</text>
+</svg>
+$$ \Gamma_1 = \frac{Z_2-Z_1}{Z_2+Z_1},\quad \Gamma_2 = \frac{Z_L-Z_2}{Z_L+Z_2} = \frac{E_{r2}}{(1-\Gamma_1^2)E_i},\quad Z_L = Z_2\frac{1+\Gamma_2}{1-\Gamma_2} $$
+<p><b>Checks:</b> (1) $50\to 75\to 100\,\Omega, E_i=1$ V: $\Gamma_1=0.2, \Gamma_2=1/7 \Rightarrow E_{r1}=+0.20$ V, $E_{r2}=0.96/7=+0.137$ V. (2) $E_i=1, E_{r1}=+0.2, E_{r2}=-0.48 \Rightarrow \Gamma_2=-0.5 \Rightarrow Z_L=25\,\Omega$. Matching $Z_L=Z_2$ removes ONLY the far-end echo (junction echo stays!). Further echoes come every $2\ell_2/v_{p2}$, each $\times(-\Gamma_1\Gamma_2)$. Cable loss shrinks echoes.</p>
+<p><b>ADS coax (Figs. 1–2):</b> both $L=15$ m, $\epsilon_r=2.3 \Rightarrow v_p=1.978\cdot10^8$ m/s, $2L/v_p=151.7$ ns. $Z_0=\frac{138}{\sqrt{\epsilon_r}}\log_{10}(R_i/A)$ ($A=0.415$ mm: $R_i=1.475\Rightarrow 50.1\,\Omega$, $2.765\Rightarrow 74.95\,\Omega$). Loads tested: $0,\infty,27,100\,\Omega$ (cable 1), $25,100\,\Omega$ (cable 2).</p>
+<ol>
+<li>Read $\Gamma_1=E_{r1}/E_i$ from junction echo $\to Z_2$.</li>
+<li>Divide far echo by $(1-\Gamma_1^2)E_i$ for $\Gamma_2\to Z_L$; use $(t_2-t_1)$ for $\ell_2=v_{p2}(t_2-t_1)/2$.</li>
+</ol>
+</div>
+
+<div class="box" data-topic="labs">
+<h2>22 · Lab 4 (Antennas) &amp; Lab 5 (Airport Coverage)</h2>
+<ul>
+<li><b>Lab 4 (CST &amp; MATLAB):</b> (1) 110 MHz PEC Yagi (12 dBi target, feed driven element only, 10–250 MHz @ 10 cells/$\lambda$): deep $S_{11}$ dip $\ne$ proved directivity! Dip too high $\Rightarrow$ lengthen elements. (2) 108–118 MHz VOR V-dipole: worst $20\log|S_{11}|$ over the <b>whole</b> band must be $&lt;-10$ dB ($&lt;10\%$ refl; e.g. $-7$ dB at 118 MHz fails!); check 3 dBi separately; plane reflector boosts forward $D$, cuts back lobe. (3) 3.5 GHz dish ($d=1.2$ m, $F=0.3d=0.36$ m): $\mathrm{HPBW}\simeq 70\lambda/d=5.0^\circ$, $\eta_a=G_{\rm lin}(\lambda/\pi d)^2$.</li>
+<li><b>Lab 5 (131 MHz vs 3 GHz, 50 W, 3 m TX, 10 m iso RX, $S_{\min}=-110$ dBm):</b></li>
+</ul>
+<table class="num">
+<tr><th>Model / Metric (sol. pp. 4, 9)</th><th>131 MHz</th><th>3 GHz</th><th>Shift</th></tr>
+<tr><td>Parabolic dish diameter $d$</td><td>$22.89$ m</td><td>$1.00$ m</td><td>$\div 22.9$</td></tr>
+<tr><td>Free-space loss $\Delta L_0$ (fixed $G$)</td><td>ref</td><td>$+27.2$ dB</td><td>$+20\log\frac{3000}{131}$</td></tr>
+<tr><td>Longley–Rice iso margin</td><td>$39.88$ dB</td><td>$30.26$ dB</td><td>$-9.62$ dB</td></tr>
+<tr><td>Close-in iso margin (map $-81.2$)</td><td>$28.69$ dB</td><td>$1.91$ dB</td><td>$-26.78$ dB</td></tr>
+</table>
+<p>Never subtract 27.2 dB blindly from Longley–Rice or close-in! Check terrain/heights and use antenna gain in the <b>actual airport direction</b> (131 MHz: dipole $-68.0$ vs iso $-70.1$ dBm).</p>
+</div>
+
+<div class="box" data-topic="labs">
+<h2>23 · Master Traps Before Handing In</h2>
+<ul>
+<li><b>Linear vs dB:</b> Friis noise cascade, $1/I$ IIP3, $A_e$, radar $G^2, L_t^2$ use <b>linear</b> ratios. Convert $P[\text{W}]=10^{(P[\text{dBm}]-30)/10}$ before $\sqrt{\cdot}$ or $(\cdot)^{1/4}$.</li>
+<li><b>Design conventions:</b> Yagi <b>dBd vs dBi</b>; LPDA slide uses $L_1=c/f_{\min}$ &amp; state $S_n$ indexing; patch shortens by $-2\Delta L$; VHF slots use exact $25/3$ kHz.</li>
+<li><b>Double-counted / wrong-unit traps:</b> radar has $L_t^2$ (2-way); rain dB/km $\times R$ vs zenith total dB; $d_{\rm nmi}=1.1\sqrt{h_{\rm ft}}$ (invert before unit convert!).</li>
+<li><b>Slide conflicts to flag:</b> VOR p. 68 vs 70–71; ILS p. 78/80 text vs 80–81 sketch; GLONASS p. 60 vs 54; Rad Alt p. 84 50 MHz vs 50–300 Hz; Lab 2 §9 "FM" typo; Lab 3 §§7–8 "short" text (use 50/75 $\Omega$ headings).</li>
+</ul>
+</div>
+
+</section>

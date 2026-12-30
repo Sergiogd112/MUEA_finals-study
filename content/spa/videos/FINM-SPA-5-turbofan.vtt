@@ -1,0 +1,1018 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.635
+Now we move to the turbofan, starting with
+
+2
+00:00:03.675 --> 00:00:07.949
+the single-spool layout
+of Exercises 4A and 6B.
+
+3
+00:00:07.999 --> 00:00:11.407
+Watch the familiar single-spool
+turbojet sit at the
+
+4
+00:00:11.447 --> 00:00:15.448
+centre first, with one turbine
+driving one compressor.
+
+5
+00:00:15.498 --> 00:00:19.024
+Now watch a large front fan
+and an outer blue bypass
+
+6
+00:00:19.064 --> 00:00:23.461
+duct grow around the engine on
+that very same single shaft.
+
+7
+00:00:23.511 --> 00:00:27.086
+Watch how the airflow divides
+right behind the fan.
+
+8
+00:00:27.136 --> 00:00:32.170
+Only a small core stream continues into
+the compressor and burner, while most of
+
+9
+00:00:32.210 --> 00:00:37.825
+the air flows around the outside through
+the bypass duct to a separate cold nozzle.
+
+10
+00:00:37.875 --> 00:00:41.045
+Because both streams share
+one shaft, the single
+
+11
+00:00:41.085 --> 00:00:44.455
+turbine must now pay for
+both the fan acting on all
+
+12
+00:00:44.495 --> 00:00:48.925
+the inlet air and the core
+compressor acting on the core air.
+
+13
+00:00:50.593 --> 00:00:55.751
+With one turbine powering both a fan and
+a core compressor, one shaft balance
+
+14
+00:00:55.791 --> 00:01:01.474
+cannot determine two temperature rises
+on its own, so you need a closure model.
+
+15
+00:01:01.524 --> 00:01:05.570
+Watch the two unknown loads
+highlight on the same shaft.
+
+16
+00:01:05.620 --> 00:01:10.444
+The first course closure is specific-work
+proportionality with constant
+
+17
+00:01:10.484 --> 00:01:15.034
+K, which holds the ratio of core
+compressor temperature rise to fan
+
+18
+00:01:15.074 --> 00:01:20.563
+temperature rise equal to design because
+both spin at the same shaft speed.
+
+19
+00:01:20.613 --> 00:01:24.438
+The second closure is the
+constant power split used in
+
+20
+00:01:24.478 --> 00:01:28.734
+Exercise 6B with constant K
+prime, which fixes the bypass
+
+21
+00:01:28.774 --> 00:01:33.777
+fan power as a constant fraction
+of total core compression power.
+
+22
+00:01:33.827 --> 00:01:36.882
+Watch the comparison note
+appear at the bottom.
+
+23
+00:01:36.932 --> 00:01:41.486
+Both closures agree exactly
+at the design bypass ratio.
+
+24
+00:01:41.536 --> 00:01:45.636
+Away from design, the power split
+lets the core follow its map
+
+25
+00:01:45.676 --> 00:01:50.233
+independently, though it implies
+different fan and core speeds.
+
+26
+00:01:51.915 --> 00:01:55.981
+Let us work a single-spool
+turbofan off design using the
+
+27
+00:01:56.021 --> 00:01:59.940
+constant power-split closure,
+starting from our shared
+
+28
+00:01:59.980 --> 00:02:05.952
+inlet at 250 kelvin, 50
+kilopascals, design bypass ratio 6,
+
+29
+00:02:05.992 --> 00:02:12.477
+fan temperature ratio 1.15,
+overall temperature ratio 2.80,
+
+30
+00:02:12.517 --> 00:02:20.858
+and firing temperature 1760 kelvin,
+giving throttle ratio 1.10.
+
+31
+00:02:20.908 --> 00:02:24.983
+First compute the design
+power-split constant K prime by
+
+32
+00:02:25.023 --> 00:02:34.046
+multiplying 6 by 0.15 and dividing
+by 1.80, which gives exactly 0.50.
+
+33
+00:02:34.096 --> 00:02:38.289
+Second compute the new overall
+core temperature ratio from the
+
+34
+00:02:38.329 --> 00:02:43.409
+gas-generator work balance at
+throttle ratio 1.10, lifting it
+
+35
+00:02:43.449 --> 00:02:51.992
+from 2.80 up to 2.98 and giving
+745 kelvin at the burner inlet.
+
+36
+00:02:52.042 --> 00:02:55.607
+Third turn that temperature
+ratio into the overall pressure
+
+37
+00:02:55.647 --> 00:02:59.786
+ratio, keeping the compression
+efficiency of the design point.
+
+38
+00:02:59.836 --> 00:03:06.260
+Raise the design value of 26 to the power
+two sevenths and subtract 1, multiply
+
+39
+00:03:06.300 --> 00:03:15.947
+by 1.10, add 1 again, and raise the sum
+to the power 3.5: the result is 31.94.
+
+40
+00:03:15.997 --> 00:03:21.274
+When a map or a pressure cap gives the
+pressure ratio instead, as in Exercise
+
+41
+00:03:21.314 --> 00:03:27.188
+6B, take the temperature ratio from that
+value, and never mix the two routes.
+
+42
+00:03:27.238 --> 00:03:32.691
+Notice the huge practical shortcut of
+the constant power split: as long as the
+
+43
+00:03:32.731 --> 00:03:38.856
+core throat stays choked, this entire core
+section solves once and never iterates.
+
+44
+00:03:40.536 --> 00:03:44.905
+Watch the fan temperature ratio
+and bypass ratio chase each other
+
+45
+00:03:44.945 --> 00:03:49.906
+around the iteration diagram until
+they lock onto a single crossing.
+
+46
+00:03:49.956 --> 00:03:55.411
+Row one starts at the design
+fan temperature ratio of 1.15.
+
+47
+00:03:55.461 --> 00:03:59.477
+Still on row one, compute
+bypass ratio from continuity
+
+48
+00:03:59.517 --> 00:04:04.973
+between choked bypass throat eighteen
+and choked turbine inlet four.
+
+49
+00:04:05.023 --> 00:04:12.126
+Higher core pressure ratio pulls
+bypass ratio down from 6 to 5.122.
+
+50
+00:04:12.176 --> 00:04:17.345
+Now plug 5.122 into the
+power-split closure to update
+
+51
+00:04:17.385 --> 00:04:21.513
+fan temperature ratio: less
+bypass air carrying the same
+
+52
+00:04:21.553 --> 00:04:27.558
+fan power share pushes fan
+temperature ratio up to 1.193.
+
+53
+00:04:27.608 --> 00:04:31.760
+Watch the path spiral inward
+across successive passes:
+
+54
+00:04:31.800 --> 00:04:36.029
+higher fan ratio raises bypass
+pressure, lifting bypass
+
+55
+00:04:36.069 --> 00:04:43.870
+ratio to 5.659, which nudges
+fan ratio back down to 1.175.
+
+56
+00:04:43.920 --> 00:04:48.327
+Within a few passes the alternating
+sequence settles cleanly at
+
+57
+00:04:48.367 --> 00:04:56.058
+fan temperature ratio 1.180, giving
+a converged bypass ratio of 5.49.
+
+58
+00:04:57.742 --> 00:05:05.518
+With the converged fan ratio of
+1.180 and overall ratio 31.94, check
+
+59
+00:05:05.558 --> 00:05:11.047
+both exhaust nozzles separately using
+each stream's own gas properties.
+
+60
+00:05:11.097 --> 00:05:15.788
+First evaluate the cold bypass
+nozzle with specific heat ratio
+
+61
+00:05:15.828 --> 00:05:25.250
+1.40: fan pressure ratio 1.692
+and recovery 0.98 give 82.9
+
+62
+00:05:25.290 --> 00:05:33.118
+kilopascals against 35 ambient,
+producing a matched exit Mach of 1.182.
+
+63
+00:05:33.168 --> 00:05:36.966
+Second evaluate the hot core
+nozzle with specific heat
+
+64
+00:05:37.006 --> 00:05:42.295
+ratio 1.30: multiplying through
+burner, turbine, and nozzle
+
+65
+00:05:42.335 --> 00:05:49.649
+gives 202 kilopascals, producing
+a matched exit Mach of 1.823.
+
+66
+00:05:49.699 --> 00:05:53.517
+Convert both exits to physical
+velocities from their own total
+
+67
+00:05:53.557 --> 00:06:01.936
+temperatures, 295 kelvin on the
+bypass and 1173 kelvin on the core.
+
+68
+00:06:01.986 --> 00:06:05.894
+That gives 360 metres
+per second for the cold
+
+69
+00:06:05.934 --> 00:06:10.658
+jet and 985 metres per
+second for the hot core.
+
+70
+00:06:10.708 --> 00:06:15.485
+Because both matched exit Mach
+numbers exceed 1, both throats stay
+
+71
+00:06:15.525 --> 00:06:20.903
+sonic, validating our design turbine
+and throat continuity assumptions.
+
+72
+00:06:22.585 --> 00:06:26.135
+Finish the single-spool
+turbofan by combining both
+
+73
+00:06:26.175 --> 00:06:30.331
+streams into mass flow,
+thrust, and fuel consumption.
+
+74
+00:06:30.381 --> 00:06:34.950
+Scaling design core air flow
+of 18 kilograms per second by
+
+75
+00:06:34.990 --> 00:06:40.136
+the overall pressure ratio
+factor 1.229 over the square
+
+76
+00:06:40.176 --> 00:06:47.296
+root of 1.10 yields 21.09
+kilograms per second of core air.
+
+77
+00:06:47.346 --> 00:06:51.919
+Multiply that core flow by 1 plus
+the converged bypass ratio of
+
+78
+00:06:51.959 --> 00:07:00.613
+5.49 to recover a total inlet air
+flow of 136.9 kilograms per second.
+
+79
+00:07:00.663 --> 00:07:04.749
+Now compute matched free thrust
+by adding hot core momentum
+
+80
+00:07:04.789 --> 00:07:08.735
+and cold bypass momentum, then
+subtracting total ram drag
+
+81
+00:07:08.775 --> 00:07:17.167
+on all 136.9 kilograms per
+second at 235 metres per second.
+
+82
+00:07:17.217 --> 00:07:21.981
+Total free thrust reaches
+31.02 kilonewtons.
+
+83
+00:07:22.031 --> 00:07:28.189
+Finally divide fuel flow from
+core fuel fraction 0.03567
+
+84
+00:07:28.229 --> 00:07:32.127
+by total thrust, giving a
+specific fuel consumption of
+
+85
+00:07:32.167 --> 00:07:38.569
+24.25 milligrams per newton
+second, far lower than a turbojet.
+
+86
+00:07:40.259 --> 00:07:43.844
+Watch what happens to a
+turbofan when you throttle back
+
+87
+00:07:43.884 --> 00:07:48.189
+smoothly from design down to
+part power on this single plot.
+
+88
+00:07:48.239 --> 00:07:51.057
+Start at the hollow
+design ring, where core
+
+89
+00:07:51.097 --> 00:07:54.371
+and bypass streams match
+their design split.
+
+90
+00:07:54.421 --> 00:07:59.920
+As firing temperature drops, core
+compressor pressure ratio falls steeply.
+
+91
+00:07:59.970 --> 00:08:04.734
+Because total pressure ahead of choked
+station four drops rapidly, core
+
+92
+00:08:04.774 --> 00:08:10.267
+air flow shrinks much faster than cold
+bypass flow through station eighteen.
+
+93
+00:08:10.317 --> 00:08:14.382
+With the denominator dropping faster
+than the numerator, watch the
+
+94
+00:08:14.422 --> 00:08:18.815
+bypass ratio climb steadily upward
+as you pull the throttle back.
+
+95
+00:08:18.865 --> 00:08:24.365
+At the same time, look at the green fan
+pressure ratio curve on the same plot.
+
+96
+00:08:24.415 --> 00:08:27.248
+The fan drops much more
+gently than the core
+
+97
+00:08:27.288 --> 00:08:31.425
+compressor, keeping the bypass
+stream strong at part load.
+
+98
+00:08:33.103 --> 00:08:36.920
+Be very careful with bypass
+continuity whenever the
+
+99
+00:08:36.960 --> 00:08:41.773
+bypass nozzle has a variable
+exit area like Exercise 6B.
+
+100
+00:08:41.823 --> 00:08:46.726
+Look at the bypass exit at station
+nineteen highlighted on the right: its
+
+101
+00:08:46.766 --> 00:08:52.058
+area changes off design while throat
+eighteen remains mechanically fixed.
+
+102
+00:08:52.108 --> 00:08:57.798
+Because station eighteen has a fixed area
+and remains sonic whenever the bypass
+
+103
+00:08:57.838 --> 00:09:03.990
+exit stays supersonic, write bypass mass
+continuity directly at throat eighteen.
+
+104
+00:09:04.040 --> 00:09:10.172
+That gives an area ratio of 1 and uses
+the cold sonic flow parameter cleanly.
+
+105
+00:09:10.222 --> 00:09:15.036
+If instead you write continuity
+at exit nineteen, you must always
+
+106
+00:09:15.076 --> 00:09:20.504
+retain its moving exit area ratio
+alongside its exit flow parameter.
+
+107
+00:09:20.554 --> 00:09:25.069
+The exact same bypass mass flow
+crosses both stations, so never
+
+108
+00:09:25.109 --> 00:09:30.158
+silently drop a moving exit area
+from your bypass ratio equation.
+
+109
+00:09:31.832 --> 00:09:36.232
+Now we combine the twin-spool
+shaft split and the outer bypass
+
+110
+00:09:36.272 --> 00:09:41.849
+duct into the two-spool separate-exhaust
+turbofan of Manual section 9.
+
+111
+00:09:41.899 --> 00:09:47.424
+Watch the single-spool turbofan appear
+first on screen as our starting layout.
+
+112
+00:09:47.474 --> 00:09:50.797
+Now watch that single shaft
+divide cleanly into two
+
+113
+00:09:50.837 --> 00:09:53.962
+concentric spools, adding
+a low-pressure booster
+
+114
+00:09:54.002 --> 00:09:58.572
+compressor right behind the fan
+on the green low-pressure shaft.
+
+115
+00:09:58.622 --> 00:10:02.586
+Highlight the solid purple
+high-pressure spool in the core.
+
+116
+00:10:02.636 --> 00:10:06.087
+The high-pressure turbine
+sits trapped between choked
+
+117
+00:10:06.127 --> 00:10:09.709
+station four and choked station
+forty-five, so it stays
+
+118
+00:10:09.749 --> 00:10:14.578
+locked at design and pays strictly
+for the high-pressure compressor.
+
+119
+00:10:14.628 --> 00:10:18.312
+Highlight the dashed green
+low-pressure spool next.
+
+120
+00:10:18.362 --> 00:10:22.592
+The low-pressure turbine drives
+both the front fan acting on all
+
+121
+00:10:22.632 --> 00:10:27.384
+the inlet air and the low-pressure
+booster acting on the core air.
+
+122
+00:10:29.070 --> 00:10:32.539
+Look at how one constant
+factor K ties the fan and
+
+123
+00:10:32.579 --> 00:10:36.509
+booster cleanly together
+on the low-pressure shaft.
+
+124
+00:10:36.559 --> 00:10:41.395
+Because both spin at the same
+low-spool speed, their specific works
+
+125
+00:10:41.435 --> 00:10:48.408
+scale with speed squared and keep a
+constant ratio K, here 1.50 from design.
+
+126
+00:10:48.458 --> 00:10:52.909
+Watch the low-spool power balance
+form the fan update equation.
+
+127
+00:10:52.959 --> 00:10:58.159
+Fan temperature rise scales with
+throttle ratio, low-turbine drop factor,
+
+128
+00:10:58.199 --> 00:11:03.716
+and a loading fraction involving design
+and current bypass ratio plus K.
+
+129
+00:11:03.766 --> 00:11:09.501
+A higher bypass ratio therefore slows
+the low shaft and lowers fan ratio.
+
+130
+00:11:09.551 --> 00:11:14.535
+Once fan temperature ratio is known,
+the booster temperature ratio follows
+
+131
+00:11:14.575 --> 00:11:20.085
+directly from K and fan ratio, giving
+station twenty-five total temperature.
+
+132
+00:11:20.135 --> 00:11:23.010
+Finally firing temperature
+divided by station
+
+133
+00:11:23.050 --> 00:11:26.573
+twenty-five temperature feeds
+the high-spool ratio into
+
+134
+00:11:26.613 --> 00:11:31.303
+the high-pressure compressor, just
+like in the twin-spool turbojet.
+
+135
+00:11:31.353 --> 00:11:37.905
+If the problem fixes the power split
+K prime instead, here 1.60, the whole
+
+136
+00:11:37.945 --> 00:11:43.524
+rise from station two to twenty-five
+follows throttle ratio and drop factor
+
+137
+00:11:43.564 --> 00:11:49.757
+directly, and the fan rise is K prime
+times that rise divided by bypass ratio.
+
+138
+00:11:51.439 --> 00:11:56.032
+Watch the full two-spool turbofan
+loop converge row by row for
+
+139
+00:11:56.072 --> 00:12:02.907
+our shared inlet throttled back
+to 1504 kelvin, throttle ratio
+
+140
+00:12:02.947 --> 00:12:11.742
+0.94, with design fan ratio 1.14,
+bypass ratio 4, and K equal to 1.5.
+
+141
+00:12:11.792 --> 00:12:16.611
+Row one starts at the
+design fan ratio of 1.14.
+
+142
+00:12:16.661 --> 00:12:25.270
+Compute the booster at 1.184, station
+twenty-five at 337.5 kelvin, and
+
+143
+00:12:25.310 --> 00:12:33.271
+high-pressure compressor at 1.705,
+giving overall pressure ratio 13.04.
+
+144
+00:12:33.321 --> 00:12:37.585
+Now apply the two-spool bypass
+ratio formula, noticing that
+
+145
+00:12:37.625 --> 00:12:41.817
+fan pressure ratio cancels
+because the fan compresses both
+
+146
+00:12:41.857 --> 00:12:48.262
+streams; lower core compression
+pushes bypass ratio up to 4.213.
+
+147
+00:12:48.312 --> 00:12:54.368
+Plugging 4.213 into the fan equation
+lowers fan temperature ratio from
+
+148
+00:12:54.408 --> 00:13:00.600
+1.14 down to 1.127, which lowers
+the booster, cools station
+
+149
+00:13:00.640 --> 00:13:06.469
+twenty-five, and nudges the high-pressure
+compressor slightly upward on row two.
+
+150
+00:13:06.519 --> 00:13:11.522
+Watch the rows settle
+rapidly to fan ratio 1.126
+
+151
+00:13:11.562 --> 00:13:19.161
+and bypass ratio 4.27, with
+change well below 0.0001.
+
+152
+00:13:20.847 --> 00:13:23.715
+Now turn that converged last row of the
+
+153
+00:13:23.755 --> 00:13:27.684
+two-spool turbofan into
+thrust and fuel economy.
+
+154
+00:13:27.734 --> 00:13:35.089
+Multiplying the converged fan
+ratio 1.458, booster 1.597, and
+
+155
+00:13:35.129 --> 00:13:42.801
+high compressor 5.351 gives an
+overall pressure ratio of 12.45.
+
+156
+00:13:42.851 --> 00:13:50.623
+From burner inlet 566.9 kelvin
+to 1504 kelvin, the fuel
+
+157
+00:13:50.663 --> 00:13:56.165
+fraction is 0.03197, and
+expanding through both locked
+
+158
+00:13:56.205 --> 00:14:02.698
+turbines leaves turbine exit
+temperature at 1148 kelvin.
+
+159
+00:14:02.748 --> 00:14:06.603
+Check both nozzles with their
+own gases: bypass pressure
+
+160
+00:14:06.643 --> 00:14:15.159
+71.4 kilopascals gives Mach
+1.063 at 323 metres per second,
+
+161
+00:14:15.199 --> 00:14:22.672
+while core pressure 157.7
+kilopascals gives Mach 1.664 at
+
+162
+00:14:22.712 --> 00:14:28.766
+915 metres per second, confirming
+both throats stayed choked.
+
+163
+00:14:28.816 --> 00:14:35.574
+Scaling design core flow of 18 gives
+16.33 kilograms per second core and
+
+164
+00:14:35.614 --> 00:14:43.802
+86.0 kilograms per second total, producing
+17.72 kilonewtons of free thrust.
+
+165
+00:14:43.852 --> 00:14:47.409
+Dividing fuel flow by thrust
+yields a specific fuel
+
+166
+00:14:47.449 --> 00:14:52.877
+consumption of 29.45
+milligrams per newton second.
+
+167
+00:14:54.563 --> 00:14:57.845
+Before writing your final
+thrust on any turbofan
+
+168
+00:14:57.885 --> 00:15:01.833
+exam problem, run through
+four quick closing checks.
+
+169
+00:15:01.883 --> 00:15:06.568
+First verify that both the fan
+temperature ratio and the low-pressure
+
+170
+00:15:06.608 --> 00:15:13.532
+turbine temperature ratio changed by
+less than 0.0001 on your final pass.
+
+171
+00:15:13.582 --> 00:15:18.919
+Second confirm that both the core nozzle
+and the bypass nozzle passed their own
+
+172
+00:15:18.959 --> 00:15:24.618
+choking checks, using hot gas for the
+core and cold air for the bypass stream.
+
+173
+00:15:24.668 --> 00:15:29.526
+Third double-check that your shaft
+power balance counted fan work on all
+
+174
+00:15:29.566 --> 00:15:34.949
+the inlet air, core plus bypass, rather
+than just the bypass stream alone.
+
+175
+00:15:34.999 --> 00:15:38.847
+Fourth rebuild the final station
+table completely from your
+
+176
+00:15:38.887 --> 00:15:43.982
+converged fan temperature ratio before
+computing exit speeds and thrust.
+
+177
+00:15:44.032 --> 00:15:49.450
+That avoids carrying stale numbers from an
+earlier iteration into your final answer.
+
+178
+00:15:51.138 --> 00:15:56.105
+Finally look at the optional mixed-exhaust
+turbofan of Manual section 10,
+
+179
+00:15:56.145 --> 00:16:01.975
+where both streams join inside a constant-
+area mixer ahead of one shared nozzle.
+
+180
+00:16:02.025 --> 00:16:06.291
+Watch the orange core stream at
+station six and the blue bypass
+
+181
+00:16:06.331 --> 00:16:11.670
+stream at station sixteen arrive on
+opposite sides of the splitter plate.
+
+182
+00:16:11.720 --> 00:16:15.445
+Off design, their total
+pressures do not stay equal;
+
+183
+00:16:15.485 --> 00:16:19.645
+instead the Kutta condition
+enforces equal static pressure
+
+184
+00:16:19.685 --> 00:16:24.524
+across the splitter plate while
+both mixer areas remain fixed.
+
+185
+00:16:24.574 --> 00:16:29.218
+Watch how the loop works: you guess
+the subsonic core Mach number at
+
+186
+00:16:29.258 --> 00:16:34.177
+station six, compute static pressure,
+and immediately recover the bypass
+
+187
+00:16:34.217 --> 00:16:39.802
+Mach number at station sixteen, checking
+that it stays forward and subsonic.
+
+188
+00:16:39.852 --> 00:16:43.166
+Mixing gives the combined
+flow properties and total
+
+189
+00:16:43.206 --> 00:16:46.980
+temperature; the right core
+Mach guess is the unique value
+
+190
+00:16:47.020 --> 00:16:52.566
+whose combined mass flow matches what the
+common exhaust nozzle throat accepts.
+
+191
+00:16:54.244 --> 00:16:57.799
+Keep four key differences
+straight whenever a turbofan
+
+192
+00:16:57.839 --> 00:17:01.983
+mixes its exhausts instead of
+using two separate nozzles.
+
+193
+00:17:02.033 --> 00:17:07.065
+First, the separate bypass nozzle
+vanishes completely, replaced by a
+
+194
+00:17:07.105 --> 00:17:13.496
+fixed-area constant-area mixer and one
+shared dry or afterburning exhaust nozzle.
+
+195
+00:17:13.546 --> 00:17:16.268
+Second, the low-pressure turbine is never
+
+196
+00:17:16.308 --> 00:17:20.296
+strictly locked, even when
+the final nozzle is choked.
+
+197
+00:17:20.346 --> 00:17:23.719
+That happens because the
+turbine discharges into
+
+198
+00:17:23.759 --> 00:17:28.161
+subsonic station six whose
+Mach number shifts off design.
+
+199
+00:17:28.211 --> 00:17:32.226
+Third, the off-design loop
+must converge three coupled
+
+200
+00:17:32.266 --> 00:17:36.731
+variables together: fan temperature
+ratio, bypass ratio, and
+
+201
+00:17:36.771 --> 00:17:42.228
+core mixer entry Mach number, relaxing
+oscillations whenever needed.
+
+202
+00:17:42.278 --> 00:17:46.614
+Fourth, always mass-average
+specific heat and gas constant
+
+203
+00:17:46.654 --> 00:17:51.292
+rather than specific heat ratio,
+and convert mixer ratio alpha
+
+204
+00:17:51.332 --> 00:17:57.265
+prime to engine bypass ratio by
+multiplying by 1 plus the fuel fraction.

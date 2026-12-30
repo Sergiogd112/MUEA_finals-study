@@ -1,0 +1,1163 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:04.670
+Imagine a hundred aircraft
+using the same ground beacon.
+
+2
+00:00:04.720 --> 00:00:09.584
+Each one needs to recognise its own
+reply among a stream of pulses.
+
+3
+00:00:09.634 --> 00:00:13.005
+The solution uses two
+different kinds of timing.
+
+4
+00:00:13.055 --> 00:00:15.887
+Start with the outgoing signal in blue.
+
+5
+00:00:15.937 --> 00:00:19.979
+The aircraft transmits pairs
+of radio pulses, each with a
+
+6
+00:00:20.019 --> 00:00:26.815
+smooth Gaussian envelope 3.5 plus
+or minus 0.5 microseconds wide.
+
+7
+00:00:26.865 --> 00:00:31.566
+A smooth shape limits bandwidth
+while keeping a clear timing edge.
+
+8
+00:00:31.616 --> 00:00:35.586
+The spacing inside a pair
+follows the channel mode: twelve
+
+9
+00:00:35.626 --> 00:00:41.023
+microseconds for an X interrogation
+and thirty six for a Y interrogation.
+
+10
+00:00:41.073 --> 00:00:45.377
+The gaps between consecutive
+pairs are deliberately irregular.
+
+11
+00:00:45.427 --> 00:00:49.729
+The aircraft remembers when it sent
+each pair, and the green reply
+
+12
+00:00:49.769 --> 00:00:54.461
+train repeats that same irregular
+rhythm after a consistent delay.
+
+13
+00:00:56.141 --> 00:01:00.715
+Take one reply and subtract the
+time of your first interrogation.
+
+14
+00:01:00.765 --> 00:01:04.479
+At first this candidate delay
+could be a coincidence, so
+
+15
+00:01:04.519 --> 00:01:08.624
+test that same delay against
+several more transmissions.
+
+16
+00:01:08.674 --> 00:01:11.847
+An unrelated aircraft
+uses a different jittered
+
+17
+00:01:11.887 --> 00:01:15.792
+sequence, so repeated false
+matches become unlikely.
+
+18
+00:01:15.842 --> 00:01:20.827
+During search the aircraft interrogates
+rapidly to lock on, then slows
+
+19
+00:01:20.867 --> 00:01:26.314
+down once tracking and can coast up
+to ten seconds if replies drop out.
+
+20
+00:01:26.364 --> 00:01:30.022
+Watch two rate numbers in
+the deck: the specification
+
+21
+00:01:30.062 --> 00:01:36.372
+table on page 6 gives 120
+to 150 pairs per second in
+
+22
+00:01:36.412 --> 00:01:40.977
+search and 22 to 30 while
+tracking, whereas a separate
+
+23
+00:01:41.017 --> 00:01:46.559
+illustration on page 4 and
+Notes DME page 3 uses a 62.5
+
+24
+00:01:46.599 --> 00:01:51.484
+millisecond mean interval, which
+equals 16 pairs per second.
+
+25
+00:01:51.534 --> 00:01:53.185
+Keep both in mind.
+
+26
+00:01:54.865 --> 00:02:01.401
+Memorise the DME specification
+table on deck 59 pages 3 to 6.
+
+27
+00:02:01.451 --> 00:02:07.349
+Each Gaussian pulse lasts 3.5
+plus or minus 0.5 microseconds,
+
+28
+00:02:07.389 --> 00:02:11.354
+one-way travel takes roughly
+six microseconds per nautical
+
+29
+00:02:11.394 --> 00:02:20.444
+mile, and channels sit one megahertz
+apart from 962 to 1213 megahertz.
+
+30
+00:02:20.494 --> 00:02:24.790
+Peak power is one to two point
+five kilowatts, sensitivity is
+
+31
+00:02:24.830 --> 00:02:32.787
+minus 90 dBm, and coverage reaches
+195 nautical miles at 40 000 feet.
+
+32
+00:02:32.837 --> 00:02:37.817
+Station ID uses a 1350 hertz Morse tone
+
+33
+00:02:37.857 --> 00:02:41.345
+for three seconds every
+thirty seven seconds.
+
+34
+00:02:41.395 --> 00:02:47.286
+Accuracy is plus or minus 0.1
+nautical miles plus 0.2 percent
+
+35
+00:02:47.326 --> 00:02:54.178
+of distance, giving 0.4 nautical
+miles at 150 nautical miles.
+
+36
+00:02:55.854 --> 00:03:00.358
+Call the total time from
+interrogation to reply capital T.
+
+37
+00:03:00.408 --> 00:03:02.565
+It includes the outward trip, one
+
+38
+00:03:02.605 --> 00:03:06.418
+processing delay at the
+station and the return trip.
+
+39
+00:03:06.468 --> 00:03:11.520
+Remove that fixed delay once and divide
+the remaining light path by two.
+
+40
+00:03:11.570 --> 00:03:15.777
+Suppose the measured
+interval is 250 microseconds
+
+41
+00:03:15.817 --> 00:03:19.464
+and the station takes fifty
+microseconds to respond.
+
+42
+00:03:19.514 --> 00:03:23.775
+That leaves two hundred
+microseconds of actual propagation.
+
+43
+00:03:23.825 --> 00:03:26.412
+At three hundred metres per microsecond,
+
+44
+00:03:26.452 --> 00:03:29.692
+the combined path measures
+sixty kilometres.
+
+45
+00:03:29.742 --> 00:03:33.330
+The slant distance is
+therefore thirty kilometres.
+
+46
+00:03:33.380 --> 00:03:38.336
+Now suppose the aircraft is six
+kilometres above the station elevation.
+
+47
+00:03:38.386 --> 00:03:42.587
+The horizontal distance is the
+other leg of a right triangle.
+
+48
+00:03:42.637 --> 00:03:44.807
+Subtract the squared height from the
+
+49
+00:03:44.847 --> 00:03:48.145
+squared slant distance
+and take the square root.
+
+50
+00:03:48.195 --> 00:03:52.165
+You obtain about 29.39 kilometres.
+
+51
+00:03:52.215 --> 00:03:57.220
+Directly overhead, DME would
+still show six kilometres.
+
+52
+00:03:58.894 --> 00:04:04.211
+How does an aircraft isolate its
+own replies at a busy DME station?
+
+53
+00:04:04.261 --> 00:04:07.318
+Pause here and give a one sentence answer.
+
+54
+00:04:07.368 --> 00:04:12.841
+It looks for its irregular interrogation
+pattern shifted by a consistent delay.
+
+55
+00:04:12.891 --> 00:04:15.686
+Spacing inside a pair is controlled.
+
+56
+00:04:15.736 --> 00:04:18.784
+Timing between pairs varies, so unrelated
+
+57
+00:04:18.824 --> 00:04:22.790
+replies rarely align across
+many interrogations.
+
+58
+00:04:24.474 --> 00:04:28.582
+Now use the heights of those
+pulses to carry another quantity.
+
+59
+00:04:28.632 --> 00:04:31.000
+The central antenna in a traditional
+
+60
+00:04:31.040 --> 00:04:34.400
+tactical navigation
+station provides ranging.
+
+61
+00:04:34.450 --> 00:04:38.251
+Around it, coaxial dielectric
+cylinders carrying metal
+
+62
+00:04:38.291 --> 00:04:45.184
+reflectors rotate at fifteen
+revolutions per second, or 900 rpm.
+
+63
+00:04:45.234 --> 00:04:49.874
+The inner cylinder has one reflector,
+sweeping a cardioid so a fixed
+
+64
+00:04:49.914 --> 00:04:55.564
+observer sees pulse heights rise and
+fall fifteen times per second in orange.
+
+65
+00:04:55.614 --> 00:04:58.275
+The outer cylinder
+carries nine reflectors,
+
+66
+00:04:58.315 --> 00:05:03.249
+adding the faster 135 hertz
+ripple shown in blue.
+
+67
+00:05:03.299 --> 00:05:07.890
+A receiver must see enough pulse
+pairs to trace both envelopes.
+
+68
+00:05:07.940 --> 00:05:13.094
+At a quiet station with few interrogating
+aircraft, the transmitter inserts
+
+69
+00:05:13.134 --> 00:05:18.678
+filler pairs so the amplitude modulation
+stays clear even in light traffic.
+
+70
+00:05:20.354 --> 00:05:23.179
+How does the receiver know where north is?
+
+71
+00:05:23.229 --> 00:05:26.023
+The station emits a
+distinctive main reference
+
+72
+00:05:26.063 --> 00:05:29.802
+burst when the coarse maximum
+points to magnetic north.
+
+73
+00:05:29.852 --> 00:05:32.546
+Count twelve pairs for that reference.
+
+74
+00:05:32.596 --> 00:05:35.211
+Time the interval from
+the reference to your
+
+75
+00:05:35.251 --> 00:05:38.859
+coarse maximum and express
+it as a fraction of a turn.
+
+76
+00:05:38.909 --> 00:05:42.593
+Suppose the interval is
+one sixtieth of a second.
+
+77
+00:05:42.643 --> 00:05:48.290
+At fifteen turns per second, that is
+one quarter turn, or ninety degrees.
+
+78
+00:05:48.340 --> 00:05:51.080
+The faster oscillation gives finer timing,
+
+79
+00:05:51.120 --> 00:05:54.515
+but it repeats every
+forty degrees of azimuth.
+
+80
+00:05:54.565 --> 00:05:58.280
+Use the coarse result to select
+the correct sector and a six
+
+81
+00:05:58.320 --> 00:06:02.362
+pair auxiliary reference to
+refine the direction within it.
+
+82
+00:06:02.412 --> 00:06:05.957
+A modern array can create
+the pattern electronically.
+
+83
+00:06:06.007 --> 00:06:10.931
+A combined VOR and tactical
+station is called a VORTAC.
+
+84
+00:06:12.615 --> 00:06:16.774
+Keep the exact TACAN burst
+numbers straight for the exam.
+
+85
+00:06:16.824 --> 00:06:19.678
+The coaxial cylinders spin at 900
+
+86
+00:06:19.718 --> 00:06:23.652
+revolutions per minute, or
+fifteen turns per second.
+
+87
+00:06:23.702 --> 00:06:27.430
+Whenever the 15 hertz
+cardioid peak points magnetic
+
+88
+00:06:27.470 --> 00:06:30.592
+north, the station transmits
+the Main Reference
+
+89
+00:06:30.632 --> 00:06:34.952
+Burst: twelve pulse pairs spaced
+thirty microseconds apart.
+
+90
+00:06:35.002 --> 00:06:40.400
+Every forty degrees of rotation, when a
+combined lobe points east, it sends an
+
+91
+00:06:40.440 --> 00:06:46.437
+Auxiliary Reference Burst: six pulse pairs
+spaced twenty four microseconds apart.
+
+92
+00:06:46.487 --> 00:06:50.280
+The airborne receiver first
+times from the main burst to the
+
+93
+00:06:50.320 --> 00:06:54.887
+15 hertz envelope peak to pick
+the right forty degree sector.
+
+94
+00:06:54.937 --> 00:07:01.137
+Then it times from the closest preceding
+auxiliary burst to the next 135
+
+95
+00:07:01.177 --> 00:07:06.207
+hertz peak, sharpening azimuth precision
+to plus or minus half a degree.
+
+96
+00:07:07.889 --> 00:07:13.492
+Why use 15 Hz and 135
+Hz together in TACAN?
+
+97
+00:07:13.542 --> 00:07:16.631
+Pause here and give a one sentence answer.
+
+98
+00:07:16.681 --> 00:07:21.980
+The coarse pattern selects a sector and
+the fine pattern improves precision.
+
+99
+00:07:22.030 --> 00:07:25.011
+Nine fine peaks in one rotation make the
+
+100
+00:07:25.051 --> 00:07:28.950
+fine phase alone ambiguous
+every 40 degrees.
+
+101
+00:07:30.632 --> 00:07:34.329
+Picture the aircraft entering
+from the bottom of the diagram.
+
+102
+00:07:34.379 --> 00:07:40.258
+Begin your exam sketch with a runway
+and extend its centreline at both ends.
+
+103
+00:07:40.308 --> 00:07:44.855
+Draw the localizer across the
+extension beyond the far end.
+
+104
+00:07:44.905 --> 00:07:49.154
+This array provides left and right
+guidance throughout the approach.
+
+105
+00:07:49.204 --> 00:07:51.384
+Draw the glide antennas beside the
+
+106
+00:07:51.424 --> 00:07:54.777
+expected touchdown zone
+near the approach end.
+
+107
+00:07:54.827 --> 00:07:58.249
+Their job is to define
+the desired descent path.
+
+108
+00:07:58.299 --> 00:08:02.799
+Together the two guidance axes
+make this a precision approach.
+
+109
+00:08:02.849 --> 00:08:06.613
+Add the traditional markers
+underneath the incoming track.
+
+110
+00:08:06.663 --> 00:08:12.172
+These point upward and indicate passage
+at known distances before the threshold.
+
+111
+00:08:12.222 --> 00:08:14.990
+Include nearby monitors
+that can shut faulty
+
+112
+00:08:15.030 --> 00:08:18.763
+guidance down, and show
+distance equipment if fitted.
+
+113
+00:08:18.813 --> 00:08:23.571
+The ground equipment positions are often
+worth as much attention as the names.
+
+114
+00:08:25.233 --> 00:08:29.235
+One tuning action selects
+two paired radio channels.
+
+115
+00:08:29.285 --> 00:08:31.962
+The localizer operates
+in the lower part of
+
+116
+00:08:32.002 --> 00:08:37.597
+the navigation band from
+108 to 112 megahertz.
+
+117
+00:08:37.647 --> 00:08:42.724
+Glide guidance uses a
+higher band from 328.6 to
+
+118
+00:08:42.764 --> 00:08:51.912
+335.4 megahertz, rounded
+to 329 to 335 on page 11.
+
+119
+00:08:51.962 --> 00:08:55.470
+Each channel carries two
+low frequency tones.
+
+120
+00:08:55.520 --> 00:09:01.316
+Memorise the position associated with each
+stronger tone, looking toward the runway.
+
+121
+00:09:01.366 --> 00:09:04.253
+Ninety hertz dominates to
+the left on the lateral
+
+122
+00:09:04.293 --> 00:09:08.166
+channel and above the desired
+path on the vertical channel.
+
+123
+00:09:08.216 --> 00:09:11.859
+A hundred and fifty dominates
+on the right or below.
+
+124
+00:09:11.909 --> 00:09:15.466
+For instance, stronger
+ninety on the localizer with
+
+125
+00:09:15.506 --> 00:09:20.017
+stronger one hundred and fifty
+on glide means left and low.
+
+126
+00:09:20.067 --> 00:09:21.957
+First report the position.
+
+127
+00:09:22.007 --> 00:09:26.334
+A correction toward the desired line
+would be in the opposite direction.
+
+128
+00:09:26.384 --> 00:09:31.909
+Balance on both axes describes the
+intended approach within its valid sector.
+
+129
+00:09:33.577 --> 00:09:37.648
+The array creates this balance
+by combining two fields.
+
+130
+00:09:37.698 --> 00:09:42.349
+The central pair transmits the
+carrier and both sets of sidebands.
+
+131
+00:09:42.399 --> 00:09:47.365
+Other pairs add sidebands alone with
+opposite signs for the two tones.
+
+132
+00:09:47.415 --> 00:09:50.584
+Moving sideways creates an
+extra propagation phase
+
+133
+00:09:50.624 --> 00:09:55.275
+proportional to element position
+and the sine of the lateral angle.
+
+134
+00:09:55.325 --> 00:09:59.175
+The symmetric carrier
+contribution involves a cosine.
+
+135
+00:09:59.225 --> 00:10:04.820
+The difference field involves a sine, so
+it reverses when the angle changes sign.
+
+136
+00:10:04.870 --> 00:10:09.652
+Near the axis the sine is
+approximately its argument in radians.
+
+137
+00:10:09.702 --> 00:10:11.615
+This makes the measured difference
+
+138
+00:10:11.655 --> 00:10:14.936
+approximately proportional
+to angular displacement.
+
+139
+00:10:14.986 --> 00:10:17.827
+Use the order printed
+in the deck, depth at
+
+140
+00:10:17.867 --> 00:10:21.031
+a hundred and fifty minus depth at ninety.
+
+141
+00:10:21.081 --> 00:10:29.249
+With depths of 0.24 versus 0.16,
+the result is positive 0.08.
+
+142
+00:10:29.299 --> 00:10:32.394
+On the localizer that
+means right of centre.
+
+143
+00:10:34.078 --> 00:10:38.525
+For glide guidance we need an
+angular comparison in elevation.
+
+144
+00:10:38.575 --> 00:10:44.551
+Simply standing a very long array beside a
+runway creates an obvious height problem.
+
+145
+00:10:44.601 --> 00:10:48.091
+Use a short vertical stack
+of two or three horizontal
+
+146
+00:10:48.131 --> 00:10:52.477
+half wavelength dipoles and a
+conducting plane beneath them.
+
+147
+00:10:52.527 --> 00:10:57.504
+A horizontal current above that plane
+has an equivalent image below it.
+
+148
+00:10:57.554 --> 00:11:01.427
+Notice that the lower arrows
+point in the opposite direction.
+
+149
+00:11:01.477 --> 00:11:04.478
+The real and image fields
+reproduce the effect
+
+150
+00:11:04.518 --> 00:11:07.843
+of a larger array in the
+region above ground.
+
+151
+00:11:07.893 --> 00:11:10.518
+Two physical dipoles can therefore act
+
+152
+00:11:10.558 --> 00:11:14.133
+like four elements and
+three can act like six.
+
+153
+00:11:14.183 --> 00:11:17.699
+In a short answer include
+both orientations.
+
+154
+00:11:17.749 --> 00:11:22.331
+The stack is vertical, while the
+elements themselves are horizontal.
+
+155
+00:11:22.381 --> 00:11:26.519
+This is the distinctive feature
+asked about in the landing question.
+
+156
+00:11:28.191 --> 00:11:31.820
+Look at the ratio of sines
+in the two element model.
+
+157
+00:11:31.870 --> 00:11:36.039
+Page 30 calls ground level,
+gamma equal to zero, the
+
+158
+00:11:36.079 --> 00:11:40.022
+first zero, yet both component
+fields vanish there so
+
+159
+00:11:40.062 --> 00:11:44.545
+the displayed ratio is zero
+over zero and cannot guide.
+
+160
+00:11:44.595 --> 00:11:49.635
+Instead, choose the first nonzero
+elevation where the numerator phase
+
+161
+00:11:49.675 --> 00:11:55.179
+reaches pi, giving upper height lambda
+divided by twice sine of gamma.
+
+162
+00:11:55.229 --> 00:11:59.749
+Try a three degree
+descent at 330 megahertz.
+
+163
+00:11:59.799 --> 00:12:04.273
+Wavelength is 0.909
+metres, and dividing by
+
+164
+00:12:04.313 --> 00:12:09.178
+twice sine of three degrees
+yields 8.69 metres.
+
+165
+00:12:09.228 --> 00:12:11.779
+Because the sine is periodic, steeper
+
+166
+00:12:11.819 --> 00:12:16.161
+elevations create false glide
+paths with zero difference.
+
+167
+00:12:16.211 --> 00:12:19.773
+Aircraft therefore intercept
+the true glide path from
+
+168
+00:12:19.813 --> 00:12:24.173
+below so they capture the lowest
+valid guidance beam first.
+
+169
+00:12:25.855 --> 00:12:28.539
+The three marker transmitters all use the
+
+170
+00:12:28.579 --> 00:12:32.184
+same carrier frequency of
+seventy five megahertz.
+
+171
+00:12:32.234 --> 00:12:35.035
+Each sends a fan of energy upwards.
+
+172
+00:12:35.085 --> 00:12:38.016
+As the aircraft crosses
+a fan, the receiver
+
+173
+00:12:38.056 --> 00:12:41.585
+identifies a passage
+point by tone and rhythm.
+
+174
+00:12:41.635 --> 00:12:46.553
+The outer marker lies four to seven
+nautical miles before the threshold.
+
+175
+00:12:46.603 --> 00:12:51.732
+Low four hundred hertz dashes
+accompany a blue or purple indication.
+
+176
+00:12:51.782 --> 00:12:57.572
+The middle marker is much closer, three to
+four thousand feet before the threshold.
+
+177
+00:12:57.622 --> 00:12:59.963
+It alternates long and short marks at
+
+178
+00:13:00.003 --> 00:13:03.119
+thirteen hundred hertz
+with an amber light.
+
+179
+00:13:03.169 --> 00:13:06.712
+The inner marker uses short
+dots at three thousand hertz
+
+180
+00:13:06.752 --> 00:13:11.005
+and a white light about a thousand
+feet before the threshold.
+
+181
+00:13:11.055 --> 00:13:14.296
+Those quoted distances
+run along the ground.
+
+182
+00:13:14.346 --> 00:13:19.384
+Some installations omit markers, as
+the last slide of the deck notes.
+
+183
+00:13:21.066 --> 00:13:24.899
+Treat these numbers as the
+category examples in the lecture.
+
+184
+00:13:24.949 --> 00:13:28.697
+Decision height is where missing
+visual references force a
+
+185
+00:13:28.737 --> 00:13:33.985
+go-around, while runway visual range
+describes visibility along the runway.
+
+186
+00:13:34.035 --> 00:13:39.224
+Category one requires decision
+height above 200 feet and visibility
+
+187
+00:13:39.264 --> 00:13:47.561
+above 2600 feet, or RVR above 1800
+feet with suitable runway lighting.
+
+188
+00:13:47.611 --> 00:13:51.357
+Category two lowers those
+thresholds to decision height
+
+189
+00:13:51.397 --> 00:13:56.796
+above 100 feet and RVR
+above 1200 feet, where the
+
+190
+00:13:56.836 --> 00:14:01.316
+lecture introduces redundant
+guidance and automatic landing.
+
+191
+00:14:01.366 --> 00:14:07.871
+Category three A uses below 100
+feet and 700 feet RVR, three B
+
+192
+00:14:07.911 --> 00:14:15.844
+drops below 50 feet and above 150 feet
+RVR, and three C has zero limits.
+
+193
+00:14:15.894 --> 00:14:19.138
+Aircraft and crew must also be certified.
+
+194
+00:14:20.810 --> 00:14:23.543
+Finish ILS by memorising the practical
+
+195
+00:14:23.583 --> 00:14:26.983
+specifications and
+airborne equipment rules.
+
+196
+00:14:27.033 --> 00:14:33.338
+Page 2 gives the course VFR baseline
+as cloud ceiling above 1000 feet and
+
+197
+00:14:33.378 --> 00:14:39.625
+horizontal visibility above three nautical
+miles; worse weather requires IFR.
+
+198
+00:14:39.675 --> 00:14:43.077
+ILS provides forty paired channels.
+
+199
+00:14:43.127 --> 00:14:47.962
+The localizer radiates 200
+watts for roughly 25 nautical
+
+200
+00:14:48.002 --> 00:14:53.761
+miles of coverage and sends a
+1020 hertz AM Morse identifier.
+
+201
+00:14:53.811 --> 00:14:56.582
+The glide slope radiates 50 watts at a
+
+202
+00:14:56.622 --> 00:15:00.468
+nominal descent angle between
+two and four degrees.
+
+203
+00:15:00.518 --> 00:15:05.665
+Finally, contrast airborne
+equipment on page 5 and page 6.
+
+204
+00:15:05.715 --> 00:15:11.525
+Category one requires an ILS receiver
+and a marker beacon receiver.
+
+205
+00:15:11.575 --> 00:15:17.252
+Category two requires a dual ILS receiver,
+a radio altimeter or inner-marker
+
+206
+00:15:17.292 --> 00:15:23.213
+receiver to measure decision height,
+plus missed-approach attitude guidance.
+
+207
+00:15:24.881 --> 00:15:28.677
+What is unusual about the glide
+array in the course model?
+
+208
+00:15:28.727 --> 00:15:31.785
+Pause here and give a one sentence answer.
+
+209
+00:15:31.835 --> 00:15:34.853
+Horizontal dipoles are
+stacked vertically above a
+
+210
+00:15:34.893 --> 00:15:38.614
+conducting plane that creates
+opposite-current images.
+
+211
+00:15:38.664 --> 00:15:41.750
+The effective array can
+have twice as many elements
+
+212
+00:15:41.790 --> 00:15:45.205
+without requiring a taller
+mast beside the runway.
+
+213
+00:15:46.897 --> 00:15:51.555
+Why can the pilot tune a single
+frequency for both guidance axes?
+
+214
+00:15:51.605 --> 00:15:54.733
+Pause here and give a one sentence answer.
+
+215
+00:15:54.783 --> 00:15:58.434
+Each localizer channel is
+paired with a glide channel.
+
+216
+00:15:58.484 --> 00:16:01.242
+Pairing selects the
+second receiver frequency
+
+217
+00:16:01.282 --> 00:16:05.796
+automatically even though the two
+transmitters use different bands.
+
+218
+00:16:07.466 --> 00:16:11.910
+The notes limit older hyperbolic
+systems to recognition level.
+
+219
+00:16:11.960 --> 00:16:16.478
+Compare arrival times from two
+synchronised stations after removing
+
+220
+00:16:16.518 --> 00:16:20.629
+scheduled offsets: a twenty
+microsecond difference equals six
+
+221
+00:16:20.669 --> 00:16:26.258
+kilometres of range difference, placing
+the receiver on one hyperbola branch.
+
+222
+00:16:26.308 --> 00:16:30.107
+A third station gives a
+second curve to fix position.
+
+223
+00:16:30.157 --> 00:16:34.493
+Deck 61 names Decca, Omega and Loran-C.
+
+224
+00:16:34.543 --> 00:16:41.109
+Omega operated from 1971 to 1997
+using eight global stations
+
+225
+00:16:41.149 --> 00:16:45.655
+transmitting time and frequency
+multiplexed continuous VLF waves
+
+226
+00:16:45.695 --> 00:16:49.561
+across four common frequencies
+between ten and fourteen
+
+227
+00:16:49.601 --> 00:16:55.492
+kilohertz; as a supplementary note,
+receivers compared phases across stations.
+
+228
+00:16:55.542 --> 00:17:02.105
+Loran-C used non-overlapping 90 to 110
+kilohertz ground-wave pulse groups beyond
+
+229
+00:17:02.145 --> 00:17:08.118
+a thousand nautical miles, adding phase
+measurement on page 8 for extra precision.
+
+230
+00:17:09.802 --> 00:17:13.749
+The microwave landing system
+was adopted by ICAO in
+
+231
+00:17:13.789 --> 00:17:19.308
+1985 using scanning planar
+arrays near five gigahertz.
+
+232
+00:17:19.358 --> 00:17:23.030
+Forward and back azimuth
+arrays together with elevation
+
+233
+00:17:23.070 --> 00:17:26.675
+arrays sweep narrow beams
+across a wide sector, paired
+
+234
+00:17:26.715 --> 00:17:31.115
+with precision DME accurate to
+better than a hundred feet.
+
+235
+00:17:31.165 --> 00:17:35.976
+That combination supports curved
+approaches and missed-approach guidance.
+
+236
+00:17:36.026 --> 00:17:40.151
+The notes explain its limited
+uptake through cost and timing, as
+
+237
+00:17:40.191 --> 00:17:44.772
+differential satellite navigation
+arrived as a strong competitor.
+
+238
+00:17:44.822 --> 00:17:50.468
+To wrap up, compare three measurements:
+DME times a round trip, ILS
+
+239
+00:17:50.508 --> 00:17:57.346
+compares modulation depths, and hyperbolic
+aids compare arrival-time differences.

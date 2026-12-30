@@ -1,0 +1,252 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.613
+Una barra comprimida y
+esbelta puede fallar por
+
+2
+00:00:03.653 --> 00:00:08.066
+inestabilidad con tensiones muy
+por debajo del límite elástico.
+
+3
+00:00:08.116 --> 00:00:10.434
+Por eso los trabajos uno y dos piden
+
+4
+00:00:10.474 --> 00:00:13.640
+revisar el pandeo de
+cada barra comprimida.
+
+5
+00:00:15.322 --> 00:00:19.067
+En la configuración desviada
+el momento es menos P por
+
+6
+00:00:19.107 --> 00:00:22.714
+v, y la ecuación de la
+elástica se convierte en una
+
+7
+00:00:22.754 --> 00:00:27.508
+ecuación armónica con mu al
+cuadrado igual a P partido por E I.
+
+8
+00:00:27.558 --> 00:00:30.269
+La solución es una combinación de seno y
+
+9
+00:00:30.309 --> 00:00:34.098
+coseno, y la condición en
+la base anula el coseno.
+
+10
+00:00:34.148 --> 00:00:39.259
+La condición en el extremo exige
+que B por el seno de mu l sea cero;
+
+11
+00:00:39.299 --> 00:00:44.654
+para una solución no trivial, mu l
+tiene que ser un múltiplo de pi.
+
+12
+00:00:44.704 --> 00:00:48.572
+De ahí la carga crítica, n
+al cuadrado pi al cuadrado
+
+13
+00:00:48.612 --> 00:00:52.410
+E I partido por l al cuadrado;
+manda el primer modo,
+
+14
+00:00:52.450 --> 00:00:56.708
+y como B queda indeterminado,
+el equilibrio es neutro.
+
+15
+00:00:58.392 --> 00:01:02.996
+A la izquierda, los tres primeros
+modos de la columna biarticulada.
+
+16
+00:01:03.046 --> 00:01:08.620
+Solo importa el primero: en cuanto se
+supera, la columna ya es inestable.
+
+17
+00:01:08.670 --> 00:01:12.950
+La columna pandea alrededor
+de su eje débil, así que la
+
+18
+00:01:12.990 --> 00:01:17.269
+inercia es el menor momento
+principal, que coincide con
+
+19
+00:01:17.309 --> 00:01:23.079
+el mínimo de I x x e I y y solo
+si esos ejes son principales.
+
+20
+00:01:23.129 --> 00:01:26.451
+Dividiendo por el área, la
+tensión crítica es pi al
+
+21
+00:01:26.491 --> 00:01:30.012
+cuadrado E partido por la
+esbeltez al cuadrado, con la
+
+22
+00:01:30.052 --> 00:01:33.638
+esbeltez igual a la longitud
+efectiva entre el radio de
+
+23
+00:01:33.678 --> 00:01:38.841
+giro; a la derecha ves cómo cambia la
+longitud efectiva con los extremos.
+
+24
+00:01:38.891 --> 00:01:43.029
+En una celosía cada barra es
+biarticulada, así que la longitud
+
+25
+00:01:43.069 --> 00:01:48.676
+efectiva es la longitud de la barra, que
+es la fórmula que piden los trabajos.
+
+26
+00:01:50.360 --> 00:01:55.894
+Calculamos primero la
+inercia, 4637 milímetros a
+
+27
+00:01:55.934 --> 00:02:00.702
+la cuarta, y el área, 113.1
+milímetros cuadrados.
+
+28
+00:02:00.752 --> 00:02:07.415
+El radio de giro es 6.40
+milímetros y la esbeltez, 234.
+
+29
+00:02:07.465 --> 00:02:13.390
+La carga crítica de Euler sale
+1424 newtons, y la tensión
+
+30
+00:02:13.430 --> 00:02:18.954
+crítica 12.6 megapascales, muy
+por debajo del límite elástico.
+
+31
+00:02:19.004 --> 00:02:25.156
+La esbeltez de transición para un
+límite elástico de 270 megapascales es
+
+32
+00:02:25.196 --> 00:02:32.094
+50.6: estamos muy por encima, así que
+manda el pandeo y no la plastificación.
+
+33
+00:02:33.758 --> 00:02:37.131
+El procedimiento: para
+cada barra comprimida
+
+34
+00:02:37.171 --> 00:02:42.176
+calculamos su tensión crítica
+con sus propios E, I, A y l.
+
+35
+00:02:42.226 --> 00:02:45.659
+El factor de seguridad es
+la crítica entre el valor
+
+36
+00:02:45.699 --> 00:02:49.268
+absoluto de la tensión; si
+es menor que uno, la barra
+
+37
+00:02:49.308 --> 00:02:54.289
+pandea y la solución lineal solo es
+una predicción antes del pandeo.
+
+38
+00:02:54.339 --> 00:02:57.571
+En diseño se pide un
+margen, por ejemplo uno
+
+39
+00:02:57.611 --> 00:03:01.605
+coma cinco, por imperfecciones
+y excentricidades.
+
+40
+00:03:01.655 --> 00:03:04.961
+Para mejorar, se aumenta
+la inercia por unidad de
+
+41
+00:03:05.001 --> 00:03:08.628
+área, con un tubo más
+ancho y de pared más fina.
+
+42
+00:03:08.678 --> 00:03:11.700
+O se arriostra la barra
+a media longitud, lo que
+
+43
+00:03:11.740 --> 00:03:15.081
+multiplica la tensión crítica
+por cuatro, siempre que
+
+44
+00:03:15.121 --> 00:03:19.426
+el arriostramiento impida de
+verdad el desplazamiento lateral.
+
+45
+00:03:21.104 --> 00:03:23.471
+Preguntas típicas sobre pandeo.
+
+46
+00:03:23.521 --> 00:03:25.971
+La deducción completa desde la elástica,
+
+47
+00:03:26.011 --> 00:03:29.099
+con la interpretación
+del equilibrio neutro.
+
+48
+00:03:29.149 --> 00:03:34.581
+Por qué se usa la inercia mínima y por
+qué las barras traccionadas no pandean.
+
+49
+00:03:34.631 --> 00:03:38.835
+Por qué un factor de seguridad
+de uno no basta en diseño.
+
+50
+00:03:38.885 --> 00:03:42.378
+Y, sobre todo, qué propuesta
+concreta harías para
+
+51
+00:03:42.418 --> 00:03:46.373
+la barra más crítica de tu
+trabajo, y por qué esa.

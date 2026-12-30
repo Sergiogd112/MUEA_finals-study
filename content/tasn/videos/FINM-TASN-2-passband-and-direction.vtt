@@ -1,0 +1,936 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.108
+Imagine watching a propeller while
+turning at exactly its speed.
+
+2
+00:00:05.158 --> 00:00:10.726
+The blades seem stationary, and a slight
+change in speed becomes easy to see.
+
+3
+00:00:10.776 --> 00:00:15.769
+The complex envelope makes the same
+change of reference for a radio signal.
+
+4
+00:00:15.819 --> 00:00:18.508
+Start at the top with a real voltage.
+
+5
+00:00:18.558 --> 00:00:21.068
+Its spectrum contains mirrored information
+
+6
+00:00:21.108 --> 00:00:24.432
+around positive and negative
+carrier frequencies.
+
+7
+00:00:24.482 --> 00:00:27.991
+The Hilbert transform shifts
+positive frequencies back a
+
+8
+00:00:28.031 --> 00:00:32.247
+quarter turn and negative
+frequencies forward a quarter turn.
+
+9
+00:00:32.297 --> 00:00:37.699
+Multiply the transformed waveform by the
+imaginary unit and add the original.
+
+10
+00:00:37.749 --> 00:00:42.023
+The negative copy cancels, while
+the positive copy doubles.
+
+11
+00:00:42.073 --> 00:00:45.751
+That middle spectrum represents
+the analytic signal.
+
+12
+00:00:45.801 --> 00:00:48.467
+Finally multiply by a complex exponential
+
+13
+00:00:48.507 --> 00:00:51.761
+rotating backwards at
+the carrier frequency.
+
+14
+00:00:51.811 --> 00:00:55.337
+The surviving band moves
+to zero, leaving a slower
+
+15
+00:00:55.377 --> 00:01:00.150
+complex signal that retains both
+amplitude and relative phase.
+
+16
+00:01:01.826 --> 00:01:06.052
+Test every sign using a cosine
+with positive frequency.
+
+17
+00:01:06.102 --> 00:01:12.456
+Its Hilbert transform is a sine, whereas
+transforming a sine gives negative cosine.
+
+18
+00:01:12.506 --> 00:01:18.513
+Add the imaginary sine to the real cosine
+and recognise the complex exponential.
+
+19
+00:01:18.563 --> 00:01:22.902
+At this stage the phasor still
+turns once per carrier cycle.
+
+20
+00:01:22.952 --> 00:01:28.964
+Multiply by the opposite exponential and
+the result is a stationary real amplitude.
+
+21
+00:01:29.014 --> 00:01:32.770
+Notice the apparent sign change
+in the frequency formula.
+
+22
+00:01:32.820 --> 00:01:36.026
+To find the new spectrum
+at zero, sample the old
+
+23
+00:01:36.066 --> 00:01:39.933
+analytic spectrum at the
+positive carrier frequency.
+
+24
+00:01:39.983 --> 00:01:44.079
+That explains the plus sign
+inside the frequency argument.
+
+25
+00:01:44.129 --> 00:01:46.995
+To return to the physical
+waveform, restore
+
+26
+00:01:47.035 --> 00:01:50.358
+the forward rotation
+and take the real part.
+
+27
+00:01:50.408 --> 00:01:54.494
+This final step creates the
+required mirror automatically.
+
+28
+00:01:56.170 --> 00:02:01.139
+Consider a signal specified directly
+as a sum of cosine and sine.
+
+29
+00:02:01.189 --> 00:02:04.567
+First write the reconstruction
+identity on your paper.
+
+30
+00:02:04.617 --> 00:02:08.450
+The imaginary component
+multiplies another imaginary unit
+
+31
+00:02:08.490 --> 00:02:12.917
+during rotation, which gives
+the minus sign before the sine.
+
+32
+00:02:12.967 --> 00:02:18.652
+Now suppose our voltage contains three
+times cosine plus four times sine.
+
+33
+00:02:18.702 --> 00:02:21.291
+Read off three for the in phase component
+
+34
+00:02:21.331 --> 00:02:24.694
+and negative four for the
+quadrature component.
+
+35
+00:02:24.744 --> 00:02:27.885
+Draw the point below the horizontal axis.
+
+36
+00:02:27.935 --> 00:02:32.253
+Its distance from the origin
+is five volts by Pythagoras.
+
+37
+00:02:32.303 --> 00:02:35.935
+Its angle is roughly minus
+fifty three degrees.
+
+38
+00:02:35.985 --> 00:02:41.389
+A positive angle would put the point
+above the axis and reverse the sine term.
+
+39
+00:02:41.439 --> 00:02:44.083
+Substituting your answer
+back into the real
+
+40
+00:02:44.123 --> 00:02:47.096
+waveform catches that mistake immediately.
+
+41
+00:02:48.778 --> 00:02:53.244
+The analytic signal and the complex
+envelope have identical length.
+
+42
+00:02:53.294 --> 00:02:56.476
+Their angles differ by
+the carrier rotation.
+
+43
+00:02:56.526 --> 00:03:02.201
+Instantaneous frequency means turns per
+second of the full analytic phasor.
+
+44
+00:03:02.251 --> 00:03:06.948
+Differentiate its phase in
+radians, then divide by two pi.
+
+45
+00:03:06.998 --> 00:03:09.583
+If you start from relative phase instead,
+
+46
+00:03:09.623 --> 00:03:12.726
+remember to add back
+the carrier frequency.
+
+47
+00:03:12.776 --> 00:03:17.484
+Take a relative phase increasing
+at forty pi radians per second.
+
+48
+00:03:17.534 --> 00:03:22.082
+That adds twenty hertz to the
+carrier, regardless of amplitude.
+
+49
+00:03:22.132 --> 00:03:25.146
+A fixed phase offset would add nothing.
+
+50
+00:03:25.196 --> 00:03:30.296
+Beware of a numerical angle jumping
+from positive pi to negative pi.
+
+51
+00:03:30.346 --> 00:03:32.668
+A continuous rotation can cross that
+
+52
+00:03:32.708 --> 00:03:36.075
+boundary without any
+physical frequency spike.
+
+53
+00:03:36.125 --> 00:03:38.280
+Unwrap the angle first and avoid
+
+54
+00:03:38.320 --> 00:03:41.758
+differentiating at a
+point of zero magnitude.
+
+55
+00:03:43.432 --> 00:03:47.902
+Look at the slow orange outline
+around the rapid blue carrier.
+
+56
+00:03:47.952 --> 00:03:50.655
+In conventional amplitude modulation the
+
+57
+00:03:50.695 --> 00:03:54.610
+normalised message varies
+between minus one and one.
+
+58
+00:03:54.660 --> 00:03:57.920
+A constant offset keeps
+the multiplying factor
+
+59
+00:03:57.960 --> 00:04:02.327
+nonnegative when modulation
+depth stays at or below one.
+
+60
+00:04:02.377 --> 00:04:04.944
+This lets a simple
+envelope detector follow
+
+61
+00:04:04.984 --> 00:04:08.243
+the message after removing
+the steady component.
+
+62
+00:04:08.293 --> 00:04:11.493
+For full excursions the
+two extremes equal the
+
+63
+00:04:11.533 --> 00:04:15.546
+carrier amplitude times one
+plus or minus the index.
+
+64
+00:04:15.596 --> 00:04:18.907
+Take six volts and an index of one half.
+
+65
+00:04:18.957 --> 00:04:22.641
+The envelope moves between
+three and nine volts.
+
+66
+00:04:22.691 --> 00:04:27.620
+Reverse the calculation by taking the
+difference of the extremes over their sum.
+
+67
+00:04:27.670 --> 00:04:31.113
+Six divided by twelve recovers one half.
+
+68
+00:04:31.163 --> 00:04:34.391
+If the multiplier changes
+sign, the detector folds
+
+69
+00:04:34.431 --> 00:04:38.636
+those excursions upward and
+distorts the recovered message.
+
+70
+00:04:40.314 --> 00:04:44.842
+Expand the product of a message
+cosine and a carrier cosine.
+
+71
+00:04:44.892 --> 00:04:47.533
+The product identity puts half the product
+
+72
+00:04:47.573 --> 00:04:51.497
+amplitude at each of the sum
+and difference frequencies.
+
+73
+00:04:51.547 --> 00:04:55.056
+A baseband limited to a
+width of W hertz therefore
+
+74
+00:04:55.096 --> 00:04:59.278
+occupies twice that width
+around the positive carrier.
+
+75
+00:04:59.328 --> 00:05:03.799
+Try a hundred kilohertz carrier
+with a two kilohertz tone.
+
+76
+00:05:03.849 --> 00:05:08.559
+The side frequencies are ninety eight
+and a hundred and two kilohertz.
+
+77
+00:05:08.609 --> 00:05:13.933
+In conventional amplitude modulation there
+is also a carrier line in the middle.
+
+78
+00:05:13.983 --> 00:05:18.601
+Now remove the constant term
+for suppressed carrier DSB.
+
+79
+00:05:18.651 --> 00:05:23.476
+The carrier line disappears, leaving
+both sidebands, while a negative
+
+80
+00:05:23.516 --> 00:05:28.661
+message reverses carrier phase so
+envelope magnitude loses its sign.
+
+81
+00:05:28.711 --> 00:05:31.883
+As a supplementary note
+beyond the slides, coherent
+
+82
+00:05:31.923 --> 00:05:35.675
+detection with a carrier
+reference recovers that sign.
+
+83
+00:05:37.361 --> 00:05:39.938
+The height of the blue oscillations stays
+
+84
+00:05:39.978 --> 00:05:43.073
+fixed even where the
+cycles crowd together.
+
+85
+00:05:43.123 --> 00:05:47.375
+In phase modulation the message
+sets a relative angle, whereas
+
+86
+00:05:47.415 --> 00:05:51.667
+in frequency modulation its
+integral enters the phase and peak
+
+87
+00:05:51.707 --> 00:05:56.419
+deviation divided by tone frequency
+gives the modulation index.
+
+88
+00:05:56.469 --> 00:06:04.309
+The VOR example uses 480 hertz deviation
+for a thirty hertz tone, giving sixteen.
+
+89
+00:06:04.359 --> 00:06:07.403
+Angular modulation has
+theoretically infinite
+
+90
+00:06:07.443 --> 00:06:11.288
+bandwidth, truncated in
+practice via Carson's rule.
+
+91
+00:06:11.338 --> 00:06:15.506
+Notes one emphasises the key
+trade-off: angular modulation
+
+92
+00:06:15.546 --> 00:06:19.788
+spends much more bandwidth than
+AM or baseband in exchange
+
+93
+00:06:19.828 --> 00:06:24.314
+for far better signal-to-noise
+and interference immunity.
+
+94
+00:06:24.364 --> 00:06:29.063
+Adding the standard outside-course
+formula for Carson's rule, twice the
+
+95
+00:06:29.103 --> 00:06:35.728
+sum of peak deviation plus message
+bandwidth gives roughly 1020 hertz here.
+
+96
+00:06:37.398 --> 00:06:42.486
+A digital constellation collects the
+possible tips of the complex envelope.
+
+97
+00:06:42.536 --> 00:06:48.162
+Two possible radii at each of eight
+angles give sixteen distinct points.
+
+98
+00:06:48.212 --> 00:06:52.174
+Four independent binary
+choices select one symbol.
+
+99
+00:06:52.224 --> 00:06:58.530
+Noise along a radius perturbs amplitude,
+while angular displacement changes phase.
+
+100
+00:06:58.580 --> 00:07:02.643
+A different counting problem appears
+when filtering that waveform.
+
+101
+00:07:02.693 --> 00:07:07.761
+The ordinary transfer function
+multiplies the analytic input directly.
+
+102
+00:07:07.811 --> 00:07:11.210
+If you replace the filter
+by its own doubled analytic
+
+103
+00:07:11.250 --> 00:07:15.428
+representation, you have
+introduced an extra factor of two.
+
+104
+00:07:15.478 --> 00:07:20.549
+Divide the product by two, then
+translate both spectra to baseband.
+
+105
+00:07:20.599 --> 00:07:25.695
+In time this becomes half the convolution
+of the two complex envelopes.
+
+106
+00:07:25.745 --> 00:07:29.940
+Check the definition used for the
+filter before applying that half.
+
+107
+00:07:31.620 --> 00:07:37.761
+What remains constant during ideal binary
+phase modulation of a GPS component?
+
+108
+00:07:37.811 --> 00:07:40.794
+Pause here and give a one sentence answer.
+
+109
+00:07:40.844 --> 00:07:42.925
+The envelope magnitude.
+
+110
+00:07:42.975 --> 00:07:48.028
+A half-turn moves the complex point
+to its opposite at the same radius.
+
+111
+00:07:48.078 --> 00:07:50.509
+Its real part can change sign.
+
+112
+00:07:52.187 --> 00:07:58.150
+How does a constant message segment
+affect PM and FM away from transitions?
+
+113
+00:07:58.200 --> 00:08:01.272
+Pause here and give a one sentence answer.
+
+114
+00:08:01.322 --> 00:08:03.884
+PM holds a phase offset.
+
+115
+00:08:03.934 --> 00:08:06.711
+FM holds a frequency offset.
+
+116
+00:08:06.761 --> 00:08:09.488
+Frequency involves a phase derivative.
+
+117
+00:08:09.538 --> 00:08:15.971
+A fixed phase adds no frequency, while a
+fixed frequency offset accumulates phase.
+
+118
+00:08:17.657 --> 00:08:21.351
+An antenna converts field
+strength into terminal voltage
+
+119
+00:08:21.391 --> 00:08:25.218
+through its effective length,
+scaling with the square root
+
+120
+00:08:25.258 --> 00:08:28.685
+of directivity times antenna
+resistance R ant, which
+
+121
+00:08:28.725 --> 00:08:33.542
+approximates radiation resistance
+when ohmic losses are negligible.
+
+122
+00:08:33.592 --> 00:08:36.780
+The simplest direction finder
+turns a narrow beam and
+
+123
+00:08:36.820 --> 00:08:40.337
+times the strongest response
+from a known reference.
+
+124
+00:08:40.387 --> 00:08:42.951
+Secondary lobes create other peaks, so
+
+125
+00:08:42.991 --> 00:08:45.829
+compare against an omnidirectional control
+
+126
+00:08:45.869 --> 00:08:49.714
+antenna encountering the
+exact same incident field.
+
+127
+00:08:49.764 --> 00:08:54.104
+A faster approach points two
+matched beams slightly apart.
+
+128
+00:08:54.154 --> 00:08:57.314
+Equal outputs indicate
+their symmetry axis.
+
+129
+00:08:57.364 --> 00:09:01.010
+For Gaussian power patterns,
+taking logarithms of the
+
+130
+00:09:01.050 --> 00:09:06.200
+detected voltages turns squared
+angular offsets into quadratic terms.
+
+131
+00:09:06.250 --> 00:09:08.965
+Subtracting the logs cancels common field
+
+132
+00:09:09.005 --> 00:09:12.782
+strength and leaves a result
+linear in angle error.
+
+133
+00:09:14.468 --> 00:09:17.510
+Place two receivers a
+distance d apart with
+
+134
+00:09:17.550 --> 00:09:20.911
+the phase origin at the baseline midpoint.
+
+135
+00:09:20.961 --> 00:09:24.594
+A tilted plane wave reaches
+the two antennas with
+
+136
+00:09:24.634 --> 00:09:28.656
+opposite phases plus and
+minus half k d sine phi.
+
+137
+00:09:28.706 --> 00:09:32.881
+After limiting and phase
+detection, subtracting channel
+
+138
+00:09:32.921 --> 00:09:37.869
+two from channel one yields
+delta psi equal to k d sine phi.
+
+139
+00:09:37.919 --> 00:09:42.133
+At half wavelength spacing, a
+measured quarter turn gives sine
+
+140
+00:09:42.173 --> 00:09:47.051
+of phi equal to one half, or thirty
+degrees in the forward sector.
+
+141
+00:09:47.101 --> 00:09:51.735
+Longer spacing admits multiple
+solutions modulo two pi.
+
+142
+00:09:51.785 --> 00:09:56.203
+A pulse provides another option:
+detect the two leading edges
+
+143
+00:09:56.243 --> 00:10:01.051
+and time their one-way arrival
+difference, d sine phi over c.
+
+144
+00:10:01.101 --> 00:10:06.238
+A delay larger than the baseline travel
+time would be physically impossible.
+
+145
+00:10:07.918 --> 00:10:10.534
+Why does every interferometer channel pass
+
+146
+00:10:10.574 --> 00:10:13.896
+through a hard limiter
+before phase comparison?
+
+147
+00:10:13.946 --> 00:10:16.706
+Because unequal fading
+between the two receivers
+
+148
+00:10:16.746 --> 00:10:19.838
+would otherwise distort
+the measured direction.
+
+149
+00:10:19.888 --> 00:10:24.572
+Notes one shows how a hard limiter
+is built in two simple blocks.
+
+150
+00:10:24.622 --> 00:10:28.532
+First, a nonlinear comparator
+outputs plus A whenever
+
+151
+00:10:28.572 --> 00:10:33.245
+the input is positive and minus
+A whenever it is negative.
+
+152
+00:10:33.295 --> 00:10:37.093
+That turns a fading sinusoid
+into a constant-amplitude
+
+153
+00:10:37.133 --> 00:10:41.606
+square wave whose zero crossings
+preserve the exact phase.
+
+154
+00:10:41.656 --> 00:10:46.026
+In frequency, an ideal square
+wave contains only odd
+
+155
+00:10:46.066 --> 00:10:51.335
+harmonics at f zero, three f
+zero, five f zero and higher.
+
+156
+00:10:51.385 --> 00:10:54.663
+Passing it through a
+bandpass filter tuned to the
+
+157
+00:10:54.703 --> 00:10:58.047
+fundamental removes all
+upper harmonics, leaving a
+
+158
+00:10:58.087 --> 00:11:02.634
+clean constant-envelope sinusoid
+ready for the phase detector.
+
+159
+00:11:04.320 --> 00:11:08.499
+Memorise two intermediate
+formulas from deck 57.
+
+160
+00:11:08.549 --> 00:11:12.648
+First, effective area equals
+effective length squared times
+
+161
+00:11:12.688 --> 00:11:16.856
+wave impedance eta over four
+times antenna resistance R ant,
+
+162
+00:11:16.896 --> 00:11:22.016
+which approximates radiation resistance
+when ohmic losses are small.
+
+163
+00:11:22.066 --> 00:11:28.632
+For 0.5 metres effective length,
+75 ohms and 120 pi ohms,
+
+164
+00:11:28.672 --> 00:11:37.785
+dividing 0.25 times 377 by 300
+gives 0.314 square metres.
+
+165
+00:11:37.835 --> 00:11:42.464
+Second, page 12 moves an antenna
+along a straight rail at
+
+166
+00:11:42.504 --> 00:11:47.829
+speed v, giving Doppler shift minus
+v over lambda times sine phi.
+
+167
+00:11:47.879 --> 00:11:50.535
+Because a rail eventually ends and must
+
+168
+00:11:50.575 --> 00:11:54.728
+reverse, practical systems
+switch to circular rotation.
+
+169
+00:11:56.408 --> 00:11:59.352
+For straight motion away
+from a source, each
+
+170
+00:11:59.392 --> 00:12:02.794
+wavelength of extra
+distance costs one cycle.
+
+171
+00:12:02.844 --> 00:12:07.626
+Divide recession speed by
+wavelength and attach a minus sign.
+
+172
+00:12:07.676 --> 00:12:10.734
+With circular motion the
+projection toward a fixed
+
+173
+00:12:10.774 --> 00:12:14.222
+source is a cosine whose
+phase depends on bearing.
+
+174
+00:12:14.272 --> 00:12:19.002
+Multiply that projection by the wave
+number to obtain relative phase.
+
+175
+00:12:19.052 --> 00:12:22.108
+Differentiate and divide by two pi.
+
+176
+00:12:22.158 --> 00:12:25.984
+The carrier now has a sinusoidal
+frequency deviation with
+
+177
+00:12:26.024 --> 00:12:30.376
+peak value equal to tangential
+speed divided by wavelength.
+
+178
+00:12:30.426 --> 00:12:33.860
+Frequency demodulation
+reveals the sinusoid.
+
+179
+00:12:33.910 --> 00:12:37.604
+Compare it with the drive
+reference to extract direction,
+
+180
+00:12:37.644 --> 00:12:42.120
+keeping both quadratures if a
+cosine alone leaves an ambiguity.
+
+181
+00:12:42.170 --> 00:12:44.618
+The final method forms several beams
+
+182
+00:12:44.658 --> 00:12:49.154
+simultaneously or switches
+rapidly among electronic weights.
+
+183
+00:12:49.204 --> 00:12:53.072
+That allows tracking without
+rotating the entire antenna.
+
+184
+00:12:54.754 --> 00:12:58.686
+What makes a long interferometer
+baseline ambiguous?
+
+185
+00:12:58.736 --> 00:13:01.752
+Pause here and give a one sentence answer.
+
+186
+00:13:01.802 --> 00:13:04.828
+Phase is observed modulo one turn.
+
+187
+00:13:04.878 --> 00:13:08.491
+Different projections may
+differ by whole wavelengths.
+
+188
+00:13:08.541 --> 00:13:12.021
+Additional information is
+needed to choose a branch.
+
+189
+00:13:13.683 --> 00:13:17.337
+What carries bearing when an
+antenna moves in a circle?
+
+190
+00:13:17.387 --> 00:13:20.458
+Pause here and give a one sentence answer.
+
+191
+00:13:20.508 --> 00:13:25.190
+The phase of the periodic Doppler
+variation relative to rotation.
+
+192
+00:13:25.240 --> 00:13:27.782
+The radial velocity oscillates.
+
+193
+00:13:27.832 --> 00:13:30.450
+Frequency demodulation reveals the shifted
+
+194
+00:13:30.490 --> 00:13:33.940
+sinusoid for comparison
+with the drive reference.

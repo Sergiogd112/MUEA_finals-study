@@ -1,0 +1,978 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.640
+The engines change speed
+throughout a flight.
+
+2
+00:00:03.690 --> 00:00:08.897
+The electrical equipment still expects
+alternating current at 400 Hz.
+
+3
+00:00:08.947 --> 00:00:11.823
+Before tracing the buses,
+identify the part of
+
+4
+00:00:11.863 --> 00:00:15.192
+the machine that reconciles
+those requirements.
+
+5
+00:00:15.242 --> 00:00:20.876
+Each engine has an integrated drive
+generator, usually called an IDG.
+
+6
+00:00:20.926 --> 00:00:24.156
+The engine accessory gearbox
+receives a speed that
+
+7
+00:00:24.196 --> 00:00:27.947
+varies with the high
+pressure spool, labelled N2.
+
+8
+00:00:27.997 --> 00:00:32.574
+Between that input and the generator
+is a constant speed drive.
+
+9
+00:00:32.624 --> 00:00:35.583
+It compensates for changing input speed.
+
+10
+00:00:35.633 --> 00:00:40.994
+The drive and generator together form
+the integrated unit shown on each side.
+
+11
+00:00:41.044 --> 00:00:48.458
+The course gives 12 000 rpm at the
+generator shaft and a frequency of 400 Hz.
+
+12
+00:00:48.508 --> 00:00:50.483
+Keep these units separate.
+
+13
+00:00:50.533 --> 00:00:54.327
+One describes revolutions per
+minute at a particular shaft,
+
+14
+00:00:54.367 --> 00:00:58.812
+the other describes electrical
+cycles per second at the output.
+
+15
+00:00:58.862 --> 00:01:05.320
+The distribution drawings label the
+alternating current supply as 115 V.
+
+16
+00:01:05.370 --> 00:01:09.070
+We will follow that supply
+through switches to the loads.
+
+17
+00:01:10.744 --> 00:01:13.734
+Imagine the generator
+symbol is still drawn on
+
+18
+00:01:13.774 --> 00:01:17.153
+the page but a gap appears
+in its output wire.
+
+19
+00:01:17.203 --> 00:01:23.985
+A generator line contactor, abbreviated
+GLC, is an electrically controlled switch.
+
+20
+00:01:24.035 --> 00:01:27.540
+The generator control unit
+supervises that path.
+
+21
+00:01:27.590 --> 00:01:31.484
+The overhead generator button
+acts through the control unit.
+
+22
+00:01:31.534 --> 00:01:35.764
+A guarded IDG button does
+something mechanically different.
+
+23
+00:01:35.814 --> 00:01:38.942
+In the case described in
+the deck, it separates the
+
+24
+00:01:38.982 --> 00:01:42.437
+integrated unit from the
+engine accessory gearbox.
+
+25
+00:01:42.487 --> 00:01:45.517
+If a question describes
+that physical separation,
+
+26
+00:01:45.557 --> 00:01:49.729
+cycling an electrical switch
+cannot reconnect the two pieces.
+
+27
+00:01:49.779 --> 00:01:54.464
+The reset requires the aircraft on
+the ground with the engine stopped.
+
+28
+00:01:54.514 --> 00:01:57.352
+Test both requirements independently.
+
+29
+00:01:57.402 --> 00:02:00.874
+An engine at idle on the
+stand is still turning.
+
+30
+00:02:00.924 --> 00:02:05.220
+An engine stopped in flight still
+leaves the aircraft airborne.
+
+31
+00:02:05.270 --> 00:02:08.336
+Neither situation meets both conditions.
+
+32
+00:02:08.386 --> 00:02:12.060
+The two main generator control
+units are interchangeable
+
+33
+00:02:12.100 --> 00:02:16.098
+units located on an electronics
+rack behind the radome.
+
+34
+00:02:16.148 --> 00:02:19.898
+They remain distinct from the
+drives mounted on the engines.
+
+35
+00:02:21.568 --> 00:02:25.122
+Trace a drop of hot oil
+in the integrated drive.
+
+36
+00:02:25.172 --> 00:02:27.729
+A scavenge pump recovers it and sends it
+
+37
+00:02:27.769 --> 00:02:30.910
+through filtration and
+the fuel oil cooler.
+
+38
+00:02:30.960 --> 00:02:33.232
+The cooler sits near the drive.
+
+39
+00:02:33.282 --> 00:02:38.719
+The rest of this oil system is self
+contained and uses about five litres.
+
+40
+00:02:38.769 --> 00:02:43.546
+After cooling, oil returns through
+a deaerator to a charge pump.
+
+41
+00:02:43.596 --> 00:02:46.319
+Pressure relief limits the charge side.
+
+42
+00:02:46.369 --> 00:02:49.430
+The level is inspected
+through a sight glass.
+
+43
+00:02:49.480 --> 00:02:53.597
+The stated limit of 40
+psi applies to filling.
+
+44
+00:02:53.647 --> 00:02:56.127
+It would be a mistake to treat that as a
+
+45
+00:02:56.167 --> 00:03:00.108
+hydraulic reservoir warning
+or a generator voltage limit.
+
+46
+00:03:00.158 --> 00:03:02.712
+Compare the auxiliary power unit.
+
+47
+00:03:02.762 --> 00:03:05.921
+Its generator is driven
+directly from the accessory
+
+48
+00:03:05.961 --> 00:03:12.081
+gearbox at 24 000 rpm and shares
+the accessory oil circuit.
+
+49
+00:03:12.131 --> 00:03:16.264
+A temperature sensor reports
+to the electronic control box.
+
+50
+00:03:16.314 --> 00:03:19.423
+Excess temperature can lead
+that controller to stop
+
+51
+00:03:19.463 --> 00:03:23.085
+the auxiliary unit, which
+also removes its generator.
+
+52
+00:03:23.135 --> 00:03:27.954
+The two generator types have different
+cooling arrangements and shaft speeds.
+
+53
+00:03:29.644 --> 00:03:31.241
+Copy this sketch.
+
+54
+00:03:31.291 --> 00:03:35.560
+Put generator one on the left
+and generator two on the right.
+
+55
+00:03:35.610 --> 00:03:40.925
+Each coloured vertical line represents
+a closed generator line contactor.
+
+56
+00:03:40.975 --> 00:03:46.179
+At the bottom put the corresponding
+main bus, called a barra in Spanish.
+
+57
+00:03:46.229 --> 00:03:49.663
+A bus distributes power to multiple users.
+
+58
+00:03:49.713 --> 00:03:52.498
+Across the middle draw two switches.
+
+59
+00:03:52.548 --> 00:03:57.978
+These are bus tie contactors,
+abbreviated BTC on the screen.
+
+60
+00:03:58.028 --> 00:04:03.175
+The centre section between them can
+receive an auxiliary or external source.
+
+61
+00:04:03.225 --> 00:04:07.290
+In the normal two generator
+case both switches are open.
+
+62
+00:04:07.340 --> 00:04:09.853
+Follow the line from either generator.
+
+63
+00:04:09.903 --> 00:04:12.826
+It stops before reaching
+the other network.
+
+64
+00:04:12.876 --> 00:04:16.976
+This is the most important
+constraint in the AC diagram.
+
+65
+00:04:17.026 --> 00:04:20.728
+The two main generators do
+not operate in parallel.
+
+66
+00:04:20.778 --> 00:04:23.963
+A drawing with both connected
+to their buses and an
+
+67
+00:04:24.003 --> 00:04:28.400
+uninterrupted path between those
+buses violates that constraint.
+
+68
+00:04:28.450 --> 00:04:34.139
+An automatic tie selector does not mean
+that both contactors are always closed.
+
+69
+00:04:34.189 --> 00:04:37.021
+It allows them to change
+state when needed.
+
+70
+00:04:38.695 --> 00:04:41.275
+Add the essential loads to the sketch.
+
+71
+00:04:41.325 --> 00:04:45.012
+In the normal configuration,
+follow the left main bus
+
+72
+00:04:45.052 --> 00:04:49.128
+to the AC essential bus and
+then to its shed branch.
+
+73
+00:04:49.178 --> 00:04:56.386
+The labels on the schematic are one X P,
+four X P and eight X P in that order.
+
+74
+00:04:56.436 --> 00:04:59.384
+The right main bus is two X P.
+
+75
+00:04:59.434 --> 00:05:02.620
+The lower route here
+represents an alternative.
+
+76
+00:05:02.670 --> 00:05:05.739
+The essential feed switching
+arrangement provides a
+
+77
+00:05:05.779 --> 00:05:09.237
+way to take the essential
+supply from main bus two.
+
+78
+00:05:09.287 --> 00:05:12.971
+The course panel includes an
+alternate feed selection.
+
+79
+00:05:13.021 --> 00:05:17.620
+No automatic transfer delay needs
+to be assumed to solve the drawing.
+
+80
+00:05:17.670 --> 00:05:20.159
+Now distinguish two statements.
+
+81
+00:05:20.209 --> 00:05:22.728
+Generator one is unavailable.
+
+82
+00:05:22.778 --> 00:05:25.308
+Main bus one is unavailable.
+
+83
+00:05:25.358 --> 00:05:30.137
+These sound similar but only the
+second rules out using that bus.
+
+84
+00:05:30.187 --> 00:05:33.845
+In the first case, a replacement
+source can keep the left
+
+85
+00:05:33.885 --> 00:05:37.868
+bus alive, and the usual
+essential route can still work.
+
+86
+00:05:37.918 --> 00:05:42.484
+Always diagnose the failed element
+before moving the essential feed.
+
+87
+00:05:44.168 --> 00:05:46.850
+Erase the left generator connection.
+
+88
+00:05:46.900 --> 00:05:49.484
+Assume the auxiliary generator is running,
+
+89
+00:05:49.524 --> 00:05:52.748
+available and connected
+to the centre section.
+
+90
+00:05:52.798 --> 00:05:56.303
+Generator two is still
+supplying the right network.
+
+91
+00:05:56.353 --> 00:06:00.697
+Decide which tie to close before
+reading the rest of the diagram.
+
+92
+00:06:00.747 --> 00:06:04.175
+The bus without a local
+generator is on the left.
+
+93
+00:06:04.225 --> 00:06:06.336
+So close the left tie.
+
+94
+00:06:06.386 --> 00:06:10.134
+Trace the gold route from the
+auxiliary generator to the
+
+95
+00:06:10.174 --> 00:06:14.381
+centre junction, across tie
+one and down to main bus one.
+
+96
+00:06:14.431 --> 00:06:17.589
+Now the normal essential
+supply can follow bus one,
+
+97
+00:06:17.629 --> 00:06:21.616
+even though its original engine
+generator has disappeared.
+
+98
+00:06:21.666 --> 00:06:23.769
+Leave the right tie open.
+
+99
+00:06:23.819 --> 00:06:27.321
+If both ties closed with these
+two sources connected, the
+
+100
+00:06:27.361 --> 00:06:31.502
+centre generator would be linked
+to the live right generator.
+
+101
+00:06:31.552 --> 00:06:36.702
+To solve the mirror case, keep
+generator one and remove generator two.
+
+102
+00:06:36.752 --> 00:06:38.766
+Close only tie two.
+
+103
+00:06:38.816 --> 00:06:41.394
+The rule is to reach the vacant side while
+
+104
+00:06:41.434 --> 00:06:44.963
+isolating the side that
+already has its own source.
+
+105
+00:06:46.651 --> 00:06:51.753
+Now remove generator two and make
+the auxiliary generator unavailable.
+
+106
+00:06:51.803 --> 00:06:54.176
+Only generator one remains.
+
+107
+00:06:54.226 --> 00:06:56.617
+The left bus is straightforward.
+
+108
+00:06:56.667 --> 00:07:00.553
+The right bus needs a path all
+the way across the centre.
+
+109
+00:07:00.603 --> 00:07:04.734
+Begin at generator one and
+walk the horizontal line.
+
+110
+00:07:04.784 --> 00:07:10.139
+Both ties must close, because there is
+no source at the midpoint this time.
+
+111
+00:07:10.189 --> 00:07:14.237
+The line contactor of the
+failed generator remains open.
+
+112
+00:07:14.287 --> 00:07:18.010
+Both main buses are now
+supplied by one machine.
+
+113
+00:07:18.060 --> 00:07:21.588
+Closing both ties does not
+parallel two generators in
+
+114
+00:07:21.628 --> 00:07:25.949
+this configuration because only
+one generator is connected.
+
+115
+00:07:25.999 --> 00:07:28.741
+The deck describes shedding
+part of the galley
+
+116
+00:07:28.781 --> 00:07:32.216
+load to reduce the demand
+on the surviving machine.
+
+117
+00:07:32.266 --> 00:07:37.769
+The galley switch permits a load, but the
+system can still remove part of that load.
+
+118
+00:07:37.819 --> 00:07:43.764
+If the bus tie selector is off, the
+automatic crossfeed just used is blocked.
+
+119
+00:07:43.814 --> 00:07:46.415
+Before assuming that the
+opposite bus has been
+
+120
+00:07:46.455 --> 00:07:50.194
+restored, check the switch
+condition given in the question.
+
+121
+00:07:51.860 --> 00:07:55.452
+Try the mirror case without
+looking at your earlier answer.
+
+122
+00:07:55.502 --> 00:08:01.347
+Only generator two remains, both ties are
+available and distribution is healthy.
+
+123
+00:08:01.397 --> 00:08:05.169
+Can the left transformer
+rectifier still have an input?
+
+124
+00:08:05.219 --> 00:08:08.364
+Start from the right and
+move through tie two.
+
+125
+00:08:08.414 --> 00:08:11.501
+Then close tie one to reach bus one.
+
+126
+00:08:11.551 --> 00:08:13.419
+The answer is yes.
+
+127
+00:08:13.469 --> 00:08:18.498
+A rectifier connected to bus one
+responds to voltage at that bus.
+
+128
+00:08:18.548 --> 00:08:21.858
+It does not need to know
+which engine produced it.
+
+129
+00:08:21.908 --> 00:08:26.572
+The same reasoning keeps the normal
+AC essential path available.
+
+130
+00:08:26.622 --> 00:08:29.744
+This is why a single
+generator failure does not
+
+131
+00:08:29.784 --> 00:08:33.295
+by itself establish an
+emergency configuration.
+
+132
+00:08:33.345 --> 00:08:37.021
+Now imagine the left
+bus itself is unusable.
+
+133
+00:08:37.071 --> 00:08:41.344
+Your newly drawn route ends at
+a failed piece of distribution.
+
+134
+00:08:41.394 --> 00:08:45.373
+You can no longer promise
+power to every left bus load.
+
+135
+00:08:45.423 --> 00:08:49.465
+The alternate essential feed
+deserves separate consideration.
+
+136
+00:08:49.515 --> 00:08:55.121
+When reading options, underline the
+words generator, bus and rectifier.
+
+137
+00:08:55.171 --> 00:08:58.962
+Each word puts the fault at a
+different point in the network.
+
+138
+00:09:00.624 --> 00:09:03.334
+Place the auxiliary generator back at the
+
+139
+00:09:03.374 --> 00:09:06.809
+midpoint and open both
+engine line contactors.
+
+140
+00:09:06.859 --> 00:09:12.242
+With the auxiliary generator supplying
+the centre section, close the two ties.
+
+141
+00:09:12.292 --> 00:09:15.260
+Follow one branch left and one right.
+
+142
+00:09:15.310 --> 00:09:20.704
+Each main AC bus now receives power
+from the same auxiliary generator.
+
+143
+00:09:20.754 --> 00:09:24.431
+The distribution downstream
+remains recognisable.
+
+144
+00:09:24.481 --> 00:09:28.113
+Bus one still has its
+ordinary essential route.
+
+145
+00:09:28.163 --> 00:09:32.367
+Each main bus can still supply
+its corresponding rectifier.
+
+146
+00:09:32.417 --> 00:09:37.442
+This arrangement can also be used on
+the ground without an external supply.
+
+147
+00:09:37.492 --> 00:09:40.070
+A running auxiliary unit is useful because
+
+148
+00:09:40.110 --> 00:09:43.202
+it can provide independent
+electrical power.
+
+149
+00:09:43.252 --> 00:09:45.167
+Here is the exam trap.
+
+150
+00:09:45.217 --> 00:09:50.743
+Both engine generators fail, therefore
+the ram air turbine must extend.
+
+151
+00:09:50.793 --> 00:09:53.263
+Our drawing is a counterexample.
+
+152
+00:09:53.313 --> 00:09:58.120
+Both engine generators are absent
+and both buses remain alive.
+
+153
+00:09:58.170 --> 00:10:01.427
+Before invoking the emergency
+chain, ask whether the
+
+154
+00:10:01.467 --> 00:10:04.597
+auxiliary supply has replaced
+them and whether the
+
+155
+00:10:04.637 --> 00:10:08.411
+speed and bus conditions
+actually call for deployment.
+
+156
+00:10:10.085 --> 00:10:15.967
+Replace the centre source with a
+ground power unit, also called a GPU.
+
+157
+00:10:16.017 --> 00:10:20.044
+The external connection is at the
+forward part of the aircraft.
+
+158
+00:10:20.094 --> 00:10:23.479
+For the full aircraft case,
+power passes through the
+
+159
+00:10:23.519 --> 00:10:27.036
+external power contactor to
+the centre and through the
+
+160
+00:10:27.076 --> 00:10:31.708
+ties to both main buses, with the
+engine generators disconnected.
+
+161
+00:10:31.758 --> 00:10:33.806
+Keep three names separate.
+
+162
+00:10:33.856 --> 00:10:36.620
+The ground unit supplies electricity.
+
+163
+00:10:36.670 --> 00:10:40.387
+The ground power control
+unit supervises the incoming
+
+164
+00:10:40.427 --> 00:10:45.103
+parameters, protects the network
+and performs built in tests.
+
+165
+00:10:45.153 --> 00:10:48.399
+The external power contactor
+is the physical switching
+
+166
+00:10:48.439 --> 00:10:52.258
+element that admits this supply
+to the main distribution.
+
+167
+00:10:52.308 --> 00:10:56.630
+Suppose the auxiliary generator
+is also available on the stand.
+
+168
+00:10:56.680 --> 00:11:00.092
+The course explicitly gives
+selected external power
+
+169
+00:11:00.132 --> 00:11:04.612
+priority over closing the auxiliary
+generator line contactor.
+
+170
+00:11:04.662 --> 00:11:07.550
+That rule compares those two feeds.
+
+171
+00:11:07.600 --> 00:11:12.883
+It does not say that plugging in a cable
+immediately takes over every live bus.
+
+172
+00:11:12.933 --> 00:11:16.719
+First establish acceptable
+power and the selected mode.
+
+173
+00:11:18.379 --> 00:11:21.416
+At the exterior panel,
+green available tells you
+
+174
+00:11:21.456 --> 00:11:25.204
+the ground unit is connected
+with acceptable voltage.
+
+175
+00:11:25.254 --> 00:11:30.394
+The white not in use lamp indicates that
+the connection is released from use.
+
+176
+00:11:30.444 --> 00:11:32.886
+A light test checks the lamps.
+
+177
+00:11:32.936 --> 00:11:37.775
+None of these descriptions alone
+proves both main buses are energised.
+
+178
+00:11:37.825 --> 00:11:42.967
+Now trace a branch that leaves the
+external line before its main contactor.
+
+179
+00:11:43.017 --> 00:11:48.903
+Because this branch is upstream, opening
+the main contactor need not interrupt it.
+
+180
+00:11:48.953 --> 00:11:51.908
+The ground service switch
+near the ceiling at the
+
+181
+00:11:51.948 --> 00:11:56.148
+forward passenger entrance allows
+a limited network to operate.
+
+182
+00:11:56.198 --> 00:12:00.017
+From that tap, the service
+feed supplies the AC ground
+
+183
+00:12:00.057 --> 00:12:03.807
+service bus and transformer
+rectifier two in parallel,
+
+184
+00:12:03.847 --> 00:12:07.986
+and rectifier two supplies
+the DC ground service bus.
+
+185
+00:12:08.036 --> 00:12:11.116
+This is a useful exception
+to the usual statement
+
+186
+00:12:11.156 --> 00:12:15.008
+that rectifier two receives
+power through main bus two.
+
+187
+00:12:15.058 --> 00:12:18.487
+In service mode that
+main bus can stay dark.
+
+188
+00:12:18.537 --> 00:12:22.869
+Find the tap before deciding
+what a live rectifier proves.
+
+189
+00:12:24.555 --> 00:12:28.701
+One application of the limited
+service network is refuelling.
+
+190
+00:12:28.751 --> 00:12:32.809
+Opening the refuelling panel
+enables the relevant circuits.
+
+191
+00:12:32.859 --> 00:12:38.711
+If ground service power is present,
+follow the 28 volt direct current branch.
+
+192
+00:12:38.761 --> 00:12:43.676
+It can supply the equipment even though
+the full aircraft distribution is off.
+
+193
+00:12:43.726 --> 00:12:48.612
+Now take away the ground unit and
+all other applied aircraft power.
+
+194
+00:12:48.662 --> 00:12:54.257
+The alternative shown is hot bus
+one, labelled seven zero one P P.
+
+195
+00:12:54.307 --> 00:12:57.010
+It connects directly to battery one.
+
+196
+00:12:57.060 --> 00:13:00.895
+The load already requires direct
+current, so adding a static
+
+197
+00:13:00.935 --> 00:13:05.678
+inverter to this answer would change
+the current type unnecessarily.
+
+198
+00:13:05.728 --> 00:13:09.880
+Close your notes and name three
+possible drawings on the stand.
+
+199
+00:13:09.930 --> 00:13:14.082
+External power through the
+main contactor and both ties.
+
+200
+00:13:14.132 --> 00:13:18.356
+A service tap before that
+contactor with rectifier two.
+
+201
+00:13:18.406 --> 00:13:23.343
+Finally, a direct hot bus path for
+the specified refuelling case.
+
+202
+00:13:23.393 --> 00:13:26.173
+The same visible activity
+on the ground can be
+
+203
+00:13:26.213 --> 00:13:30.057
+consistent with very different
+electrical configurations.

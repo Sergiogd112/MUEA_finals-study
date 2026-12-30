@@ -1,0 +1,984 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.568
+There is a useful puzzle
+in the Blue circuit.
+
+2
+00:00:03.618 --> 00:00:07.662
+It normally needs electricity
+to generate hydraulic pressure.
+
+3
+00:00:07.712 --> 00:00:10.380
+Yet during a major electrical failure, the
+
+4
+00:00:10.420 --> 00:00:14.188
+aircraft needs Blue pressure
+to generate electricity.
+
+5
+00:00:14.238 --> 00:00:18.854
+How can the system get started when
+both appear to depend on each other?
+
+6
+00:00:18.904 --> 00:00:22.841
+Draw two parallel sources
+into the same pressure line.
+
+7
+00:00:22.891 --> 00:00:26.356
+In normal service an electric
+motor drives a pump.
+
+8
+00:00:26.406 --> 00:00:31.696
+In the emergency path the passing air
+drives a turbine and a hydraulic pump.
+
+9
+00:00:31.746 --> 00:00:34.914
+That second path breaks
+the apparent circle.
+
+10
+00:00:34.964 --> 00:00:37.736
+It starts with energy from the airstream.
+
+11
+00:00:37.786 --> 00:00:41.061
+On the user side locate
+both ailerons, both
+
+12
+00:00:41.101 --> 00:00:45.536
+elevators, the rudder and
+spoiler three on each wing.
+
+13
+00:00:45.586 --> 00:00:51.193
+Above the Blue priority valve sit the
+slat drive and emergency generator motor.
+
+14
+00:00:51.243 --> 00:00:54.077
+There is no engine driven
+pump here, and the
+
+15
+00:00:54.117 --> 00:00:57.993
+Green to Yellow transfer
+shaft has no Blue connection.
+
+16
+00:00:58.043 --> 00:01:02.856
+Those two absences help eliminate
+several plausible wrong answers.
+
+17
+00:01:04.520 --> 00:01:08.500
+Start by checking the two conditions
+shared across the drawing.
+
+18
+00:01:08.550 --> 00:01:14.353
+Is electrical power available, and is the
+Blue electric pump selected in automatic?
+
+19
+00:01:14.403 --> 00:01:19.689
+With those assumptions, a single running
+engine is sufficient to command the pump.
+
+20
+00:01:19.739 --> 00:01:22.255
+It does not have to be engine one.
+
+21
+00:01:22.305 --> 00:01:25.733
+The maintenance override
+offers a separate input.
+
+22
+00:01:25.783 --> 00:01:28.658
+With the common conditions
+still satisfied,
+
+23
+00:01:28.698 --> 00:01:32.641
+selecting Blue pump override
+also commands operation.
+
+24
+00:01:32.691 --> 00:01:36.134
+There is a third route
+that combines two signals.
+
+25
+00:01:36.184 --> 00:01:39.500
+It needs electrical supply from the APU.
+
+26
+00:01:39.550 --> 00:01:43.474
+It also needs an uncompressed
+nose landing gear strut.
+
+27
+00:01:43.524 --> 00:01:48.355
+Write those last two signals in
+brackets, joined by the word and.
+
+28
+00:01:48.405 --> 00:01:53.671
+Join the bracket to the engine and
+override alternatives with the word or.
+
+29
+00:01:53.721 --> 00:01:57.388
+If you drop those brackets,
+an aircraft parked normally
+
+30
+00:01:57.428 --> 00:02:01.620
+with only APU power would
+appear to meet the condition.
+
+31
+00:02:01.670 --> 00:02:06.471
+That is precisely the error a multiple
+selection question can exploit.
+
+32
+00:02:08.159 --> 00:02:10.482
+Assume the pump is healthy, power is
+
+33
+00:02:10.522 --> 00:02:14.024
+available and the selector
+remains in automatic.
+
+34
+00:02:14.074 --> 00:02:19.874
+Aircraft A has its engines stopped,
+nose strut compressed and override off.
+
+35
+00:02:19.924 --> 00:02:22.719
+The APU provides electricity.
+
+36
+00:02:22.769 --> 00:02:25.730
+Decide whether you expect the pump to run.
+
+37
+00:02:25.780 --> 00:02:30.242
+The answer is no because none of
+the three routes is complete.
+
+38
+00:02:30.292 --> 00:02:34.038
+On aircraft B the only
+change is the override.
+
+39
+00:02:34.088 --> 00:02:35.249
+That is enough.
+
+40
+00:02:35.299 --> 00:02:38.718
+An electrical supply already
+exists, so the override
+
+41
+00:02:38.758 --> 00:02:42.899
+can command the motor without
+a change in strut position.
+
+42
+00:02:42.949 --> 00:02:47.817
+Under normal conditions this
+pump provides 3 000 psi.
+
+43
+00:02:47.867 --> 00:02:50.577
+Its own hydraulic fluid lubricates it and
+
+44
+00:02:50.617 --> 00:02:55.796
+thermal protection is set
+at 165 degrees Celsius.
+
+45
+00:02:55.846 --> 00:02:59.698
+Aircraft C has a running
+engine and no override.
+
+46
+00:02:59.748 --> 00:03:02.190
+The engine route is now complete.
+
+47
+00:03:02.240 --> 00:03:05.934
+At the Blue service panel
+distinguish delivery and suction
+
+48
+00:03:05.974 --> 00:03:10.701
+connections from the reservoir drain
+and air depressurisation valve.
+
+49
+00:03:10.751 --> 00:03:15.433
+These are service connections, not
+extra automatic pump commands.
+
+50
+00:03:17.099 --> 00:03:21.699
+Suppose a question offers three
+numbers in pounds per square inch.
+
+51
+00:03:21.749 --> 00:03:25.984
+Before comparing them, point to
+the location of each measurement.
+
+52
+00:03:26.034 --> 00:03:29.105
+The normal air source for
+the tanks comes from stage
+
+53
+00:03:29.145 --> 00:03:32.605
+eight of the high pressure
+compressor on engine one.
+
+54
+00:03:32.655 --> 00:03:37.545
+This is separate from the familiar fifth
+and ninth stage engine bleed question.
+
+55
+00:03:37.595 --> 00:03:41.658
+The pneumatic system supplies
+pressure above the liquid surface.
+
+56
+00:03:41.708 --> 00:03:45.520
+With roughly 50 psi in the
+tank, or about three and a
+
+57
+00:03:45.560 --> 00:03:49.829
+half bar in the deck, the pump
+has a positive inlet supply.
+
+58
+00:03:49.879 --> 00:03:53.302
+This helps keep cavities
+from forming at the inlet.
+
+59
+00:03:53.352 --> 00:03:57.031
+The high pressure for the users
+comes from the pump itself.
+
+60
+00:03:57.081 --> 00:04:00.471
+A filter indication measures
+something different again.
+
+61
+00:04:00.521 --> 00:04:02.992
+It compares inlet with outlet.
+
+62
+00:04:03.042 --> 00:04:08.891
+For Blue, the return filter indication
+is at a difference of 29 psi.
+
+63
+00:04:08.941 --> 00:04:13.197
+The case drain filter
+clogging indication is 87
+
+64
+00:04:13.237 --> 00:04:19.542
+plus or minus 8.7 psi, or
+6 plus or minus 0.6 bar.
+
+65
+00:04:19.592 --> 00:04:23.663
+Neither value tells you the nominal
+air pressure in the reservoir.
+
+66
+00:04:25.343 --> 00:04:29.487
+Follow the normal path through the
+restriction into the manifold.
+
+67
+00:04:29.537 --> 00:04:33.325
+The drawing labels a
+restriction at 65 psi and
+
+68
+00:04:33.365 --> 00:04:36.859
+a pressure reducing stage
+for the tank supply.
+
+69
+00:04:36.909 --> 00:04:42.136
+Find the fluid separator and the nonreturn
+valves on the individual branches.
+
+70
+00:04:42.186 --> 00:04:46.842
+The components perform different jobs
+as the air travels toward the tanks.
+
+71
+00:04:46.892 --> 00:04:48.852
+Take engine one away.
+
+72
+00:04:48.902 --> 00:04:53.128
+The dedicated compressor tap
+no longer provides fresh air.
+
+73
+00:04:53.178 --> 00:04:57.398
+But the aircraft pneumatic network
+can provide another supply.
+
+74
+00:04:57.448 --> 00:05:00.598
+On the stand there is
+also a ground connection.
+
+75
+00:05:00.648 --> 00:05:03.599
+Losing the normal air
+source does not establish
+
+76
+00:05:03.639 --> 00:05:06.916
+that each tank immediately
+loses its pressure.
+
+77
+00:05:06.966 --> 00:05:09.727
+The individual branches
+are arranged to retain
+
+78
+00:05:09.767 --> 00:05:12.858
+pressure when the upstream
+source disappears.
+
+79
+00:05:12.908 --> 00:05:15.844
+That explains why the
+diagram also provides
+
+80
+00:05:15.884 --> 00:05:19.140
+manual depressurisation at each reservoir.
+
+81
+00:05:19.190 --> 00:05:22.172
+A statement that all tanks
+vent through a stopped
+
+82
+00:05:22.212 --> 00:05:26.016
+engine ignores the boundary
+created by the check valves.
+
+83
+00:05:26.066 --> 00:05:28.189
+A statement that the tanks must hold
+
+84
+00:05:28.229 --> 00:05:31.584
+pressure forever would also
+go beyond the drawing.
+
+85
+00:05:33.260 --> 00:05:36.576
+Consider a falling air
+pressure in the Blue tank.
+
+86
+00:05:36.626 --> 00:05:41.024
+It starts at 50 psi and now reads 26.
+
+87
+00:05:41.074 --> 00:05:44.718
+The quantity indicator
+still shows six litres.
+
+88
+00:05:44.768 --> 00:05:47.980
+Decide whether you would
+expect a low quantity
+
+89
+00:05:48.020 --> 00:05:51.551
+warning, a low air
+warning, both, or neither.
+
+90
+00:05:51.601 --> 00:05:54.443
+Set the pressure figures
+aside for a moment.
+
+91
+00:05:54.493 --> 00:05:57.336
+Blue holds eight litres at maximum, six
+
+92
+00:05:57.376 --> 00:06:01.572
+normally, with a low quantity
+warning at two litres.
+
+93
+00:06:01.622 --> 00:06:04.865
+So there is no evidence
+for a low liquid level.
+
+94
+00:06:04.915 --> 00:06:06.830
+Now return to the pressure.
+
+95
+00:06:06.880 --> 00:06:10.428
+The Blue air switch warns at 30 psi.
+
+96
+00:06:10.478 --> 00:06:13.979
+The falling reading has
+already crossed that value.
+
+97
+00:06:14.029 --> 00:06:17.004
+This combination tells
+us something useful.
+
+98
+00:06:17.054 --> 00:06:20.001
+The liquid can be present
+in the tank even when the
+
+99
+00:06:20.041 --> 00:06:23.379
+air pressure needed to feed
+the pump is inadequate.
+
+100
+00:06:23.429 --> 00:06:26.003
+A claim that low air pressure proves an
+
+101
+00:06:26.043 --> 00:06:29.476
+external loss of oil goes
+beyond the evidence.
+
+102
+00:06:29.526 --> 00:06:34.245
+Name the measured variable and compare
+it with its own threshold first.
+
+103
+00:06:35.937 --> 00:06:39.876
+Picture the external hydraulic
+cart connected to the circuit.
+
+104
+00:06:39.926 --> 00:06:44.156
+Its flowmeter sits on the cart
+delivery connection and indicates the
+
+105
+00:06:44.196 --> 00:06:49.193
+flow needed to maintain pressure, while
+user return goes to the reservoir.
+
+106
+00:06:49.243 --> 00:06:52.803
+Under steady conditions the
+deck treats return flow as
+
+107
+00:06:52.843 --> 00:06:56.792
+the sum of demand flow and
+permanent internal leakage.
+
+108
+00:06:56.842 --> 00:07:01.851
+Write all three in litres per minute
+so the addition makes physical sense.
+
+109
+00:07:01.901 --> 00:07:04.991
+A centred control can have
+no requested movement
+
+110
+00:07:05.031 --> 00:07:08.903
+while liquid still passes
+through internal clearances.
+
+111
+00:07:08.953 --> 00:07:11.933
+At neutral the demand
+term disappears, and the
+
+112
+00:07:11.973 --> 00:07:15.474
+return flow gives a measure
+of internal leakage.
+
+113
+00:07:15.524 --> 00:07:17.651
+The fluid can circulate back to the
+
+114
+00:07:17.691 --> 00:07:20.826
+reservoir without leaving
+an external puddle.
+
+115
+00:07:20.876 --> 00:07:24.690
+Why worry about flow that
+returns to the tank anyway?
+
+116
+00:07:24.740 --> 00:07:27.139
+The pump expends energy moving fluid
+
+117
+00:07:27.179 --> 00:07:30.509
+across a pressure drop,
+which produces heat.
+
+118
+00:07:30.559 --> 00:07:33.131
+More flow through unintended paths also
+
+119
+00:07:33.171 --> 00:07:36.468
+leaves less capacity
+for commanded movement.
+
+120
+00:07:36.518 --> 00:07:39.881
+The deck therefore gives
+limits for the whole circuit,
+
+121
+00:07:39.921 --> 00:07:43.800
+and it asks you to localise
+excessive leakage inside it.
+
+122
+00:07:45.484 --> 00:07:52.311
+A cart reads 14.8 litres per minute
+while a known demand accounts for 6.5.
+
+123
+00:07:52.361 --> 00:07:55.885
+Could you compare the entire
+reading with a neutral limit?
+
+124
+00:07:55.935 --> 00:07:58.422
+First rearrange the flow balance.
+
+125
+00:07:58.472 --> 00:08:03.367
+Permanent internal flow equals the
+measured return minus the demand.
+
+126
+00:08:03.417 --> 00:08:07.785
+If the demand is unknown, repeat
+under neutral conditions.
+
+127
+00:08:07.835 --> 00:08:12.540
+In this example subtract 6.5 from 14.8.
+
+128
+00:08:12.590 --> 00:08:15.955
+The result is 8.3 litres per minute.
+
+129
+00:08:16.005 --> 00:08:20.219
+Now try the same corrected
+reading against all three limits.
+
+130
+00:08:20.269 --> 00:08:22.606
+Yellow must be below ten.
+
+131
+00:08:22.656 --> 00:08:24.948
+Green must be below nine.
+
+132
+00:08:24.998 --> 00:08:27.918
+Blue must be below seven point five.
+
+133
+00:08:27.968 --> 00:08:32.723
+The value passes for Yellow and
+Green but exceeds the Blue limit.
+
+134
+00:08:32.773 --> 00:08:36.495
+Notice that the deck uses
+a strict less than sign.
+
+135
+00:08:36.545 --> 00:08:40.012
+A Blue result of exactly 7.5 litres per
+
+136
+00:08:40.052 --> 00:08:43.436
+minute does not meet
+that printed inequality.
+
+137
+00:08:43.486 --> 00:08:46.171
+Use the litre column
+consistently, because the
+
+138
+00:08:46.211 --> 00:08:49.286
+accompanying gallon
+figures have been rounded.
+
+139
+00:08:50.962 --> 00:08:56.080
+Take a Yellow circuit returning
+12.4 litres per minute at neutral.
+
+140
+00:08:56.130 --> 00:08:58.653
+It exceeds the whole circuit limit.
+
+141
+00:08:58.703 --> 00:09:03.270
+Closing the leak measurement valve
+separates primary control users.
+
+142
+00:09:03.320 --> 00:09:09.226
+Manual cutoff valves then help distinguish
+right wing, left wing and tail groups.
+
+143
+00:09:09.276 --> 00:09:12.635
+Remember to account for the
+central section as well.
+
+144
+00:09:12.685 --> 00:09:15.274
+Suppose one isolation step reduces the
+
+145
+00:09:15.314 --> 00:09:20.090
+reading to 8.1 under otherwise
+identical conditions.
+
+146
+00:09:20.140 --> 00:09:26.370
+Group contribution equals flow before
+isolation minus flow after isolation.
+
+147
+00:09:26.420 --> 00:09:33.418
+Substitution gives 12.4 minus
+8.1, or 4.3 litres per minute.
+
+148
+00:09:33.468 --> 00:09:37.286
+That identifies how much flow
+disappeared with the branch.
+
+149
+00:09:37.336 --> 00:09:42.164
+It does not tell us that a particular
+servo leaks by the entire amount.
+
+150
+00:09:42.214 --> 00:09:46.873
+Each hydraulic component type has
+its own maximum permitted leakage.
+
+151
+00:09:46.923 --> 00:09:51.215
+An individual component must stay
+below its section allowance, and
+
+152
+00:09:51.255 --> 00:09:56.199
+the sum of component leakages must
+not exceed the whole-section limit.
+
+153
+00:09:56.249 --> 00:10:00.195
+If one servo is suspected,
+disconnect it and repeat the
+
+154
+00:10:00.235 --> 00:10:05.586
+section test; a return inside limits
+confirms the servo as defective.
+
+155
+00:10:07.272 --> 00:10:10.026
+Return to the emergency pressure source.
+
+156
+00:10:10.076 --> 00:10:16.084
+The ram air turbine, or RAT, is stowed
+on the left underside of the fuselage.
+
+157
+00:10:16.134 --> 00:10:19.467
+A spring pack stores the
+energy to extend it.
+
+158
+00:10:19.517 --> 00:10:22.344
+This matters because the
+mechanism can be needed
+
+159
+00:10:22.384 --> 00:10:25.900
+precisely when normal aircraft
+power has disappeared.
+
+160
+00:10:25.950 --> 00:10:28.519
+The release has two solenoids.
+
+161
+00:10:28.569 --> 00:10:31.377
+Energising at least one
+can free the lock and
+
+162
+00:10:31.417 --> 00:10:34.615
+allow the compressed
+springs to move the arm.
+
+163
+00:10:34.665 --> 00:10:37.551
+The arm locks in the extended position.
+
+164
+00:10:37.601 --> 00:10:39.167
+Notice the logic.
+
+165
+00:10:39.217 --> 00:10:41.721
+There are two release solenoids, and the
+
+166
+00:10:41.761 --> 00:10:45.164
+mechanism does not need
+both energised together.
+
+167
+00:10:45.214 --> 00:10:49.407
+A proximity sensor reports the
+position to the monitoring system.
+
+168
+00:10:49.457 --> 00:10:53.911
+Seeing an extended arm tells you that
+the deployment stage has occurred.
+
+169
+00:10:53.961 --> 00:10:58.069
+It cannot certify that there is
+enough airflow, adequate Blue
+
+170
+00:10:58.109 --> 00:11:03.082
+pressure, a working hydraulic motor
+or a closed generator contactor.
+
+171
+00:11:03.132 --> 00:11:05.125
+Follow each of those stages before
+
+172
+00:11:05.165 --> 00:11:08.744
+concluding that essential
+electrical users have power.
+
+173
+00:11:10.406 --> 00:11:15.190
+Once the turbine is in the airstream,
+two blades extract energy.
+
+174
+00:11:15.240 --> 00:11:20.049
+Imagine that the airflow increases
+and the rotor begins to accelerate.
+
+175
+00:11:20.099 --> 00:11:25.175
+The mechanism changes blade angle to
+reduce the driving effect of the air.
+
+176
+00:11:25.225 --> 00:11:28.764
+This negative feedback
+opposes the speed increase.
+
+177
+00:11:28.814 --> 00:11:37.907
+The slide describes governed speed and
+gives a range from 4 800 to 6 400 rpm.
+
+178
+00:11:37.957 --> 00:11:40.402
+Use both parts of the description.
+
+179
+00:11:40.452 --> 00:11:43.927
+The rotor is regulated
+within an operating range.
+
+180
+00:11:43.977 --> 00:11:48.853
+It does not simply double its speed
+every time the aircraft doubles its
+
+181
+00:11:48.893 --> 00:11:54.089
+airspeed, and the word constant does
+not specify a single exact value.
+
+182
+00:11:54.139 --> 00:11:57.736
+The shaft drives the hydraulic
+pump through a gearbox.
+
+183
+00:11:57.786 --> 00:12:02.009
+Find the inlet and high pressure
+discharge on the pump housing.
+
+184
+00:12:02.059 --> 00:12:05.013
+The output is Blue hydraulic power.
+
+185
+00:12:05.063 --> 00:12:07.567
+For electricity there is another machine
+
+186
+00:12:07.607 --> 00:12:11.327
+downstream, a hydraulic motor
+coupled to a generator.
+
+187
+00:12:11.377 --> 00:12:16.311
+Keep that distinction when a question
+calls the turbine an emergency generator.
+
+188
+00:12:17.979 --> 00:12:22.361
+The hydraulic and electrical decks
+use different time references.
+
+189
+00:12:22.411 --> 00:12:26.089
+The hydraulic slide gives
+less than 4.5 seconds
+
+190
+00:12:26.129 --> 00:12:29.567
+from the extension command
+for turbine operation.
+
+191
+00:12:29.617 --> 00:12:33.504
+If the question is about that
+mechanism, quote the bound.
+
+192
+00:12:33.554 --> 00:12:38.495
+Writing exactly four and a half seconds
+would already change its meaning.
+
+193
+00:12:38.545 --> 00:12:41.195
+The electrical deck
+mentions ten seconds when
+
+194
+00:12:41.235 --> 00:12:45.351
+describing inverter support for
+displays during the transition.
+
+195
+00:12:45.401 --> 00:12:48.780
+Use that figure for the
+electrical support example.
+
+196
+00:12:48.830 --> 00:12:52.953
+The two pages do not provide
+a common timing diagram.
+
+197
+00:12:53.003 --> 00:12:56.384
+In particular, subtracting
+the first value from the
+
+198
+00:12:56.424 --> 00:13:00.799
+second cannot establish an exact
+generator connection delay.
+
+199
+00:13:00.849 --> 00:13:03.205
+Try one final chain aloud.
+
+200
+00:13:03.255 --> 00:13:08.568
+The aircraft loses both main alternating
+current buses at sufficient speed.
+
+201
+00:13:08.618 --> 00:13:10.993
+Batteries bridge the interruption.
+
+202
+00:13:11.043 --> 00:13:14.230
+The turbine drives the
+Blue hydraulic pump.
+
+203
+00:13:14.280 --> 00:13:18.240
+The hydraulic motor then drives
+the emergency generator.
+
+204
+00:13:18.290 --> 00:13:22.325
+This is how a circuit normally
+supplied by electricity can help
+
+205
+00:13:22.365 --> 00:13:26.920
+restore essential electricity after
+the normal supply disappears.

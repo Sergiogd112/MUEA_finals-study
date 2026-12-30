@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:04.037
+Watch the engine sketch at
+the top as we start with the
+
+2
+00:00:04.077 --> 00:00:07.944
+simplest machine in the course,
+a single-spool turbojet.
+
+3
+00:00:07.994 --> 00:00:11.519
+One turbine drives one
+compressor along one slate
+
+4
+00:00:11.559 --> 00:00:15.473
+shaft, and the power bars
+below stay on one line.
+
+5
+00:00:15.523 --> 00:00:20.195
+Now watch that single shaft split
+into two concentric spools.
+
+6
+00:00:20.245 --> 00:00:23.963
+The purple high-pressure turbine
+drives the high compressor,
+
+7
+00:00:24.003 --> 00:00:28.299
+while the green low-pressure
+turbine drives the low compressor.
+
+8
+00:00:28.349 --> 00:00:34.132
+Next we return to one shaft, adding
+a front fan and a blue bypass duct.
+
+9
+00:00:34.182 --> 00:00:38.819
+One turbine now pays for both
+the fan and the core compressor.
+
+10
+00:00:38.869 --> 00:00:43.046
+Watch those ideas merge
+into a two-spool turbofan.
+
+11
+00:00:43.096 --> 00:00:45.635
+The high shaft runs the core compressor
+
+12
+00:00:45.675 --> 00:00:49.132
+while the low shaft drives
+the fan and booster.
+
+13
+00:00:49.182 --> 00:00:54.596
+Now the duct disappears and a geared
+propeller mounts on the green low shaft.
+
+14
+00:00:54.646 --> 00:00:58.872
+Almost all low-turbine energy
+shifts into shaft power.
+
+15
+00:00:58.922 --> 00:01:02.679
+Finally the propeller moves
+aft as an open rotor.
+
+16
+00:01:02.729 --> 00:01:05.521
+Every engine in this
+course shares the same gas
+
+17
+00:01:05.561 --> 00:01:08.744
+generator with a different
+load on the turbine.
+
+18
+00:01:10.424 --> 00:01:14.867
+Here is a question to keep in mind
+as you watch the air enter: if
+
+19
+00:01:14.907 --> 00:01:20.868
+120 kilograms per second enter an
+engine with a bypass ratio of 5
+
+20
+00:01:20.908 --> 00:01:27.465
+and a fuel fraction of 0.024, how
+much flow actually sizes the turbine?
+
+21
+00:01:27.515 --> 00:01:32.220
+Watch the stream of blue cold-air
+dots arrive at the fan face.
+
+22
+00:01:32.270 --> 00:01:35.620
+Now watch the flow split
+right behind the fan.
+
+23
+00:01:35.670 --> 00:01:39.291
+Five out of every six dots
+peel outward into the bypass
+
+24
+00:01:39.331 --> 00:01:43.618
+duct, sending 100 kilograms
+per second around the outside
+
+25
+00:01:43.658 --> 00:01:48.334
+while only 20 kilograms per
+second enter the core compressor.
+
+26
+00:01:48.384 --> 00:01:53.089
+Inside the burner, yellow fuel
+triangles join that core stream.
+
+27
+00:01:53.139 --> 00:01:57.433
+Multiplying the core air of 20
+kilograms per second by the
+
+28
+00:01:57.473 --> 00:02:04.673
+fuel fraction of 0.024 adds 0.48
+kilograms per second of fuel.
+
+29
+00:02:04.723 --> 00:02:09.400
+Watch the orange hot gas cross
+into the turbine at station four.
+
+30
+00:02:09.450 --> 00:02:13.646
+The bypass air never enters the
+burner, so the turbine inlet is
+
+31
+00:02:13.686 --> 00:02:19.684
+sized strictly by the hot core flow
+of 20.48 kilograms per second.
+
+32
+00:02:21.358 --> 00:02:25.222
+Before doing any off-design
+calculation, you must walk once
+
+33
+00:02:25.262 --> 00:02:29.781
+around the cycle and fill the
+station table from front to back.
+
+34
+00:02:29.831 --> 00:02:34.255
+Watch the blue dot appear at
+station two, the inlet exit, where
+
+35
+00:02:34.295 --> 00:02:40.597
+our reference turbojet starts at
+250 kelvin and 40 kilopascals.
+
+36
+00:02:40.647 --> 00:02:45.278
+Now watch the curve climb through
+the compressor up to station three.
+
+37
+00:02:45.328 --> 00:02:49.829
+Compression multiplies total
+pressure by 10 to reach 400
+
+38
+00:02:49.869 --> 00:02:54.002
+kilopascals while raising
+both temperature and entropy.
+
+39
+00:02:54.052 --> 00:02:58.164
+Next watch the line sweep up
+through the burner to station four.
+
+40
+00:02:58.214 --> 00:03:01.496
+Combustion holds pressure
+nearly steady with a small
+
+41
+00:03:01.536 --> 00:03:07.317
+pressure loss while pushing firing
+temperature up to 1600 kelvin.
+
+42
+00:03:07.367 --> 00:03:11.174
+Now the orange path drops across
+the turbine to station five,
+
+43
+00:03:11.214 --> 00:03:16.483
+extracting just enough work to keep the
+compressor spinning on the same shaft.
+
+44
+00:03:16.533 --> 00:03:19.477
+Finally watch the nozzle
+expand the hot gas
+
+45
+00:03:19.517 --> 00:03:23.337
+down to static ambient
+conditions at station nine.
+
+46
+00:03:23.387 --> 00:03:25.605
+Every row of the station table fills
+
+47
+00:03:25.645 --> 00:03:28.882
+cleanly in sequence once
+you follow this loop.
+
+48
+00:03:30.562 --> 00:03:33.932
+Watch each component light
+up on the engine sketch as
+
+49
+00:03:33.972 --> 00:03:37.668
+we apply the four rules that
+fill any station table.
+
+50
+00:03:37.718 --> 00:03:41.722
+First, the adiabatic inlet keeps
+total temperature unchanged
+
+51
+00:03:41.762 --> 00:03:47.301
+at 250 kelvin while pressure
+recovery trims total pressure.
+
+52
+00:03:47.351 --> 00:03:49.857
+Next watch the compressor highlight.
+
+53
+00:03:49.907 --> 00:03:53.409
+Because losses add extra
+heating, you compute the ideal
+
+54
+00:03:53.449 --> 00:03:56.886
+temperature rise from the
+pressure ratio and divide by
+
+55
+00:03:56.926 --> 00:04:04.230
+compressor efficiency, lifting outlet
+total temperature to 523.7 kelvin.
+
+56
+00:04:04.280 --> 00:04:05.904
+Now look at the burner.
+
+57
+00:04:05.954 --> 00:04:09.732
+Balancing enthalpy in against
+enthalpy out gives the
+
+58
+00:04:09.772 --> 00:04:13.623
+fuel-to-air ratio, remembering
+to keep the added fuel
+
+59
+00:04:13.663 --> 00:04:20.034
+mass on the hot outlet side;
+here that gives 0.03607.
+
+60
+00:04:20.084 --> 00:04:22.663
+Watch the turbine highlight next.
+
+61
+00:04:22.713 --> 00:04:26.767
+Turbine losses reduce the work
+you recover, so you multiply the
+
+62
+00:04:26.807 --> 00:04:31.447
+ideal temperature drop by turbine
+efficiency rather than dividing.
+
+63
+00:04:31.497 --> 00:04:34.949
+Finally the shaft power balance
+links compressor heating
+
+64
+00:04:34.989 --> 00:04:39.144
+directly to turbine cooling
+across the mechanical efficiency.
+
+65
+00:04:39.194 --> 00:04:47.301
+That balance fixes the turbine exit
+total temperature at 1384.4 kelvin.
+
+66
+00:04:48.973 --> 00:04:52.804
+Once the station table gives
+exit speed, you can turn the
+
+67
+00:04:52.844 --> 00:04:57.200
+cycle into thrust and fuel
+consumption in five quick lines.
+
+68
+00:04:57.250 --> 00:05:01.947
+Watch the hot exhaust leave the
+nozzle first: exit momentum is the
+
+69
+00:05:01.987 --> 00:05:07.187
+hot mass flow times exit speed,
+using 24 kilograms per second of
+
+70
+00:05:07.227 --> 00:05:18.056
+core air, fuel fraction 0.03607, and
+exit speed 1121.5 metres per second.
+
+71
+00:05:18.106 --> 00:05:23.197
+Next subtract the incoming ram drag,
+which is the inlet air flow of 24
+
+72
+00:05:23.237 --> 00:05:29.756
+kilograms per second multiplied by the
+flight speed of 250 metres per second.
+
+73
+00:05:29.806 --> 00:05:33.384
+Now check the pressure thrust
+term at the exit plane.
+
+74
+00:05:33.434 --> 00:05:37.454
+Because this design nozzle
+expands cleanly to ambient static
+
+75
+00:05:37.494 --> 00:05:42.648
+pressure, the exit pressure difference
+is zero and this term drops out.
+
+76
+00:05:42.698 --> 00:05:47.629
+To measure fuel economy, divide the
+physical fuel flow by the free thrust
+
+77
+00:05:47.669 --> 00:05:52.990
+and multiply by one million to convert
+into milligrams per newton second.
+
+78
+00:05:53.040 --> 00:05:59.312
+Combining those lines gives a design
+free thrust of 21.89 kilonewtons and
+
+79
+00:05:59.352 --> 00:06:06.015
+a thrust specific fuel consumption of
+39.55 milligrams per newton second.
+
+80
+00:06:07.685 --> 00:06:12.078
+Here is a design question before the
+curves move: if you can pick any
+
+81
+00:06:12.118 --> 00:06:17.415
+compressor pressure ratio for a real
+turbojet, which value should you choose?
+
+82
+00:06:17.465 --> 00:06:20.433
+Watch the left plot
+trace specific thrust as
+
+83
+00:06:20.473 --> 00:06:24.378
+compressor pressure ratio
+increases from low values.
+
+84
+00:06:24.428 --> 00:06:28.126
+Notice the clear peak on
+that specific thrust curve.
+
+85
+00:06:28.176 --> 00:06:31.608
+Choosing this pressure ratio
+minimises the air mass
+
+86
+00:06:31.648 --> 00:06:35.216
+flow required for a fixed
+thrust, giving the smallest
+
+87
+00:06:35.256 --> 00:06:39.623
+intake face at fixed inlet
+conditions and face Mach number.
+
+88
+00:06:39.673 --> 00:06:42.937
+Now watch the right plot
+draw thrust specific fuel
+
+89
+00:06:42.977 --> 00:06:46.564
+consumption across the
+very same pressure ratios.
+
+90
+00:06:46.614 --> 00:06:50.389
+Right at the specific thrust
+peak, fuel consumption is still
+
+91
+00:06:50.429 --> 00:06:55.357
+dropping steeply because higher
+compression improves thermal efficiency.
+
+92
+00:06:55.407 --> 00:06:59.862
+Watch the operating dot slide rightward
+from the specific thrust peak
+
+93
+00:06:59.902 --> 00:07:05.790
+toward the fuel minimum while the required
+air flow for 22 kilonewtons grows.
+
+94
+00:07:05.840 --> 00:07:11.045
+Real engine design is always a compromise
+between compact size and low fuel
+
+95
+00:07:11.085 --> 00:07:16.890
+burn, so always read the actual cycle
+curves rather than guessing one optimum.
+
+96
+00:07:18.564 --> 00:07:22.784
+Parametric cycle analysis gives
+thrust per kilogram of air, so
+
+97
+00:07:22.824 --> 00:07:27.914
+sizing begins by scaling the aircraft
+requirement down to one engine.
+
+98
+00:07:27.964 --> 00:07:32.058
+Watch the twin-engine aircraft
+demand appear first: together
+
+99
+00:07:32.098 --> 00:07:38.166
+the two engines must deliver 39.6
+kilonewtons of installed thrust.
+
+100
+00:07:38.216 --> 00:07:42.199
+First divide that total evenly
+between the two nacelles.
+
+101
+00:07:42.249 --> 00:07:45.238
+Each engine is responsible for 19.8
+
+102
+00:07:45.278 --> 00:07:48.776
+kilonewtons of installed
+thrust at the mission point.
+
+103
+00:07:48.826 --> 00:07:53.066
+Next account for installation
+drag from the nacelle and inlet.
+
+104
+00:07:53.116 --> 00:07:58.338
+Dividing the installed thrust by
+the installation ratio of 0.90
+
+105
+00:07:58.378 --> 00:08:04.123
+raises the required uninstalled free
+thrust to 22 kilonewtons per engine.
+
+106
+00:08:04.173 --> 00:08:08.706
+Finally divide that 22000 newtons
+by the specific free thrust
+
+107
+00:08:08.746 --> 00:08:14.035
+of 880 newtons per kilogram per
+second from the cycle table.
+
+108
+00:08:14.085 --> 00:08:18.596
+That single division fixes the
+required air mass flow at 25
+
+109
+00:08:18.636 --> 00:08:24.139
+kilograms per second, locking the physical
+scale of every area in the engine.
+
+110
+00:08:25.819 --> 00:08:29.783
+Watch the left plot build the
+dimensionless mass flow parameter
+
+111
+00:08:29.823 --> 00:08:34.431
+against Mach number, keeping the
+gas constant outside the function.
+
+112
+00:08:34.481 --> 00:08:39.727
+At low subsonic speed, the flow
+parameter rises smoothly from zero.
+
+113
+00:08:39.777 --> 00:08:44.570
+Now watch the dot climb the left
+slope while the duct sketch narrows.
+
+114
+00:08:44.620 --> 00:08:47.525
+For fixed mass flow and
+total conditions, a
+
+115
+00:08:47.565 --> 00:08:51.340
+larger flow parameter fits
+through a smaller area.
+
+116
+00:08:51.390 --> 00:08:54.366
+At Mach 1, watch the curve reach its flat
+
+117
+00:08:54.406 --> 00:08:58.193
+peak as the duct pinches
+to its narrowest throat.
+
+118
+00:08:58.243 --> 00:09:03.371
+No larger mass flow can pass through
+that area at those total conditions.
+
+119
+00:09:03.421 --> 00:09:09.479
+Push past Mach 1 onto the supersonic
+slope, and the flow parameter drops again.
+
+120
+00:09:09.529 --> 00:09:12.777
+Density falls faster than
+velocity rises, so the
+
+121
+00:09:12.817 --> 00:09:16.523
+duct must open out to keep
+accelerating the flow.
+
+122
+00:09:16.573 --> 00:09:20.310
+Now watch a horizontal
+line cut the curve twice.
+
+123
+00:09:20.360 --> 00:09:25.546
+A positive flow parameter below the
+sonic peak always admits two Mach
+
+124
+00:09:25.586 --> 00:09:31.996
+roots, one subsonic and one supersonic,
+so geometry selects the physical branch.
+
+125
+00:09:33.676 --> 00:09:36.768
+Let us put the flow
+parameter to work by sizing
+
+126
+00:09:36.808 --> 00:09:40.223
+the turbine inlet area
+at choked station four.
+
+127
+00:09:40.273 --> 00:09:44.817
+Watch the hot core stream
+gather first: with 25 kilograms
+
+128
+00:09:44.857 --> 00:09:49.747
+per second of air and a fuel
+fraction of 0.03, the hot
+
+129
+00:09:49.787 --> 00:09:56.040
+mass flow crossing station four
+is 25.75 kilograms per second.
+
+130
+00:09:56.090 --> 00:09:59.501
+Next evaluate the dimensionless
+flow parameter at
+
+131
+00:09:59.541 --> 00:10:04.611
+Mach 1 for hot gas with
+specific heat ratio 1.30.
+
+132
+00:10:04.661 --> 00:10:11.529
+That sonic peak is 0.6673, a number
+worth keeping on your exam sheet.
+
+133
+00:10:11.579 --> 00:10:15.484
+Now substitute every value
+in strict SI units into the
+
+134
+00:10:15.524 --> 00:10:21.510
+continuity area formula: 25.75
+kilograms per second times the
+
+135
+00:10:21.550 --> 00:10:33.449
+square root of 287 times 1500 kelvin,
+divided by 600000 pascals times 0.6673.
+
+136
+00:10:33.499 --> 00:10:36.480
+Carrying out that single division gives a
+
+137
+00:10:36.520 --> 00:10:41.659
+turbine inlet area of
+0.0422 square metres.
+
+138
+00:10:41.709 --> 00:10:44.003
+Always check that your pressure is in
+
+139
+00:10:44.043 --> 00:10:47.358
+pascals rather than bar
+before pressing equals.
+
+140
+00:10:49.044 --> 00:10:52.459
+To size the compressor exit
+at station three, you need
+
+141
+00:10:52.499 --> 00:10:56.241
+static conditions rather
+than total conditions alone.
+
+142
+00:10:56.291 --> 00:11:00.191
+Look at the compressor exit
+highlighted on the engine sketch:
+
+143
+00:11:00.231 --> 00:11:04.390
+under the repeating-row, repeating-stage
+assumption, the absolute
+
+144
+00:11:04.430 --> 00:11:10.788
+flow speed stays equal from inlet to
+exit, here 165 metres per second.
+
+145
+00:11:10.838 --> 00:11:15.874
+First recover the static temperature at
+station three by subtracting the kinetic
+
+146
+00:11:15.914 --> 00:11:24.448
+energy term from the total temperature of
+715 kelvin, using specific heat 1004.5.
+
+147
+00:11:24.498 --> 00:11:29.846
+That lowers the static
+temperature to 701.4 kelvin.
+
+148
+00:11:29.896 --> 00:11:33.718
+Next compute the local speed
+of sound at station three from
+
+149
+00:11:33.758 --> 00:11:40.587
+the square root of 1.4 times 287
+times that static temperature.
+
+150
+00:11:40.637 --> 00:11:43.179
+Hotter compressor exit air carries a much
+
+151
+00:11:43.219 --> 00:11:46.466
+higher speed of sound
+than the cold inlet air.
+
+152
+00:11:46.516 --> 00:11:51.122
+Dividing 165 metres per
+second by that higher
+
+153
+00:11:51.162 --> 00:11:56.226
+speed of sound gives an
+exit Mach number of 0.311.
+
+154
+00:11:56.276 --> 00:12:01.536
+Equal absolute speed never means equal
+Mach number inside a compressor.
+
+155
+00:12:03.220 --> 00:12:06.296
+Sizing the turbine exit
+at station five is a
+
+156
+00:12:06.336 --> 00:12:10.652
+common exam trap because total
+drop alone is not enough.
+
+157
+00:12:10.702 --> 00:12:14.535
+Watch the stage loading formula
+appear first, linking the
+
+158
+00:12:14.575 --> 00:12:19.139
+specific enthalpy drop per stage
+to the square of blade speed.
+
+159
+00:12:19.189 --> 00:12:23.824
+Our turbine drops 540
+kelvin across three equal
+
+160
+00:12:23.864 --> 00:12:28.535
+stages with a loading
+coefficient of 1.2 per stage.
+
+161
+00:12:28.585 --> 00:12:31.448
+Always divide the total
+drop by the number of
+
+162
+00:12:31.488 --> 00:12:36.353
+stages before solving,
+giving 180 kelvin per stage.
+
+163
+00:12:36.403 --> 00:12:44.948
+Now take the square root of specific heat
+1200 times 180 kelvin divided by 1.2.
+
+164
+00:12:44.998 --> 00:12:50.409
+That fixes the mean blade speed
+at 424 metres per second.
+
+165
+00:12:50.459 --> 00:12:55.062
+Look at the final line on the board,
+where the calculation has to pause.
+
+166
+00:12:55.112 --> 00:12:58.199
+Even with zero exit
+swirl, blade speed alone
+
+167
+00:12:58.239 --> 00:13:02.284
+never gives the axial
+velocity at station five.
+
+168
+00:13:02.334 --> 00:13:06.645
+You still need a flow coefficient
+or a supplied turbine chart to
+
+169
+00:13:06.685 --> 00:13:11.793
+recover exit speed and Mach number,
+so state that extra input clearly.
+
+170
+00:13:13.463 --> 00:13:17.744
+Everything changes once sizing is
+finished and the metal is cut.
+
+171
+00:13:17.794 --> 00:13:21.506
+Start with the first item on
+the list: every flow area
+
+172
+00:13:21.546 --> 00:13:25.258
+is now permanently fixed,
+except for any nozzle throat
+
+173
+00:13:25.298 --> 00:13:29.331
+or exit section explicitly
+controlled by an actuator.
+
+174
+00:13:29.381 --> 00:13:33.214
+Next look at item two, the
+component assumptions.
+
+175
+00:13:33.264 --> 00:13:37.627
+Throughout the course off-design
+model, component efficiencies,
+
+176
+00:13:37.667 --> 00:13:42.100
+burner and nozzle total pressure
+recoveries, gas properties, and
+
+177
+00:13:42.140 --> 00:13:47.522
+the small fuel factor inside design
+ratios all hold their design values.
+
+178
+00:13:47.572 --> 00:13:52.890
+Item three highlights the choked turbine
+entrances: station four, along with
+
+179
+00:13:52.930 --> 00:13:58.991
+station forty-five in a twin-spool engine,
+remain choked across normal operation.
+
+180
+00:13:59.041 --> 00:14:04.007
+Finally look at what still moves when
+the aircraft flies away from design.
+
+181
+00:14:04.057 --> 00:14:07.137
+Only the flight condition,
+the throttle firing
+
+182
+00:14:07.177 --> 00:14:10.461
+temperature, and any
+scheduled nozzle area act as
+
+183
+00:14:10.501 --> 00:14:16.007
+independent inputs; everything else
+becomes a coupled output you must solve.

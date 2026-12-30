@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:03.293
+Un cambio de temperatura no es una fuerza:
+
+2
+00:00:03.333 --> 00:00:06.588
+es una deformación que
+la barra quiere tener.
+
+3
+00:00:06.638 --> 00:00:09.704
+En este vídeo vemos cómo
+entra en el método y,
+
+4
+00:00:09.744 --> 00:00:13.404
+sobre todo, cuándo produce
+tensiones y cuándo no.
+
+5
+00:00:15.086 --> 00:00:20.921
+Una barra libre que se calienta se
+alarga alfa por delta T, sin tensión.
+
+6
+00:00:20.971 --> 00:00:25.670
+La tensión depende solo de la parte
+mecánica de la deformación: E por
+
+7
+00:00:25.710 --> 00:00:31.691
+épsilon menos épsilon cero, que escribimos
+como E épsilon más una tensión inicial.
+
+8
+00:00:31.741 --> 00:00:35.515
+Esa tensión inicial vale
+menos E alfa delta T.
+
+9
+00:00:35.565 --> 00:00:40.330
+Es la tensión que tendría la barra
+con los extremos bloqueados: para un
+
+10
+00:00:40.370 --> 00:00:47.082
+aluminio calentado sesenta grados,
+menos 96.6 megapascales, de compresión.
+
+11
+00:00:48.770 --> 00:00:51.133
+El axil pasa a ser la rigidez por el
+
+12
+00:00:51.173 --> 00:00:54.728
+alargamiento más el área
+por la tensión inicial.
+
+13
+00:00:54.778 --> 00:01:00.362
+Al ensamblar, el término térmico es
+conocido y se pasa al lado de las cargas.
+
+14
+00:01:00.412 --> 00:01:05.165
+En dos dimensiones se gira igual
+que la rigidez, y queda sigma
+
+15
+00:01:05.205 --> 00:01:10.035
+cero por el área por el vector
+c, s, menos c, menos s; al
+
+16
+00:01:10.075 --> 00:01:16.301
+calentar, estas fuerzas separan los
+nodos, como haría la barra al dilatarse.
+
+17
+00:01:16.351 --> 00:01:21.133
+Y tras resolver, la tensión de
+cada barra es la inicial más E por
+
+18
+00:01:21.173 --> 00:01:26.495
+la deformación: olvidar sumar sigma
+cero es el error más frecuente.
+
+19
+00:01:28.173 --> 00:01:33.506
+La regla general: una deformación inicial
+produce tensiones solo si el campo
+
+20
+00:01:33.546 --> 00:01:39.410
+de dilatación libre es incompatible con
+los apoyos o con la propia estructura.
+
+21
+00:01:39.460 --> 00:01:44.764
+En una estructura isostática los axiles
+salen del equilibrio, y sin cargas
+
+22
+00:01:44.804 --> 00:01:50.426
+el equilibrio da axil nulo: la dilatación
+se acomoda con desplazamientos.
+
+23
+00:01:50.476 --> 00:01:55.702
+Una estructura de un solo material con
+incremento uniforme se dilata como una
+
+24
+00:01:55.742 --> 00:02:01.563
+homotecia; si los apoyos la permiten, no
+hay tensiones aunque sea hiperestática.
+
+25
+00:02:01.613 --> 00:02:05.291
+En cambio, dos materiales
+con coeficientes distintos
+
+26
+00:02:05.331 --> 00:02:09.398
+unidos de forma redundante
+sí desarrollan tensiones.
+
+27
+00:02:09.448 --> 00:02:15.329
+Y el caso extremo es la barra entre dos
+paredes, con la tensión inicial completa.
+
+28
+00:02:17.005 --> 00:02:20.910
+Cada tramo se alarga por el
+axil y por la temperatura, y la
+
+29
+00:02:20.950 --> 00:02:24.854
+compatibilidad dice que el
+alargamiento total es cero entre
+
+30
+00:02:24.894 --> 00:02:29.924
+paredes rígidas; el axil es el mismo
+en los dos tramos por equilibrio.
+
+31
+00:02:29.974 --> 00:02:33.863
+Despejando, el axil es menos
+delta T por la suma de alfa
+
+32
+00:02:33.903 --> 00:02:38.320
+por longitud, dividido entre
+la suma de las flexibilidades.
+
+33
+00:02:38.370 --> 00:02:44.540
+Con los datos sale un axil de menos
+9.07 kilonewtons, de compresión, y una
+
+34
+00:02:44.580 --> 00:02:51.345
+tensión de menos 90.7 megapascales en
+ambos tramos, porque tienen la misma área.
+
+35
+00:02:53.027 --> 00:02:56.976
+Para el oral, ten clara la
+respuesta a estas preguntas.
+
+36
+00:02:57.026 --> 00:02:59.933
+El signo de la tensión
+inicial: es la tensión
+
+37
+00:02:59.973 --> 00:03:03.597
+con la barra bloqueada, de
+compresión al calentar.
+
+38
+00:03:03.647 --> 00:03:07.391
+Cómo entra la temperatura:
+fuerzas nodales equivalentes a
+
+39
+00:03:07.431 --> 00:03:11.630
+la derecha, y la tensión inicial
+sumada en el postproceso.
+
+40
+00:03:11.680 --> 00:03:15.315
+Por qué la estructura
+isostática no tiene tensiones
+
+41
+00:03:15.355 --> 00:03:19.379
+térmicas: el equilibrio sin
+cargas da axiles nulos.
+
+42
+00:03:19.429 --> 00:03:22.668
+Y cómo eliminas los modos
+rígidos cuando quitas los
+
+43
+00:03:22.708 --> 00:03:27.109
+desplazamientos impuestos, con
+un apoyo isostático justificado.

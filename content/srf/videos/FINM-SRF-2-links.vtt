@@ -1,0 +1,700 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:04.471
+Suppose a station sends one
+watt towards an aircraft.
+
+2
+00:00:04.521 --> 00:00:07.185
+How much arrives at the
+receiver connector?
+
+3
+00:00:07.235 --> 00:00:09.544
+Start with the transmit antenna.
+
+4
+00:00:09.594 --> 00:00:12.529
+Its gain in the aircraft
+direction tells us the
+
+5
+00:00:12.569 --> 00:00:15.894
+equivalent power a uniform
+radiator would need.
+
+6
+00:00:15.944 --> 00:00:19.626
+That is the effective
+isotropically radiated power.
+
+7
+00:00:19.676 --> 00:00:25.148
+Spread that over a sphere whose radius is
+the range to get watts per square metre.
+
+8
+00:00:25.198 --> 00:00:27.358
+Now give the receiving antenna its
+
+9
+00:00:27.398 --> 00:00:30.724
+effective aperture,
+measured in square metres.
+
+10
+00:00:30.774 --> 00:00:34.880
+Multiply the two quantities
+and the area units disappear.
+
+11
+00:00:34.930 --> 00:00:37.701
+The remaining watts are the Friis result.
+
+12
+00:00:37.751 --> 00:00:41.053
+This derivation assumes
+a far-field free-space
+
+13
+00:00:41.093 --> 00:00:44.713
+path, matched ports and
+aligned polarisation.
+
+14
+00:00:44.763 --> 00:00:49.223
+Account separately for feeder
+loss or a polarisation mismatch.
+
+15
+00:00:50.889 --> 00:00:56.153
+The linear expression contains several
+very large and very small factors.
+
+16
+00:00:56.203 --> 00:01:00.148
+On an exam, logarithms make
+the bookkeeping easier.
+
+17
+00:01:00.198 --> 00:01:05.668
+Start the budget with one absolute power
+in decibels relative to a milliwatt.
+
+18
+00:01:05.718 --> 00:01:10.398
+One watt is a thousand
+milliwatts, giving thirty dBm.
+
+19
+00:01:10.448 --> 00:01:14.415
+Add the transmit gain to get
+the equivalent radiated level.
+
+20
+00:01:14.465 --> 00:01:19.441
+Next subtract the positive free-space
+loss and any extra losses.
+
+21
+00:01:19.491 --> 00:01:21.730
+Add the receive gain once.
+
+22
+00:01:21.780 --> 00:01:26.132
+The slide uses 32.5 as
+a rounded constant with
+
+23
+00:01:26.172 --> 00:01:29.799
+frequency in megahertz
+and range in kilometres.
+
+24
+00:01:29.849 --> 00:01:32.043
+Inserting gigahertz there without
+
+25
+00:01:32.083 --> 00:01:35.548
+conversion moves the
+answer by sixty decibels.
+
+26
+00:01:35.598 --> 00:01:41.115
+You can avoid the constant entirely by
+using range and wavelength in metres.
+
+27
+00:01:42.793 --> 00:01:46.834
+The ten gigahertz example
+asks for maximum range.
+
+28
+00:01:46.884 --> 00:01:51.117
+At the limit the received power
+is exactly the sensitivity.
+
+29
+00:01:51.167 --> 00:01:57.491
+Rearrange Friis by taking the square root
+and leave wavelength over four pi outside.
+
+30
+00:01:57.541 --> 00:02:03.112
+Both antennas have thirty dBi of
+gain, which means one thousand each.
+
+31
+00:02:03.162 --> 00:02:06.368
+Convert minus fifty dBm carefully.
+
+32
+00:02:06.418 --> 00:02:11.945
+It gives ten to the minus five milliwatts,
+or ten to the minus eight watts.
+
+33
+00:02:11.995 --> 00:02:14.416
+With a one watt transmitter, the ratio
+
+34
+00:02:14.456 --> 00:02:17.914
+inside the square root is
+ten to the fourteenth.
+
+35
+00:02:17.964 --> 00:02:20.604
+Use three centimetres for wavelength.
+
+36
+00:02:20.654 --> 00:02:24.636
+The result is about 23.87 kilometres.
+
+37
+00:02:24.686 --> 00:02:27.911
+Check by counting the
+available loss on the right.
+
+38
+00:02:27.961 --> 00:02:33.273
+With the rounded course constant
+you get 23.71 kilometres.
+
+39
+00:02:34.951 --> 00:02:40.547
+Now fix the distance at six kilometres
+and ask what the receiver must detect.
+
+40
+00:02:40.597 --> 00:02:46.244
+The transmitter supplies 25
+milliwatts at 2.45 gigahertz.
+
+41
+00:02:46.294 --> 00:02:51.455
+Ten log of 25 is 13.98 dBm.
+
+42
+00:02:51.505 --> 00:02:56.388
+Write 2450 megahertz in
+the loss expression.
+
+43
+00:02:56.438 --> 00:02:59.391
+The product of frequency
+and distance gives a
+
+44
+00:02:59.431 --> 00:03:05.500
+free-space loss of 115.85
+decibels after conversion.
+
+45
+00:03:05.550 --> 00:03:12.334
+Add the two antenna gains of 2.15
+dBi each and subtract that loss.
+
+46
+00:03:12.384 --> 00:03:17.515
+The available signal is minus 97.57 dBm.
+
+47
+00:03:17.565 --> 00:03:21.357
+Would a receiver specified
+at minus 95 work?
+
+48
+00:03:21.407 --> 00:03:24.699
+Its threshold lies above
+the available signal.
+
+49
+00:03:24.749 --> 00:03:31.363
+A receiver rated at minus 100 would
+pass with about 2.43 decibels to spare.
+
+50
+00:03:31.413 --> 00:03:34.288
+Always state the direction
+of the inequality.
+
+51
+00:03:35.952 --> 00:03:41.064
+A second link runs ten kilometres
+at five gigahertz in heavy rain.
+
+52
+00:03:41.114 --> 00:03:43.178
+First solve the dry case.
+
+53
+00:03:43.228 --> 00:03:46.176
+Fifty milliwatts and the
+same pair of antenna
+
+54
+00:03:46.216 --> 00:03:51.945
+gains give minus 105.19
+dBm after free-space loss.
+
+55
+00:03:51.995 --> 00:03:54.964
+On page fifty find five gigahertz between
+
+56
+00:03:55.004 --> 00:03:58.804
+one and ten on the
+logarithmic frequency scale.
+
+57
+00:03:58.854 --> 00:04:02.958
+Move up to the curve marked one
+hundred millimetres per hour.
+
+58
+00:04:03.008 --> 00:04:05.581
+This is the second curve from the top.
+
+59
+00:04:05.631 --> 00:04:09.957
+Read across to roughly three
+tenths of a decibel per kilometre.
+
+60
+00:04:10.007 --> 00:04:12.508
+Multiply by ten wet kilometres, then
+
+61
+00:04:12.548 --> 00:04:15.933
+subtract three decibels
+from the dry level.
+
+62
+00:04:15.983 --> 00:04:21.394
+A threshold around minus
+108.2 dBm is required.
+
+63
+00:04:21.444 --> 00:04:25.780
+Report your actual graph reading
+because the curves are coarse.
+
+64
+00:04:27.470 --> 00:04:31.380
+The other plot on that page
+has a different vertical axis.
+
+65
+00:04:31.430 --> 00:04:35.017
+It gives a total zenith
+attenuation in decibels.
+
+66
+00:04:35.067 --> 00:04:38.896
+Multiplying it by path length
+would give the wrong units.
+
+67
+00:04:38.946 --> 00:04:44.163
+Also check that a vertical path through
+the atmosphere describes your actual link.
+
+68
+00:04:44.213 --> 00:04:48.371
+For this exercise we used the
+rain graph for the stated path.
+
+69
+00:04:48.421 --> 00:04:52.416
+A separate applicable total
+gas loss would enter once.
+
+70
+00:04:52.466 --> 00:04:57.449
+Suppose the selected receiver
+needs minus 110 dBm.
+
+71
+00:04:57.499 --> 00:05:01.634
+Subtract that threshold from minus 108.2
+
+72
+00:05:01.674 --> 00:05:05.566
+and obtain 1.8 decibels
+of remaining margin.
+
+73
+00:05:05.616 --> 00:05:09.981
+Now increase the assumed rain
+reading by a tenth per kilometre.
+
+74
+00:05:10.031 --> 00:05:15.626
+Ten kilometres consume one more
+decibel, leaving only 0.8.
+
+75
+00:05:17.304 --> 00:05:20.868
+Replace the receiving station
+with a passive target.
+
+76
+00:05:20.918 --> 00:05:26.270
+It receives some of the incident field and
+scatters energy in different directions.
+
+77
+00:05:26.320 --> 00:05:29.387
+Only a small portion returns to the radar.
+
+78
+00:05:29.437 --> 00:05:33.727
+The outbound density already
+falls with the square of range.
+
+79
+00:05:33.777 --> 00:05:37.991
+The scattered wave then spreads
+over another expanding sphere.
+
+80
+00:05:38.041 --> 00:05:42.327
+Multiplying these effects explains
+the fourth power of range.
+
+81
+00:05:42.377 --> 00:05:46.347
+Follow the orange curve to
+a range multiplier of two.
+
+82
+00:05:46.397 --> 00:05:52.149
+The echo loses about twelve decibels,
+compared with six for a direct radio link.
+
+83
+00:05:52.199 --> 00:05:54.583
+This is a useful diagnostic.
+
+84
+00:05:54.633 --> 00:05:58.605
+If your radar calculation loses
+only six decibels when range
+
+85
+00:05:58.645 --> 00:06:03.675
+doubles, look for a missing return
+leg before checking the arithmetic.
+
+86
+00:06:05.333 --> 00:06:11.063
+The radar cross section packages the
+target behaviour into one effective area.
+
+87
+00:06:11.113 --> 00:06:14.348
+In the far field, compare
+the scattered field measured
+
+88
+00:06:14.388 --> 00:06:18.135
+back at the radar with the
+incident field at the target.
+
+89
+00:06:18.185 --> 00:06:23.596
+Square the magnitude ratio and multiply
+by the area of the return sphere.
+
+90
+00:06:23.646 --> 00:06:26.600
+The result has units of square metres.
+
+91
+00:06:26.650 --> 00:06:31.260
+A complex aircraft can produce very
+different returns at different viewing
+
+92
+00:06:31.300 --> 00:06:36.489
+angles because contributions from its
+surfaces combine with different phases.
+
+93
+00:06:36.539 --> 00:06:39.432
+Frequency also changes those phases.
+
+94
+00:06:39.482 --> 00:06:43.037
+If a data sheet uses decibels
+relative to a square
+
+95
+00:06:43.077 --> 00:06:47.668
+metre, take ten log of the
+numerical area in square metres.
+
+96
+00:06:47.718 --> 00:06:54.741
+A target of 140 square metres
+gives about 21.46 in those units.
+
+97
+00:06:56.419 --> 00:06:58.979
+Now assemble the complete equation.
+
+98
+00:06:59.029 --> 00:07:01.922
+Multiply the transmitted watts by transmit
+
+99
+00:07:01.962 --> 00:07:05.664
+gain, target cross section
+and receive aperture.
+
+100
+00:07:05.714 --> 00:07:09.151
+Divide by the areas of
+both spreading spheres.
+
+101
+00:07:09.201 --> 00:07:13.122
+Replacing aperture by gain
+times wavelength squared over
+
+102
+00:07:13.162 --> 00:07:17.828
+four pi produces three factors
+of four pi in the denominator.
+
+103
+00:07:17.878 --> 00:07:20.816
+The common antenna gain appears twice.
+
+104
+00:07:20.866 --> 00:07:24.498
+The slide defines an extra
+loss for a single leg.
+
+105
+00:07:24.548 --> 00:07:27.264
+When the path is reciprocal, multiply that
+
+106
+00:07:27.304 --> 00:07:30.607
+factor by itself to
+represent the round trip.
+
+107
+00:07:30.657 --> 00:07:34.054
+A square root of ten is
+five decibels on each
+
+108
+00:07:34.094 --> 00:07:38.109
+leg, so the complete extra
+loss is ten decibels.
+
+109
+00:07:38.159 --> 00:07:43.713
+Read the label carefully if a problem
+supplies an already combined system loss.
+
+110
+00:07:45.401 --> 00:07:48.576
+Work the numbers in two independent ways.
+
+111
+00:07:48.626 --> 00:07:50.935
+First use the linear equation.
+
+112
+00:07:50.985 --> 00:07:55.913
+At 2.4 gigahertz the wavelength
+is one eighth of a metre.
+
+113
+00:07:55.963 --> 00:08:01.002
+Transmit one hundred watts and use
+one thousand for each antenna gain.
+
+114
+00:08:01.052 --> 00:08:05.295
+Insert a cross section
+of 140 square metres.
+
+115
+00:08:05.345 --> 00:08:09.749
+The range is one thousand metres,
+raised to the fourth power.
+
+116
+00:08:09.799 --> 00:08:14.618
+The one-way loss squared contributes
+a further ten in the denominator.
+
+117
+00:08:14.668 --> 00:08:17.904
+This gives just over eleven nanowatts.
+
+118
+00:08:17.954 --> 00:08:21.476
+To express that in dBm,
+multiply watts by one
+
+119
+00:08:21.516 --> 00:08:25.428
+thousand before taking
+ten times the logarithm.
+
+120
+00:08:25.478 --> 00:08:29.905
+The answer is minus 49.58 dBm.
+
+121
+00:08:29.955 --> 00:08:35.742
+A result thirty decibels lower probably
+used watts as the logarithmic reference.
+
+122
+00:08:37.424 --> 00:08:39.811
+For the second method take the exact
+
+123
+00:08:39.851 --> 00:08:43.167
+geometry instead of a
+rounded loss constant.
+
+124
+00:08:43.217 --> 00:08:46.500
+The slide defines a path
+factor as wavelength
+
+125
+00:08:46.540 --> 00:08:51.173
+divided by four pi times range,
+expressed with twenty log.
+
+126
+00:08:51.223 --> 00:08:52.521
+It is negative.
+
+127
+00:08:52.571 --> 00:08:57.332
+At one kilometre this is about
+minus one hundred decibels per leg.
+
+128
+00:08:57.382 --> 00:09:00.693
+The target term is ten
+log of four pi times
+
+129
+00:09:00.733 --> 00:09:04.512
+cross section divided
+by wavelength squared.
+
+130
+00:09:04.562 --> 00:09:07.672
+That gives about fifty
+and a half decibels.
+
+131
+00:09:07.722 --> 00:09:11.333
+Start with fifty dBm of transmitted power.
+
+132
+00:09:11.383 --> 00:09:14.061
+Add sixty decibels of antenna gains, both
+
+133
+00:09:14.101 --> 00:09:17.965
+negative spreading terms and
+the target contribution.
+
+134
+00:09:18.015 --> 00:09:21.037
+Subtract ten more for extra losses.
+
+135
+00:09:21.087 --> 00:09:26.855
+Within rounding, this
+confirms minus 49.58 dBm.
+
+136
+00:09:28.537 --> 00:09:34.357
+To turn the radar equation into a range,
+set received power equal to the threshold.
+
+137
+00:09:34.407 --> 00:09:39.532
+Move the fourth power of range to the
+other side, then take a fourth root.
+
+138
+00:09:39.582 --> 00:09:43.382
+Hold wavelength, target
+and extra losses fixed.
+
+139
+00:09:43.432 --> 00:09:46.578
+Doubling peak power gives
+only the fourth root
+
+140
+00:09:46.618 --> 00:09:50.224
+of two in range, roughly
+nineteen percent more.
+
+141
+00:09:50.274 --> 00:09:55.307
+To double detection range you need a
+factor of sixteen inside that root.
+
+142
+00:09:55.357 --> 00:09:57.852
+Sixteen times the power works.
+
+143
+00:09:57.902 --> 00:10:03.234
+Four times the common antenna gain also
+works because gain appears squared.
+
+144
+00:10:03.284 --> 00:10:07.742
+Before declaring a target
+observable, check another condition.
+
+145
+00:10:07.792 --> 00:10:10.354
+A strong echo can arrive after the next
+
+146
+00:10:10.394 --> 00:10:13.947
+pulse, which makes the
+measured range ambiguous.
+
+147
+00:10:13.997 --> 00:10:17.097
+The radar lesson handles that timing test.

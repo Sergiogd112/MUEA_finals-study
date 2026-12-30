@@ -1,0 +1,970 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:05.022
+Imagine two instruments giving
+different accounts of the same flight.
+
+2
+00:00:05.072 --> 00:00:07.405
+Your compass says the nose points
+
+3
+00:00:07.445 --> 00:00:11.389
+northeast, while GPS puts
+the path farther east.
+
+4
+00:00:11.439 --> 00:00:14.052
+What moved the aircraft sideways?
+
+5
+00:00:14.102 --> 00:00:17.464
+Start with a dot
+representing zero velocity.
+
+6
+00:00:17.514 --> 00:00:23.168
+Draw an arrow for true airspeed along the
+heading, the direction the nose points.
+
+7
+00:00:23.218 --> 00:00:25.936
+From that same origin draw a second arrow
+
+8
+00:00:25.976 --> 00:00:29.623
+representing ground speed
+along the actual track.
+
+9
+00:00:29.673 --> 00:00:33.523
+The missing arrow joins the
+air tip to the ground tip.
+
+10
+00:00:33.573 --> 00:00:38.169
+It tells you exactly what the moving
+air contributed during each hour.
+
+11
+00:00:38.219 --> 00:00:41.224
+This construction is useful
+because you can check the
+
+12
+00:00:41.264 --> 00:00:44.946
+direction of your arithmetic
+before touching a calculator.
+
+13
+00:00:44.996 --> 00:00:49.697
+A difference of speed readings alone
+would throw away the sideways motion.
+
+14
+00:00:49.747 --> 00:00:54.772
+Work clockwise from a common north
+and keep your calculator in degrees.
+
+15
+00:00:56.450 --> 00:01:01.152
+Write a velocity as an east component
+followed by a north component.
+
+16
+00:01:01.202 --> 00:01:07.047
+Since a compass angle begins at north,
+sine gives east and cosine gives north.
+
+17
+00:01:07.097 --> 00:01:10.776
+Check that zero degrees
+gives no east component.
+
+18
+00:01:10.826 --> 00:01:16.285
+Our ground reading is 130 kt on track 070.
+
+19
+00:01:16.335 --> 00:01:21.108
+The air reading is 100 kt on heading 060.
+
+20
+00:01:21.158 --> 00:01:25.125
+Form the east difference by
+subtracting a hundred times sine of
+
+21
+00:01:25.165 --> 00:01:29.966
+sixty degrees from a hundred and
+thirty times sine of seventy degrees.
+
+22
+00:01:30.016 --> 00:01:34.137
+That gives about 35.56 kt east.
+
+23
+00:01:34.187 --> 00:01:38.992
+Repeat with cosines to
+get minus 5.54 kt north.
+
+24
+00:01:39.042 --> 00:01:41.309
+Look at the short orange arrow.
+
+25
+00:01:41.359 --> 00:01:45.031
+Its slight downward slope
+confirms that the wind pushes us
+
+26
+00:01:45.071 --> 00:01:49.452
+south even though both complete
+velocities point north of east.
+
+27
+00:01:51.114 --> 00:01:53.581
+Finish the answer in two steps.
+
+28
+00:01:53.631 --> 00:01:58.683
+The magnitude is the square root of
+the sum of the two squared components.
+
+29
+00:01:58.733 --> 00:02:02.156
+Substituting gives almost 36 kt.
+
+30
+00:02:02.206 --> 00:02:05.664
+A weather report specifies
+where the wind comes from, so
+
+31
+00:02:05.704 --> 00:02:09.489
+reverse both components before
+calculating the bearing.
+
+32
+00:02:09.539 --> 00:02:13.367
+Feed the reversed east component
+into the first argument of
+
+33
+00:02:13.407 --> 00:02:17.952
+the two argument arctangent, and
+reversed north into the second.
+
+34
+00:02:18.002 --> 00:02:20.696
+Wrap the result into a full turn.
+
+35
+00:02:20.746 --> 00:02:26.620
+Our answer is wind from
+about 279° at 36 kt.
+
+36
+00:02:26.670 --> 00:02:32.542
+With a basic calculator, use the acute
+angle between the reversed arrow and west.
+
+37
+00:02:32.592 --> 00:02:41.044
+It is the inverse tangent of 5.54 divided
+by 35.56, just under nine degrees.
+
+38
+00:02:41.094 --> 00:02:44.726
+Start at west and move nine
+degrees towards north.
+
+39
+00:02:44.776 --> 00:02:47.679
+The independent quadrant check agrees.
+
+40
+00:02:49.355 --> 00:02:53.118
+Now suppose the route is fixed
+and the heading is missing.
+
+41
+00:02:53.168 --> 00:02:57.171
+Resolve wind along the desired
+track and to its right.
+
+42
+00:02:57.221 --> 00:03:01.657
+The air vector has to cancel that
+rightward component exactly.
+
+43
+00:03:01.707 --> 00:03:05.006
+The correction angle follows
+from inverse sine, then
+
+44
+00:03:05.046 --> 00:03:08.992
+the forward projection plus
+tailwind gives ground speed.
+
+45
+00:03:09.042 --> 00:03:14.532
+Try flying due east at a hundred knots
+through a northerly wind of twenty knots.
+
+46
+00:03:14.582 --> 00:03:17.681
+Looking east, south lies on your right.
+
+47
+00:03:17.731 --> 00:03:21.500
+The wind pushes right with
+no forward contribution.
+
+48
+00:03:21.550 --> 00:03:28.344
+Turn left by the inverse sine of one
+fifth, giving a heading near 78.5°.
+
+49
+00:03:28.394 --> 00:03:32.267
+The forward component
+drops to about 98 kt.
+
+50
+00:03:32.317 --> 00:03:34.240
+Check feasibility too.
+
+51
+00:03:34.290 --> 00:03:37.498
+A crosswind greater than
+true airspeed cannot be
+
+52
+00:03:37.538 --> 00:03:41.949
+cancelled, and the resulting
+forward speed must be positive.
+
+53
+00:03:43.627 --> 00:03:47.294
+The next instrument sees a
+stationary beacon twice.
+
+54
+00:03:47.344 --> 00:03:52.073
+The diagram has been rotated so that
+the aircraft moves to the right.
+
+55
+00:03:52.123 --> 00:03:54.744
+Relative bearing starts at the nose.
+
+56
+00:03:54.794 --> 00:03:57.340
+Subtract heading from the north referenced
+
+57
+00:03:57.380 --> 00:04:00.748
+bearing and add a turn if
+the result is negative.
+
+58
+00:04:00.798 --> 00:04:04.222
+With no wind the heading is 310.
+
+59
+00:04:04.272 --> 00:04:09.214
+The two north referenced bearings are
+thirty degrees then sixty degrees.
+
+60
+00:04:09.264 --> 00:04:12.029
+Subtraction gives eighty
+degrees on the first
+
+61
+00:04:12.069 --> 00:04:15.412
+observation and a hundred
+and ten on the second.
+
+62
+00:04:15.462 --> 00:04:20.446
+At the first position the interior
+angle really is eighty degrees.
+
+63
+00:04:20.496 --> 00:04:24.825
+At the second position the triangle
+points back along the leg.
+
+64
+00:04:24.875 --> 00:04:30.403
+Its angle is therefore the supplement of
+a hundred and ten, or seventy degrees.
+
+65
+00:04:30.453 --> 00:04:34.024
+The remaining angle at the
+beacon is thirty degrees.
+
+66
+00:04:34.074 --> 00:04:37.067
+Check that the three add
+to a straight angle.
+
+67
+00:04:38.743 --> 00:04:41.522
+The third side is known from motion.
+
+68
+00:04:41.572 --> 00:04:44.790
+Knots are nautical miles
+per hour, so multiply
+
+69
+00:04:44.830 --> 00:04:50.139
+ground speed by elapsed
+seconds divided by 3600.
+
+70
+00:04:50.189 --> 00:04:56.642
+At 150 kt over 96 seconds, the
+baseline is four nautical miles.
+
+71
+00:04:56.692 --> 00:05:01.264
+The sine rule pairs each length with
+the sine of the opposite angle.
+
+72
+00:05:01.314 --> 00:05:03.916
+The baseline faces thirty degrees.
+
+73
+00:05:03.966 --> 00:05:07.905
+The first range, drawn in
+blue, faces seventy degrees,
+
+74
+00:05:07.945 --> 00:05:12.348
+so divide four times sine of
+seventy by sine of thirty.
+
+75
+00:05:12.398 --> 00:05:16.002
+That gives 7.52 nautical miles.
+
+76
+00:05:16.052 --> 00:05:18.666
+The later range faces eighty degrees and
+
+77
+00:05:18.706 --> 00:05:23.568
+comes out slightly longer
+at 7.88 nautical miles.
+
+78
+00:05:23.618 --> 00:05:26.833
+This is sensible because the
+second sight line points
+
+79
+00:05:26.873 --> 00:05:30.478
+farther behind the wing than
+the first pointed ahead.
+
+80
+00:05:30.528 --> 00:05:33.823
+If both observations had
+nearly the same bearing, a
+
+81
+00:05:33.863 --> 00:05:37.876
+tiny angular error could change
+the answer dramatically.
+
+82
+00:05:39.564 --> 00:05:44.064
+Which direction corrects a nose-relative
+bearing when there is drift?
+
+83
+00:05:44.114 --> 00:05:47.107
+Pause here and give a one sentence answer.
+
+84
+00:05:47.157 --> 00:05:50.227
+Add heading, then wrap to one turn.
+
+85
+00:05:50.277 --> 00:05:53.181
+Track belongs in the ground displacement.
+
+86
+00:05:53.231 --> 00:05:56.256
+The antenna rotates
+with the aircraft body.
+
+87
+00:05:57.932 --> 00:06:01.751
+Why do we need several
+antennas to find one station?
+
+88
+00:06:01.801 --> 00:06:05.943
+The ground beacon transmits
+in all horizontal directions.
+
+89
+00:06:05.993 --> 00:06:09.590
+Around 300 kilohertz the
+course uses vertically
+
+90
+00:06:09.630 --> 00:06:14.063
+polarised ground waves, so the
+receiving loop stands vertically.
+
+91
+00:06:14.113 --> 00:06:19.528
+An elemental dipole or small loop has a
+sine squared theta power pattern, peaking
+
+92
+00:06:19.568 --> 00:06:25.507
+at ninety degrees with two opposite nulls
+at zero and a hundred and eighty degrees.
+
+93
+00:06:25.557 --> 00:06:28.485
+A deep minimum is easy
+to find, but you still
+
+94
+00:06:28.525 --> 00:06:31.909
+need to choose which end
+points to the beacon.
+
+95
+00:06:31.959 --> 00:06:36.523
+Add a suitably phased signal from
+an omnidirectional sense antenna.
+
+96
+00:06:36.573 --> 00:06:39.987
+In one direction the signals
+reinforce, while in the
+
+97
+00:06:40.027 --> 00:06:44.694
+opposite direction they cancel,
+forming a cardioid with one null.
+
+98
+00:06:44.744 --> 00:06:48.942
+In an automatic direction finder,
+two perpendicular fixed loops
+
+99
+00:06:48.982 --> 00:06:53.973
+supply both directional components
+without turning an external frame.
+
+100
+00:06:55.651 --> 00:07:00.820
+In the older arrangement two external
+loops feed two internal coils.
+
+101
+00:07:00.870 --> 00:07:03.987
+A small pickup rotates between the coils.
+
+102
+00:07:04.037 --> 00:07:07.390
+Its output follows the
+cosine of arrival angle plus
+
+103
+00:07:07.430 --> 00:07:11.107
+pickup angle, with the sign
+convention shown here.
+
+104
+00:07:11.157 --> 00:07:13.323
+Set that voltage to zero.
+
+105
+00:07:13.373 --> 00:07:16.218
+The two possible solutions
+differ by half a
+
+106
+00:07:16.258 --> 00:07:19.761
+turn, which explains why
+sense is still needed.
+
+107
+00:07:19.811 --> 00:07:22.864
+A servo can seek the null automatically.
+
+108
+00:07:22.914 --> 00:07:28.495
+Electronic designs mix the channels with
+local references and filter the products.
+
+109
+00:07:28.545 --> 00:07:33.699
+Software receivers digitise the channels
+and perform the comparison numerically.
+
+110
+00:07:33.749 --> 00:07:38.567
+Whichever implementation you see,
+keep track of the aircraft axis.
+
+111
+00:07:38.617 --> 00:07:41.760
+Turn the nose twenty degrees
+clockwise at a fixed
+
+112
+00:07:41.800 --> 00:07:45.919
+position and the relative
+bearing falls by twenty degrees.
+
+113
+00:07:45.969 --> 00:07:49.653
+Adding heading restores the
+unchanged bearing from north.
+
+114
+00:07:51.315 --> 00:07:57.453
+Look inside the electronic ADF
+block diagram on deck 58 page 11.
+
+115
+00:07:57.503 --> 00:08:00.234
+Two perpendicular loops deliver voltages
+
+116
+00:08:00.274 --> 00:08:04.850
+proportional to cosine phi and
+sine phi on the radio carrier.
+
+117
+00:08:04.900 --> 00:08:08.190
+One channel mixes with
+cosine omega t and the
+
+118
+00:08:08.230 --> 00:08:12.131
+other with a ninety degree
+shifted sine omega t.
+
+119
+00:08:12.181 --> 00:08:16.440
+A one hundred and eighty degree
+hybrid combines them into an
+
+120
+00:08:16.480 --> 00:08:21.417
+amplitude modulated carrier carrying
+cosine of omega t plus phi.
+
+121
+00:08:21.467 --> 00:08:27.929
+An AM detector strips the radio carrier,
+leaving cosine of omega t plus phi.
+
+122
+00:08:27.979 --> 00:08:33.131
+Mixing again with cosine omega t
+creates a slow term plus a double
+
+123
+00:08:33.171 --> 00:08:38.713
+frequency term, so a low pass filter
+isolates one half cosine phi.
+
+124
+00:08:38.763 --> 00:08:41.767
+Finally, when plotting fixes from two NDB
+
+125
+00:08:41.807 --> 00:08:46.192
+stations, shallow crossing
+angles stretch the error zone.
+
+126
+00:08:46.242 --> 00:08:51.753
+Adding a third NDB cuts across that
+uncertainty and checks the fix.
+
+127
+00:08:53.427 --> 00:08:56.149
+Move the angle measurement to the station.
+
+128
+00:08:56.199 --> 00:08:58.728
+Imagine a lighthouse flashing in every
+
+129
+00:08:58.768 --> 00:09:02.702
+direction as its rotating
+beam passes magnetic north.
+
+130
+00:09:02.752 --> 00:09:07.407
+A quarter revolution later the
+beam reaches a vessel due east.
+
+131
+00:09:07.457 --> 00:09:11.990
+Using the lag convention of the
+polar diagram on page 18, the
+
+132
+00:09:12.030 --> 00:09:18.454
+radial equals 360 degrees times
+30 hertz times the delay delta t.
+
+133
+00:09:18.504 --> 00:09:22.390
+Take care with the alternative
+expression on page 22,
+
+134
+00:09:22.430 --> 00:09:26.256
+which writes a plus phi sign
+inside the variable tone.
+
+135
+00:09:26.306 --> 00:09:32.060
+With a five millisecond delay,
+multiply 360 by thirty and by
+
+136
+00:09:32.100 --> 00:09:38.172
+five thousandths to get radial 054,
+independent of aircraft heading.
+
+137
+00:09:38.222 --> 00:09:42.547
+In conventional VOR, the
+rotating pattern creates the 30
+
+138
+00:09:42.587 --> 00:09:47.265
+hertz AM variable tone, while
+an FM subcarrier carries the 30
+
+139
+00:09:47.305 --> 00:09:53.570
+hertz reference alongside a 1020
+hertz Morse identification tone.
+
+140
+00:09:55.244 --> 00:09:58.879
+A rotating pattern need
+not involve moving metal.
+
+141
+00:09:58.929 --> 00:10:02.140
+In conventional equipment
+phased feeds to fixed loops
+
+142
+00:10:02.180 --> 00:10:05.721
+sweep the pattern electronically
+around the station.
+
+143
+00:10:05.771 --> 00:10:10.436
+A Doppler installation uses a central
+antenna for the amplitude reference,
+
+144
+00:10:10.476 --> 00:10:15.078
+while rapid switching around a much
+larger ring simulates a moving source
+
+145
+00:10:15.118 --> 00:10:20.110
+whose changing radial velocity creates
+the variable frequency modulation.
+
+146
+00:10:20.160 --> 00:10:23.687
+Swapping the two channels would
+reverse the measured phase
+
+147
+00:10:23.727 --> 00:10:27.746
+difference if rotation stayed the
+same, so reversing the effective
+
+148
+00:10:27.786 --> 00:10:32.750
+rotation keeps the exact same airborne
+receiver compatible with both sites.
+
+149
+00:10:32.800 --> 00:10:41.061
+Learn the band from 108 to 118
+megahertz, with 108 to 112
+
+150
+00:10:41.101 --> 00:10:44.618
+megahertz shared with ILS,
+horizontal polarisation, and
+
+151
+00:10:44.658 --> 00:10:49.689
+coverage up to 150 nautical
+miles in the lecture example.
+
+152
+00:10:49.739 --> 00:10:54.258
+Terrain limits reception and
+monitors shut down faulty beacons.
+
+153
+00:10:55.934 --> 00:10:58.899
+Memorise both ground station layouts.
+
+154
+00:10:58.949 --> 00:11:04.104
+Conventional VOR uses four fixed
+antennas around a square, each built
+
+155
+00:11:04.144 --> 00:11:09.763
+from two Alford loops, giving four
+pairs with horizontal polarisation.
+
+156
+00:11:09.813 --> 00:11:13.780
+Because VHF sits nine times
+below TACAN, Doppler VOR
+
+157
+00:11:13.820 --> 00:11:17.925
+switches around roughly 48
+ring loops surrounding a
+
+158
+00:11:17.965 --> 00:11:21.907
+central reference antenna
+instead of spinning metal.
+
+159
+00:11:21.957 --> 00:11:26.160
+Before RF amplitude modulation,
+conventional VOR sums
+
+160
+00:11:26.200 --> 00:11:30.858
+three baseband components: the
+30 hertz variable tone, the
+
+161
+00:11:30.898 --> 00:11:37.916
+1020 hertz AM Morse identifier,
+and the 30 hertz FM subcarrier.
+
+162
+00:11:37.966 --> 00:11:45.564
+Watch one source conflict: pages
+22 to 23 print 9660 hertz,
+
+163
+00:11:45.604 --> 00:11:53.593
+while the manufacturer datasheet on
+page 26 and SRF give 9960 hertz.
+
+164
+00:11:55.285 --> 00:11:59.384
+Before trusting the Course
+Deviation Indicator, verify station
+
+165
+00:11:59.424 --> 00:12:04.246
+identification and check that the
+OFF warning flag has disappeared.
+
+166
+00:12:04.296 --> 00:12:09.570
+Now rotate the Omni Bearing Selector
+until the deviation needle centres.
+
+167
+00:12:09.620 --> 00:12:14.971
+Suppose it reads 235 degrees
+with the flag showing FROM.
+
+168
+00:12:15.021 --> 00:12:18.252
+Picture the aircraft
+southwest of the station.
+
+169
+00:12:18.302 --> 00:12:22.533
+To fly toward the station the
+course must point northeast.
+
+170
+00:12:22.583 --> 00:12:26.483
+Take the reciprocal by adding
+half a turn and removing a full
+
+171
+00:12:26.523 --> 00:12:31.328
+turn when needed, giving 055
+degrees with the flag showing TO.
+
+172
+00:12:31.378 --> 00:12:34.235
+Both settings centre
+the needle because they
+
+173
+00:12:34.275 --> 00:12:38.180
+describe the same line, so
+always read the flag first.
+
+174
+00:12:38.230 --> 00:12:44.313
+In still air the inbound course is also
+the heading; in wind, correct for drift.
+
+175
+00:12:44.363 --> 00:12:47.865
+Passing directly over the
+station flips the flag.
+
+176
+00:12:49.553 --> 00:12:54.754
+Start by locating the square around a
+hexagon and the station identifier.
+
+177
+00:12:54.804 --> 00:12:58.215
+A dotted circle marks a
+different kind of beacon.
+
+178
+00:12:58.265 --> 00:13:00.906
+In the exercise, a filled reporting
+
+179
+00:13:00.946 --> 00:13:05.050
+triangle is compulsory and
+an open one voluntary.
+
+180
+00:13:05.100 --> 00:13:10.014
+To fix the point shown here, follow
+each airway back to its station.
+
+181
+00:13:10.064 --> 00:13:14.619
+The first printed direction is forty
+nine degrees toward the station.
+
+182
+00:13:14.669 --> 00:13:17.880
+Reverse it to get radial 229.
+
+183
+00:13:17.930 --> 00:13:24.880
+The other inbound value is 297
+degrees, giving radial 117.
+
+184
+00:13:24.930 --> 00:13:28.603
+On a five degree scale use about 230
+
+185
+00:13:28.643 --> 00:13:33.246
+degrees and 115 degrees,
+both showing FROM.
+
+186
+00:13:33.296 --> 00:13:35.757
+Look for simultaneous centring.
+
+187
+00:13:35.807 --> 00:13:37.826
+Now trace the next leg.
+
+188
+00:13:37.876 --> 00:13:43.051
+Each boxed distance belongs only to
+neighbouring points, so add sixteen
+
+189
+00:13:43.091 --> 00:13:49.023
+miles, fifteen miles and thirty nine
+miles to obtain seventy nautical miles.
+
+190
+00:13:49.073 --> 00:13:51.335
+A flight level beside the airway is a
+
+191
+00:13:51.375 --> 00:13:54.650
+height constraint, so
+leave it out of that sum.
+
+192
+00:13:56.328 --> 00:14:00.515
+What should you verify before
+trusting a centred CDI?
+
+193
+00:14:00.565 --> 00:14:03.625
+Pause here and give a one sentence answer.
+
+194
+00:14:03.675 --> 00:14:08.733
+The station identification, selected
+course and TO or FROM flag.
+
+195
+00:14:08.783 --> 00:14:13.126
+A centred needle alone fits either
+direction on the same line.
+
+196
+00:14:13.176 --> 00:14:16.525
+The Morse identifier
+checks the tuned source.
+
+197
+00:14:18.215 --> 00:14:20.428
+How do you recognise a compulsory
+
+198
+00:14:20.468 --> 00:14:24.026
+reporting point in the
+supplied IFR exercise?
+
+199
+00:14:24.076 --> 00:14:27.095
+Pause here and give a one sentence answer.
+
+200
+00:14:27.145 --> 00:14:28.932
+A filled triangle.
+
+201
+00:14:28.982 --> 00:14:32.494
+The open triangle denotes
+voluntary reporting.
+
+202
+00:14:32.544 --> 00:14:38.281
+A square containing a hexagon
+denotes a VOR with DME.

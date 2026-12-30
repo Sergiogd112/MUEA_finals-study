@@ -1,0 +1,952 @@
+WEBVTT
+
+1
+00:00:00.622 --> 00:00:04.830
+Imagine that engine 1
+has stopped on an A320.
+
+2
+00:00:04.880 --> 00:00:08.629
+A question asks whether
+normal braking has been lost.
+
+3
+00:00:08.679 --> 00:00:14.092
+There is a tempting short answer because
+the Green circuit powers normal braking.
+
+4
+00:00:14.142 --> 00:00:16.615
+But the engine is a source, and a source
+
+5
+00:00:16.655 --> 00:00:19.895
+failure is only the first
+step in the problem.
+
+6
+00:00:19.945 --> 00:00:24.550
+First ask whether another device can
+keep Green pressurised, then ask
+
+7
+00:00:24.590 --> 00:00:29.653
+which loads have a backup supply,
+such as alternate braking on Yellow.
+
+8
+00:00:29.703 --> 00:00:33.856
+Keep the hardware baseline from
+pages two and seven in mind:
+
+9
+00:00:33.896 --> 00:00:38.049
+engine-driven pumps are
+variable-displacement pumps, each of
+
+10
+00:00:38.089 --> 00:00:42.102
+the three hydraulic circuits
+has a system accumulator, and
+
+11
+00:00:42.142 --> 00:00:47.664
+Green and Yellow also carry load
+alleviation accumulators, labelled L A F.
+
+12
+00:00:47.714 --> 00:00:50.495
+Our reported exam scope
+covers the hydraulic
+
+13
+00:00:50.535 --> 00:00:53.897
+material after Green and
+the electrical system.
+
+14
+00:00:53.947 --> 00:00:56.276
+We only need the connections to earlier
+
+15
+00:00:56.316 --> 00:00:59.580
+material that explain how
+the new circuits work.
+
+16
+00:00:59.630 --> 00:01:04.822
+Keep three columns on paper and
+label them Green, Blue and Yellow.
+
+17
+00:01:04.872 --> 00:01:09.376
+We will add sources below each
+column and users above it.
+
+18
+00:01:11.066 --> 00:01:16.240
+Before diagnosing Yellow, identify
+which symbol the question points to.
+
+19
+00:01:16.290 --> 00:01:19.480
+The reservoir level
+reports liquid quantity.
+
+20
+00:01:19.530 --> 00:01:23.372
+A low air pressure warning
+describes the air above it.
+
+21
+00:01:23.422 --> 00:01:27.309
+A low pump pressure indication
+tells you about delivery.
+
+22
+00:01:27.359 --> 00:01:32.338
+Even though all three relate to the same
+circuit, they measure different things.
+
+23
+00:01:32.388 --> 00:01:36.082
+On the hydraulic display, a
+green vertical line in the
+
+24
+00:01:36.122 --> 00:01:40.760
+pump symbol means the pushbutton
+is on and pressure is normal.
+
+25
+00:01:40.810 --> 00:01:47.505
+An amber horizontal bar means off, and the
+letters L O mean on with low pressure.
+
+26
+00:01:47.555 --> 00:01:52.131
+For a fire valve circle, a green
+vertical line means open or not
+
+27
+00:01:52.171 --> 00:01:57.066
+fully closed, while an amber
+horizontal bar means fully closed.
+
+28
+00:01:57.116 --> 00:02:01.492
+Look at the Yellow overhead controls:
+the engine pump button has an
+
+29
+00:02:01.532 --> 00:02:06.430
+off legend, while the separate
+electric pump button has an on legend.
+
+30
+00:02:06.480 --> 00:02:10.121
+This gives you a way to challenge
+a misleading statement.
+
+31
+00:02:10.171 --> 00:02:13.364
+A low engine pump
+indication by itself cannot
+
+32
+00:02:13.404 --> 00:02:17.059
+prove that every Yellow
+load is unpressurised.
+
+33
+00:02:17.109 --> 00:02:19.408
+Trace the electric pump branch and the
+
+34
+00:02:19.448 --> 00:02:22.446
+transfer unit before
+making that inference.
+
+35
+00:02:22.496 --> 00:02:28.032
+Conversely, selected power does not
+establish that the pump inlet has fluid.
+
+36
+00:02:29.722 --> 00:02:31.695
+Begin with the elevators.
+
+37
+00:02:31.745 --> 00:02:34.167
+Each side has a Blue connection.
+
+38
+00:02:34.217 --> 00:02:37.447
+Add Green on the left
+and Yellow on the right.
+
+39
+00:02:37.497 --> 00:02:40.541
+To test yourself, cover the Green column.
+
+40
+00:02:40.591 --> 00:02:43.679
+The left elevator has lost
+one supply, while the
+
+41
+00:02:43.719 --> 00:02:47.653
+right elevator still has both
+of its hydraulic colours.
+
+42
+00:02:47.703 --> 00:02:49.686
+Now look at the ailerons.
+
+43
+00:02:49.736 --> 00:02:53.891
+Here the left and right sides
+use the same pair of systems.
+
+44
+00:02:53.941 --> 00:02:56.085
+Both have Green and Blue.
+
+45
+00:02:56.135 --> 00:02:59.812
+Do not copy the elevator
+pattern across the wing.
+
+46
+00:02:59.862 --> 00:03:02.748
+If only Yellow is lost, the diagram still
+
+47
+00:03:02.788 --> 00:03:06.491
+shows both hydraulic
+supplies for each aileron.
+
+48
+00:03:06.541 --> 00:03:11.229
+The rudder is the easiest landmark
+because all three systems appear.
+
+49
+00:03:11.279 --> 00:03:15.396
+The stabiliser is different
+again, with Green and Yellow.
+
+50
+00:03:15.446 --> 00:03:20.465
+A question about losing a colour asks
+which hydraulic channels remain.
+
+51
+00:03:20.515 --> 00:03:24.229
+That fact alone cannot establish
+the detailed behaviour of
+
+52
+00:03:24.269 --> 00:03:28.308
+flight control computers after
+several combined failures.
+
+53
+00:03:29.988 --> 00:03:33.163
+Write the spoiler numbers
+from one through five.
+
+54
+00:03:33.213 --> 00:03:38.284
+Under those numbers write Green,
+Yellow, Blue, Yellow, Green.
+
+55
+00:03:38.334 --> 00:03:41.371
+The same sequence applies on both wings.
+
+56
+00:03:41.421 --> 00:03:46.804
+Losing Yellow therefore removes the
+supplies to two and four on each wing.
+
+57
+00:03:46.854 --> 00:03:49.573
+Blue occupies the centre position.
+
+58
+00:03:49.623 --> 00:03:52.348
+For high lift, start from Green again.
+
+59
+00:03:52.398 --> 00:03:55.214
+It drives both flaps and slats.
+
+60
+00:03:55.264 --> 00:04:00.137
+Give the other flap motor to Yellow
+and the other slat motor to Blue.
+
+61
+00:04:00.187 --> 00:04:02.786
+Now inspect the wing tip brakes.
+
+62
+00:04:02.836 --> 00:04:06.911
+They are separate components with
+their own hydraulic connections.
+
+63
+00:04:06.961 --> 00:04:09.905
+Both slat brakes have Green and Blue.
+
+64
+00:04:09.955 --> 00:04:12.934
+The flap brakes have Blue
+on both sides, with an
+
+65
+00:04:12.974 --> 00:04:17.350
+additional Green connection on
+the right and Yellow on the left.
+
+66
+00:04:17.400 --> 00:04:20.641
+That explains a common
+apparent contradiction.
+
+67
+00:04:20.691 --> 00:04:26.316
+Blue appears beside the flap brakes even
+though Blue does not drive the flap motor.
+
+68
+00:04:26.366 --> 00:04:30.957
+Identify the noun after the word
+flap before choosing an answer.
+
+69
+00:04:32.629 --> 00:04:36.146
+Read the lecturer's user
+map from the bottom upward.
+
+70
+00:04:36.196 --> 00:04:39.523
+At reduced supply pressure
+a priority valve can close
+
+71
+00:04:39.563 --> 00:04:43.216
+to preserve available pressure
+for primary controls.
+
+72
+00:04:43.266 --> 00:04:45.746
+Look for the loads beyond the valve.
+
+73
+00:04:45.796 --> 00:04:50.161
+First locate the Yellow flap branch
+and mark the valve below it.
+
+74
+00:04:50.211 --> 00:04:55.623
+Blue has the emergency generator motor
+and slats beyond its priority valve.
+
+75
+00:04:55.673 --> 00:04:59.361
+On Yellow, closer to the
+source, find alternate
+
+76
+00:04:59.401 --> 00:05:03.955
+brakes, cargo doors, reverser
+two and yaw damper two.
+
+77
+00:05:04.005 --> 00:05:08.307
+The priority valve lies between
+these users and the flap motor.
+
+78
+00:05:08.357 --> 00:05:09.908
+Try this statement.
+
+79
+00:05:09.958 --> 00:05:12.719
+Closing the Yellow priority valve must cut
+
+80
+00:05:12.759 --> 00:05:16.311
+off alternate braking
+because it cuts off flaps.
+
+81
+00:05:16.361 --> 00:05:18.504
+The drawing makes that false.
+
+82
+00:05:18.554 --> 00:05:22.476
+The alternate brake branch leaves
+before the priority valve.
+
+83
+00:05:22.526 --> 00:05:27.411
+This does not guarantee effective
+braking at arbitrarily low pressure.
+
+84
+00:05:27.461 --> 00:05:31.385
+It identifies exactly which
+valve controls that path.
+
+85
+00:05:33.067 --> 00:05:38.363
+Draw a vertical boundary through
+the power transfer unit, or PTU.
+
+86
+00:05:38.413 --> 00:05:41.002
+Assume Green has the higher pressure.
+
+87
+00:05:41.052 --> 00:05:44.867
+On the Green side the fluid
+drives a hydraulic motor.
+
+88
+00:05:44.917 --> 00:05:48.132
+Follow the mechanical shaft
+across your boundary.
+
+89
+00:05:48.182 --> 00:05:53.776
+It turns a pump that takes its inlet fluid
+from Yellow and discharges into Yellow.
+
+90
+00:05:53.826 --> 00:05:58.589
+There are two fluid loops but only
+one shaft connection between them.
+
+91
+00:05:58.639 --> 00:06:01.627
+The Green fluid stays on the Green side.
+
+92
+00:06:01.677 --> 00:06:05.964
+Reverse the pressure difference
+and the two halves exchange jobs.
+
+93
+00:06:06.014 --> 00:06:09.911
+Yellow can now provide the torque
+that turns the Green pump.
+
+94
+00:06:09.961 --> 00:06:12.656
+Blue is absent from both routes.
+
+95
+00:06:12.706 --> 00:06:15.305
+The manifold drawing also labels check
+
+96
+00:06:15.345 --> 00:06:18.889
+valves, a solenoid valve
+and a priority valve.
+
+97
+00:06:18.939 --> 00:06:21.482
+The checks resist reverse flow.
+
+98
+00:06:21.532 --> 00:06:24.858
+The solenoid controls
+permission for transfer.
+
+99
+00:06:24.908 --> 00:06:28.963
+The priority valve protects
+the supply to important loads.
+
+100
+00:06:29.013 --> 00:06:31.515
+Never use these three labels as synonyms
+
+101
+00:06:31.555 --> 00:06:34.766
+just because they are
+mounted close together.
+
+102
+00:06:36.450 --> 00:06:38.530
+Here is a numerical case.
+
+103
+00:06:38.580 --> 00:06:44.853
+The controls are in automatic, there is no
+inhibit and both reservoirs contain fluid.
+
+104
+00:06:44.903 --> 00:06:53.302
+Green reads 2 950 psi and
+Yellow reads 2 200 psi.
+
+105
+00:06:53.352 --> 00:06:58.021
+First write the absolute value of
+Green pressure minus Yellow pressure.
+
+106
+00:06:58.071 --> 00:07:01.413
+That is the magnitude to
+compare with the threshold.
+
+107
+00:07:01.463 --> 00:07:06.921
+Subtract 2 200 from 2 950.
+
+108
+00:07:06.971 --> 00:07:10.736
+The result is 750 psi.
+
+109
+00:07:10.786 --> 00:07:16.754
+This is 250 psi above the
+threshold of 500 psi.
+
+110
+00:07:16.804 --> 00:07:20.698
+Now restore the direction that
+the absolute value removed.
+
+111
+00:07:20.748 --> 00:07:25.639
+Green is higher, so the motor is on
+Green and the pump is on Yellow.
+
+112
+00:07:25.689 --> 00:07:28.169
+Change only the last assumption.
+
+113
+00:07:28.219 --> 00:07:32.246
+Suppose the Yellow reservoir has
+emptied through a large leak.
+
+114
+00:07:32.296 --> 00:07:35.047
+The pressure difference
+may be even bigger.
+
+115
+00:07:35.097 --> 00:07:40.660
+The shaft could still receive torque, but
+the Yellow pump has lost its fluid supply.
+
+116
+00:07:40.710 --> 00:07:44.464
+It cannot replace that fluid
+by drawing from Green.
+
+117
+00:07:46.142 --> 00:07:49.832
+When a statement says the
+PTU always runs above its
+
+118
+00:07:49.872 --> 00:07:54.304
+differential threshold, try to
+construct a counterexample.
+
+119
+00:07:54.354 --> 00:07:56.165
+Start with the controls.
+
+120
+00:07:56.215 --> 00:07:58.516
+If transfer is switched off, a large
+
+121
+00:07:58.556 --> 00:08:02.093
+pressure difference cannot
+override that command.
+
+122
+00:08:02.143 --> 00:08:05.880
+Automatic mode allows the
+logic to make the decision.
+
+123
+00:08:05.930 --> 00:08:08.335
+Then check the operating condition.
+
+124
+00:08:08.385 --> 00:08:12.312
+The course notes discuss
+inhibition during engine starting.
+
+125
+00:08:12.362 --> 00:08:15.735
+The Yellow deck explicitly
+gives another case.
+
+126
+00:08:15.785 --> 00:08:20.327
+Operating the cargo doors with the
+electric pump inhibits transfer.
+
+127
+00:08:20.377 --> 00:08:22.513
+In both examples a large pressure
+
+128
+00:08:22.553 --> 00:08:25.738
+difference need not
+indicate a failed pump.
+
+129
+00:08:25.788 --> 00:08:28.695
+Finally ask which side
+has enough pressure to
+
+130
+00:08:28.735 --> 00:08:32.622
+drive and whether the receiving
+side has usable fluid.
+
+131
+00:08:32.672 --> 00:08:35.862
+A useful answer names all the assumptions.
+
+132
+00:08:35.912 --> 00:08:40.388
+For instance, a pressure gap
+of 400 psi is insufficient
+
+133
+00:08:40.428 --> 00:08:44.541
+even when both sides are
+healthy and transfer is armed.
+
+134
+00:08:44.591 --> 00:08:49.444
+The gap, permission and fluid supply
+answer different parts of the question.
+
+135
+00:08:51.108 --> 00:08:53.796
+Trace Yellow from its own reservoir.
+
+136
+00:08:53.846 --> 00:08:59.665
+One inlet path passes through the engine
+fire valve to the pump driven by engine 2.
+
+137
+00:08:59.715 --> 00:09:02.636
+A fire command isolates this inlet.
+
+138
+00:09:02.686 --> 00:09:05.869
+On the drawing another branch
+from the reservoir feeds an
+
+139
+00:09:05.909 --> 00:09:09.934
+electrically driven pump without
+passing through the engine pump.
+
+140
+00:09:09.984 --> 00:09:12.612
+The electric motor turns the pump and the
+
+141
+00:09:12.652 --> 00:09:16.646
+hydraulic fluid itself provides
+lubrication and cooling.
+
+142
+00:09:16.696 --> 00:09:20.437
+The discharge joins the pressure
+circuit through a check valve.
+
+143
+00:09:20.487 --> 00:09:25.002
+A cockpit electric pump command can
+therefore provide pressure when the
+
+144
+00:09:25.042 --> 00:09:30.524
+engine pump is unavailable, provided there
+is electrical power and usable fluid.
+
+145
+00:09:30.574 --> 00:09:34.845
+On the Yellow service panel identify
+the ground test pressure and
+
+146
+00:09:34.885 --> 00:09:39.479
+suction connections, the cargo
+selector and the hand pump lever.
+
+147
+00:09:39.529 --> 00:09:42.150
+The small hand pump here
+performs a different
+
+148
+00:09:42.190 --> 00:09:45.201
+job from the filling
+pump at the Green panel.
+
+149
+00:09:45.251 --> 00:09:47.041
+One serves doors.
+
+150
+00:09:47.091 --> 00:09:50.939
+The other lets maintenance
+select a reservoir to replenish.
+
+151
+00:09:52.613 --> 00:09:57.745
+Consider two faults with the same
+initial symptom, low Yellow pressure.
+
+152
+00:09:57.795 --> 00:10:01.570
+In the first, the drive
+from engine 2 has stopped.
+
+153
+00:10:01.620 --> 00:10:03.960
+The reservoir level is normal.
+
+154
+00:10:04.010 --> 00:10:08.955
+With electrical supply, the Yellow
+electric pump offers another source.
+
+155
+00:10:09.005 --> 00:10:10.972
+With Green pressure and the right
+
+156
+00:10:11.012 --> 00:10:14.524
+permissions, the transfer
+unit offers another route.
+
+157
+00:10:14.574 --> 00:10:19.023
+In the second, a damaged line has
+drained the Yellow reservoir.
+
+158
+00:10:19.073 --> 00:10:23.780
+Both proposed alternatives still
+need fluid from that same tank.
+
+159
+00:10:23.830 --> 00:10:29.429
+It would be wrong to promise full recovery
+simply because an electric motor can run.
+
+160
+00:10:29.479 --> 00:10:33.004
+Look at the quantity
+indication alongside pressure.
+
+161
+00:10:33.054 --> 00:10:36.465
+Now change the question from
+obtaining system pressure
+
+162
+00:10:36.505 --> 00:10:40.305
+to operating the cargo doors
+on an unpowered aircraft.
+
+163
+00:10:40.355 --> 00:10:44.653
+The hand pump can do that
+specific job if fluid remains.
+
+164
+00:10:44.703 --> 00:10:47.302
+It does not follow that the hand pump is a
+
+165
+00:10:47.342 --> 00:10:51.210
+substitute for the engine pump
+across every Yellow user.
+
+166
+00:10:52.902 --> 00:10:57.484
+Imagine both engines stopped and
+a powered cargo door command.
+
+167
+00:10:57.534 --> 00:11:00.719
+The Yellow electric pump
+starts automatically.
+
+168
+00:11:00.769 --> 00:11:03.731
+Green may be at very low
+pressure, so the pressure
+
+169
+00:11:03.771 --> 00:11:08.083
+difference is exactly the kind that
+could start the transfer unit.
+
+170
+00:11:08.133 --> 00:11:11.720
+Door logic inhibits it to
+prevent that response.
+
+171
+00:11:11.770 --> 00:11:15.624
+A second action closes the
+Yellow leak measurement valve.
+
+172
+00:11:15.674 --> 00:11:20.282
+In its normal position this valve
+feeds the primary control branch.
+
+173
+00:11:20.332 --> 00:11:22.989
+Closing it separates those users while the
+
+174
+00:11:23.029 --> 00:11:26.270
+door actuators still
+have access to pressure.
+
+175
+00:11:26.320 --> 00:11:29.427
+The name describes a
+maintenance use, but here the
+
+176
+00:11:29.467 --> 00:11:33.342
+same hardware provides isolation
+during routine loading.
+
+177
+00:11:33.392 --> 00:11:36.228
+A third action informs the second slat and
+
+178
+00:11:36.268 --> 00:11:39.836
+flap control computer to
+prevent flap movement.
+
+179
+00:11:39.886 --> 00:11:42.787
+Remember all three protections together.
+
+180
+00:11:42.837 --> 00:11:46.095
+Inhibiting transfer, closing
+the measurement valve and
+
+181
+00:11:46.135 --> 00:11:49.271
+preventing flap operation
+each deal with a different
+
+182
+00:11:49.311 --> 00:11:53.693
+unwanted consequence of building
+hydraulic pressure on the ground.
+
+183
+00:11:55.365 --> 00:11:57.386
+Finish with three claims.
+
+184
+00:11:57.436 --> 00:12:00.979
+Pause after each and explain
+the mechanism aloud.
+
+185
+00:12:01.029 --> 00:12:05.783
+First, hearing the electric pump
+proves the door interlocks are active.
+
+186
+00:12:05.833 --> 00:12:06.699
+False.
+
+187
+00:12:06.749 --> 00:12:09.997
+The cockpit pushbutton
+can start the same pump.
+
+188
+00:12:10.047 --> 00:12:12.564
+The sound identifies a machine running,
+
+189
+00:12:12.604 --> 00:12:15.904
+without identifying which
+input commanded it.
+
+190
+00:12:15.954 --> 00:12:18.970
+Second, if Green pressure
+is greater, Green oil
+
+191
+00:12:19.010 --> 00:12:22.935
+will flow through the transfer
+unit to the Yellow tank.
+
+192
+00:12:22.985 --> 00:12:25.649
+False twice in powered door mode.
+
+193
+00:12:25.699 --> 00:12:29.560
+Transfer is inhibited, and
+even in ordinary operation the
+
+194
+00:12:29.600 --> 00:12:34.398
+shaft transmits torque while each
+circuit retains its own liquid.
+
+195
+00:12:34.448 --> 00:12:39.081
+Third, cargo operation is possible
+without electrical power.
+
+196
+00:12:39.131 --> 00:12:44.123
+True, with the Yellow manual provision
+and a usable hydraulic supply.
+
+197
+00:12:44.173 --> 00:12:48.963
+Before moving on, reconstruct the
+wing spoiler colours from memory.
+
+198
+00:12:49.013 --> 00:12:52.857
+Green, Yellow, Blue, Yellow, Green.
+
+199
+00:12:52.907 --> 00:12:55.636
+Then explain why losing
+one engine can leave
+
+200
+00:12:55.676 --> 00:12:59.362
+several different ways to
+maintain a pressure supply.

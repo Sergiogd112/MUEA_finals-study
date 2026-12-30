@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER summary</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="site.css">
+<script>try{const t=localStorage.getItem('finals-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body style="--accent:#7c2d6b">
+<header class="top"><a class="home" href="index.html">MUEA finals</a><nav aria-label="Subjects"><a href="va.html">VA</a><a href="spa.html">SPA</a><a href="srf.html">SRF</a><a href="tasn.html">TASN</a><a href="er.html" class="on">ER</a></nav>
+<button id="theme" type="button" aria-label="Switch light or dark theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></header>
+<main><nav class="tabs" aria-label="Subject"><a href="er.html">Videos</a><a href="er-summary.html" class=on aria-current=page>Summary</a><a href="er-formulas.html">Formulas</a><a href="er-quiz.html">Quiz</a></nav>
+<div class="with-toc"><nav class="toc" aria-label="Contents"><ol><li><a href="#t01">Introducción e idealización</a></li><li><a href="#t02">Barras 1D</a></li><li><a href="#t03">Celosías 2D y 3D</a></li><li><a href="#t04">Tensión inicial y térmica</a></li><li><a href="#t05">Pandeo de Euler</a></li><li><a href="#t06">Elemento viga 1D y 2D</a></li><li><a href="#t07">Flexión simétrica y no simétrica</a></li><li><a href="#t08">Secciones de pared delgada</a></li><li><a href="#t09">Cortante en pared delgada</a></li><li><a href="#trabajos">Método para los tres trabajos</a></li></ol></nav>
+<article class="notes" lang="es"><h1>Elements Resistents</h1><div id="studybar"><button id="hide" type="button" class="btn alt" aria-pressed="false">Ocultar las respuestas</button><div class="meter"><i></i></div><span class="tally"></span></div><div class="lead"><p>Aquí no hay examen escrito: el 20 de enero se defiende oralmente cada uno de los tres trabajos. Repasa la teoría que usa cada uno y practica en voz alta las preguntas abiertas.</p></div><section id="t01"><h2>Introducción e idealización</h2><p class="links"><a href="er.html#er-1">▶ Video 1</a><a href="er-quiz.html#t01">6 questions</a></p>
+<p>Antes de calcular nada hay que decidir <em>qué modelo</em> representa cada pieza del avión. Este tema fija el
+problema estructural y el vocabulario que usarás en todo el curso.</p>
+
+
+
+
+
+<h3>Cargas sobre la estructura</h3>
+<p>El avión está cargado por fuerzas de superficie y de volumen:</p>
+<ul>
+  <li><strong>Peso</strong> de todos los componentes (y de la carga de pago), distribuido según la masa.</li>
+  <li><strong>Sustentación</strong> <span class="math" data-display="0">L</span> y <strong>resistencia</strong> <span class="math" data-display="0">D</span>: resultantes de la presión y la fricción del aire.</li>
+  <li><strong>Empuje</strong> <span class="math" data-display="0">T</span> del motor.</li>
+  <li>Cargas de <strong>maniobra y ráfaga</strong> (factor de carga <span class="math" data-display="0">n = L/W \neq 1</span>), <strong>presurización</strong> de cabina y <strong>aterrizaje</strong>.</li>
+</ul>
+<p>En vuelo <strong>horizontal</strong> rectilíneo uniforme, con el empuje alineado con la trayectoria, las fuerzas están en equilibrio con <span class="math" data-display="0">L = W</span> y <span class="math" data-display="0">T = D</span>. En un ascenso o descenso uniforme también hay equilibrio, pero el peso tiene componentes en los dos ejes de vuelo. Si las fuerzas no están en equilibrio,
+aparece una aceleración de sólido rígido y la estructura soporta además <strong>fuerzas de inercia</strong> <span class="math" data-display="0">-m\,\mathbf a</span>
+(principio de d'Alembert). El trabajo 2 (ala delta con ráfaga) usa justo esta idea.</p>
+
+<h3>Componentes y su modelo</h3>
+<div>
+<div class="tablewrap"><table class="data">
+  <thead><tr><th>Componente</th><th>Modelo</th><th>Esfuerzos que resiste</th></tr></thead>
+  <tbody>
+    <tr><td>Cables, tirantes, tubos articulados</td><td><strong>Barra</strong></td><td>Solo axil <span class="math" data-display="0">N</span> (tracción o compresión)</td></tr>
+    <tr><td>Largueros (spars), larguerillos (stringers), largueros de fuselaje</td><td><strong>Viga</strong></td><td>Axil, cortante, flexión (y torsión)</td></tr>
+    <tr><td>Costillas (ribs), cuadernas (formers), flaps, puntera</td><td><strong>Placa</strong></td><td>Cargas en su plano y flexión de placa</td></tr>
+    <tr><td>Revestimiento, estabilizadores</td><td><strong>Lámina (shell)</strong></td><td>Membrana + flexión; en pared delgada, flujo de cortante</td></tr>
+  </tbody>
+</table></div>
+</div>
+<p>Las estructuras reales son <strong>semimonocasco</strong>: un revestimiento delgado rigidizado por larguerillos y cuadernas.
+El revestimiento trabaja sobre todo a cortante y los larguerillos absorben la tensión normal de flexión. Esta es la base de la
+<a href="#t08">idealización en largueros</a> del tema 8.</p>
+
+<h3>El problema estructural</h3>
+<p>Dadas las cargas exteriores, se buscan los <strong>esfuerzos internos</strong>, su distribución y los desplazamientos. Hay que cumplir a la vez:</p>
+<ol>
+  <li><strong>Equilibrio</strong> (leyes de Newton), en cada nodo y en cada elemento.</li>
+  <li><strong>Ecuación constitutiva</strong>: ley de Hooke <span class="math" data-display="0">\sigma = E\varepsilon</span> en material homogéneo, o la ley del laminado en un composite.</li>
+  <li><strong>Compatibilidad</strong> y <strong>condiciones de contorno</strong>: desplazamientos impuestos y apoyos.</li>
+</ol>
+<p>Las hipótesis comunes a todo el curso son <strong>pequeñas deformaciones y pequeños desplazamientos</strong> (el equilibrio
+se plantea en la geometría inicial) y <strong>material elástico lineal</strong>. Con ellas, la relación fuerza-desplazamiento es lineal:</p>
+<span class="math" data-display="1">\mathbf K\,\mathbf u = \mathbf F^{\text{ext}} + \mathbf R .</span>
+
+<h3>Métodos de solución</h3>
+<ul>
+  <li><strong>Analíticos</strong>: equilibrio, métodos de compatibilidad para hiperestáticos, ecuación de la elástica. Útiles para validar.</li>
+  <li><strong>Numéricos</strong>: método de los elementos finitos (MEF/FEM). Se divide la estructura en elementos, se calcula la rigidez de cada uno,
+  se ensambla y se resuelve. Es lo que programarás en los tres trabajos.</li>
+</ul>
+<div class="box key">
+  <span class="box-title">El esquema general del MEF (se repite en todos los temas)</span>
+  <ol>
+    <li>Geometría y cargas: nodos, elementos, tablas de conectividad <span class="math" data-display="0">\mathbf T_n</span>, <span class="math" data-display="0">\mathbf T_d</span>.</li>
+    <li>Matrices de rigidez elementales <span class="math" data-display="0">\mathbf K^e</span> (y vectores de fuerza elementales).</li>
+    <li>Ensamblaje: <span class="math" data-display="0">\mathbf K = \sum_e \mathbf K^e</span> (cada término a su grado de libertad global).</li>
+    <li>Condiciones de contorno, partición y solución: desplazamientos libres y reacciones.</li>
+    <li>Postproceso: deformaciones, tensiones y comprobación de pandeo.</li>
+  </ol>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>Justifica por qué un elemento se modela como barra: es esbelto y sus uniones son articuladas, así que no transmite momentos y solo trabaja a axil.</li>
+    <li>Distingue equilibrio, compatibilidad y ley constitutiva, y di dónde aparece cada uno en tu código.</li>
+    <li>Explica qué supone «pequeños desplazamientos»: el equilibrio se escribe en la geometría sin deformar. Por eso los dibujos de la deformada van <em>amplificados</em>.</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Introduction» (Aerospace Structures) del curso.</p>
+
+</section><section id="t02"><h2>Barras 1D</h2><p class="links"><a href="er.html#er-2">▶ Video 2</a><a href="er-quiz.html#t02">9 questions</a></p>
+<p>El caso más simple contiene ya todo el método: rigidez elemental, numeración local y global, ensamblaje,
+partición del sistema y cálculo de reacciones.</p>
+
+
+
+
+
+<h3>Comportamiento de un elemento</h3>
+<p>Barra <span class="math" data-display="0">e</span> de área <span class="math" data-display="0">A^e</span>, módulo <span class="math" data-display="0">E^e</span>, nodos <span class="math" data-display="0">1</span> y <span class="math" data-display="0">2</span> en <span class="math" data-display="0">x_1^e &lt; x_2^e</span>, longitud <span class="math" data-display="0">l^e = x_2^e - x_1^e</span>.
+Con desplazamientos nodales <span class="math" data-display="0">u_1^e, u_2^e</span> el desplazamiento es lineal en <span class="math" data-display="0">x</span>, así que la deformación es constante:</p>
+<span class="math" data-display="1">u^e(x) = u_1^e + \frac{u_2^e-u_1^e}{l^e}(x-x_1^e), \qquad \varepsilon^e = \frac{\partial u}{\partial x} = \frac{u_2^e-u_1^e}{l^e}.</span>
+<p>Hooke y la definición de axil dan</p>
+<span class="math" data-display="1">\sigma^e = E^e\varepsilon^e, \qquad p^e = A^e\sigma^e = \frac{A^eE^e}{l^e}\,(u_2^e-u_1^e) = k^e\,(u_2^e-u_1^e).</span>
+<p>El equilibrio del elemento (<span class="math" data-display="0">F_1^e + p^e = 0</span>, <span class="math" data-display="0">-p^e + F_2^e = 0</span>) da la relación fuerza-desplazamiento elemental:</p>
+<span class="math" data-display="1">\begin{bmatrix}F_1^e\\ F_2^e\end{bmatrix} = \underbrace{k^e\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}}_{\mathbf K^e}\begin{bmatrix}u_1^e\\ u_2^e\end{bmatrix},\qquad k^e=\frac{A^eE^e}{l^e}.</span>
+<div class="box key">
+  <span class="box-title">Propiedades de <span class="math" data-display="0">\mathbf K^e</span> (y de <span class="math" data-display="0">\mathbf K</span>)</span>
+  <ul>
+    <li><strong>Simétrica</strong>: viene de la ley de Hooke lineal y la teoría de pequeñas deformaciones (reciprocidad de Maxwell-Betti).</li>
+    <li><strong>Semidefinida positiva</strong> y <strong>singular</strong>: un desplazamiento de sólido rígido <span class="math" data-display="0">u_1=u_2</span> no produce fuerzas. Las filas suman cero.</li>
+    <li>La singularidad de <span class="math" data-display="0">\mathbf K</span> global solo desaparece al imponer condiciones de contorno suficientes.</li>
+  </ul>
+</div>
+
+<h3>Ensamblaje</h3>
+<p>Cada nodo tiene dos numeraciones: <strong>local</strong> (1, 2 dentro del elemento) y <strong>global</strong> (en la estructura).
+La compatibilidad dice que los extremos que comparten un nodo global tienen el mismo desplazamiento. El equilibrio de cada nodo dice
+que la suma de las fuerzas que el nodo aplica a los extremos de los elementos que concurren en él (las fuerzas <span class="math" data-display="0">F^e</span> de cada elemento) es igual a la fuerza exterior más la reacción. El resultado es</p>
+<span class="math" data-display="1">\mathbf K = \sum_{e=1}^{n_{el}} \tilde{\mathbf K}^e,\qquad \mathbf K\,\mathbf u = \mathbf F^{\text{ext}} + \mathbf R,</span>
+<p>donde <span class="math" data-display="0">\tilde{\mathbf K}^e</span> es <span class="math" data-display="0">\mathbf K^e</span> «expandida» con ceros al tamaño global. En código no se expande: se usa la
+tabla de grados de libertad <span class="math" data-display="0">\mathbf T_d</span> y se suma <code>KG(Td(e,i),Td(e,j)) += Kel(i,j,e)</code>.</p>
+
+<h3>Partición y solución</h3>
+<p>Se separan los grados de libertad <strong>libres</strong> (<span class="math" data-display="0">L</span>, desplazamiento desconocido, fuerza conocida) y los <strong>prescritos</strong>
+(<span class="math" data-display="0">R</span>, desplazamiento conocido, reacción desconocida):</p>
+<span class="math" data-display="1">\begin{bmatrix}\mathbf K_{RR}&amp;\mathbf K_{RL}\\ \mathbf K_{LR}&amp;\mathbf K_{LL}\end{bmatrix}\begin{bmatrix}\mathbf u_R\\ \mathbf u_L\end{bmatrix}=\begin{bmatrix}\mathbf F^{\text{ext}}_R\\ \mathbf F^{\text{ext}}_L\end{bmatrix}+\begin{bmatrix}\mathbf R_R\\ \mathbf 0\end{bmatrix}</span>
+<span class="math" data-display="1">\mathbf u_L = \mathbf K_{LL}^{-1}\left(\mathbf F^{\text{ext}}_L-\mathbf K_{LR}\mathbf u_R\right),\qquad
+\mathbf R_R = \mathbf K_{RR}\mathbf u_R + \mathbf K_{RL}\mathbf u_L - \mathbf F^{\text{ext}}_R .</span>
+<p>Primero se resuelve la segunda fila (solo incógnitas <span class="math" data-display="0">\mathbf u_L</span>), y después la primera da las reacciones. Si <span class="math" data-display="0">\mathbf u_R \neq 0</span>
+(desplazamiento impuesto, como <span class="math" data-display="0">\delta</span> en el trabajo 1), el término <span class="math" data-display="0">\mathbf K_{LR}\mathbf u_R</span> actúa como una carga.</p>
+<p>Por último, en cada elemento: <span class="math" data-display="0">\varepsilon^e = (u_2^e-u_1^e)/l^e</span>, <span class="math" data-display="0">\sigma^e = E^e\varepsilon^e</span> y <span class="math" data-display="0">N^e = A^e\sigma^e</span>.</p>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t02-barras-1d.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Ejemplo resuelto</h3>
+<div class="card">
+<p><strong>Enunciado.</strong> Dos barras en serie: la barra 1 (nodos 1–2) tiene <span class="math" data-display="0">k^{(1)} = 2k</span> y la barra 2 (nodos 2–3) tiene <span class="math" data-display="0">k^{(2)} = k</span>. El nodo 1 está empotrado,
+el nodo 3 tiene un desplazamiento impuesto <span class="math" data-display="0">u_3 = \Delta</span> y en el nodo 2 actúa una fuerza <span class="math" data-display="0">f_2</span>. Halla <span class="math" data-display="0">u_2</span>, las reacciones y los axiles.</p>
+<details class="sol"><summary>Solución</summary>
+<p>Ensamblando:</p>
+<span class="math" data-display="1">\mathbf K = k\begin{bmatrix}2&amp;-2&amp;0\\-2&amp;3&amp;-1\\0&amp;-1&amp;1\end{bmatrix}.</span>
+<p>El único grado de libertad libre es <span class="math" data-display="0">u_2</span> (<span class="math" data-display="0">L = \{2\}</span>, <span class="math" data-display="0">R=\{1,3\}</span>):</p>
+<span class="math" data-display="1">3k\,u_2 = f_2 - (-2k\cdot 0 - k\Delta)\ \Rightarrow\ u_2 = \frac{f_2 + k\Delta}{3k}.</span>
+<p>Reacciones: <span class="math" data-display="0">R_1 = -2k\,u_2 = -\tfrac{2}{3}(f_2+k\Delta)</span> y <span class="math" data-display="0">R_3 = -k\,u_2 + k\Delta = \tfrac{2k\Delta - f_2}{3}</span>.
+Comprobación: <span class="math" data-display="0">R_1 + R_3 + f_2 = 0</span> ✓.</p>
+<p>Axiles: <span class="math" data-display="0">N^{(1)} = 2k(u_2-0) = \tfrac{2}{3}(f_2+k\Delta)</span> y <span class="math" data-display="0">N^{(2)} = k(\Delta-u_2) = \tfrac{2k\Delta-f_2}{3}</span>.</p>
+<p>Con <span class="math" data-display="0">f_2 = 0</span> el desplazamiento impuesto se reparte como en un divisor: <span class="math" data-display="0">u_2 = \Delta/3</span>, porque la barra más blanda (2) se lleva <span class="math" data-display="0">2\Delta/3</span> del alargamiento total.</p>
+</details>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>¿Por qué <span class="math" data-display="0">\mathbf K</span> es singular antes de imponer apoyos? Porque admite un movimiento de sólido rígido sin fuerzas: <span class="math" data-display="0">\mathbf K\,[1\ 1\ \dots\ 1]^T = \mathbf 0</span>.</li>
+    <li>¿Qué significa físicamente <span class="math" data-display="0">K_{ij}</span>? Es la fuerza en el grado de libertad <span class="math" data-display="0">i</span> cuando <span class="math" data-display="0">u_j = 1</span> y los demás son cero.</li>
+    <li>¿Por qué se resuelve primero la fila libre? Porque es la única con todas las incógnitas en un lado. Las reacciones salen después, por sustitución.</li>
+    <li>¿Cómo compruebas el resultado? Con el equilibrio global (<span class="math" data-display="0">\sum R + \sum F^{\text{ext}} = 0</span>) y con casos simples conocidos.</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Truss structures» (barra 1D) y guía ALG_2DBAR, sección 4.</p>
+
+</section><section id="t03"><h2>Celosías 2D y 3D</h2><p class="links"><a href="er.html#er-3">▶ Video 3</a><a href="er-quiz.html#t03">10 questions</a></p>
+<p>Una barra inclinada sigue trabajando solo a axil en su eje local. La matriz de rotación lleva esa rigidez a ejes
+globales. Este tema añade además la gestión de los modos de sólido rígido y de las fuerzas de volumen e inercia.</p>
+
+
+
+
+
+<h3>Ejes locales y matriz de rotación (2D)</h3>
+<p>Para la barra <span class="math" data-display="0">e</span> con nodos <span class="math" data-display="0">1\to 2</span>: <span class="math" data-display="0">l^e=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}</span>, <span class="math" data-display="0">c^e = (x_2-x_1)/l^e</span>, <span class="math" data-display="0">s^e=(y_2-y_1)/l^e</span>.
+El eje local <span class="math" data-display="0">x&#x27;</span> va del nodo 1 al 2. Los desplazamientos locales se obtienen de los globales con</p>
+<span class="math" data-display="1">\mathbf u&#x27;^e = \mathbf R^e\mathbf u^e,\qquad
+\mathbf R^e=\begin{bmatrix} c&amp;s&amp;0&amp;0\\ -s&amp;c&amp;0&amp;0\\ 0&amp;0&amp;c&amp;s\\ 0&amp;0&amp;-s&amp;c\end{bmatrix},\qquad (\mathbf R^e)^{-1}=(\mathbf R^e)^T.</span>
+<p>En ejes locales solo la dirección axial tiene rigidez: <span class="math" data-display="0">\mathbf K&#x27;^e = \frac{EA}{l}</span> en las posiciones <span class="math" data-display="0">(1,1),(1,3),(3,1),(3,3)</span> con signos <span class="math" data-display="0">+,-,-,+</span>
+y ceros en las filas transversales. Como <span class="math" data-display="0">\mathbf F^e=\mathbf R^{eT}\mathbf F&#x27;^e</span> (las fuerzas también rotan),</p>
+<span class="math" data-display="1">\mathbf K^e = \mathbf R^{eT}\mathbf K&#x27;^e\mathbf R^e = \frac{E^eA^e}{l^e}\begin{bmatrix}
+c^2&amp;cs&amp;-c^2&amp;-cs\\ cs&amp;s^2&amp;-cs&amp;-s^2\\ -c^2&amp;-cs&amp;c^2&amp;cs\\ -cs&amp;-s^2&amp;cs&amp;s^2\end{bmatrix}.</span>
+<p>La misma matriz se deduce de la <strong>invariancia del trabajo interno</strong>: <span class="math" data-display="0">\delta\mathbf u&#x27;^T\mathbf F&#x27; = \delta\mathbf u^T\mathbf F</span> para cualquier desplazamiento virtual.</p>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t03-celosias-2d-3d.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Caso 3D</h3>
+<p>Con el vector unitario <span class="math" data-display="0">\mathbf n = (\mathbf x_2-\mathbf x_1)/l = (c_x, c_y, c_z)</span> (cosenos directores), la matriz de 6×6 es</p>
+<span class="math" data-display="1">\mathbf K^e = \frac{EA}{l}\begin{bmatrix}\mathbf n\mathbf n^T&amp;-\mathbf n\mathbf n^T\\ -\mathbf n\mathbf n^T&amp;\mathbf n\mathbf n^T\end{bmatrix},</span>
+<p>que contiene el caso 2D como caso particular. La deformación se calcula proyectando el desplazamiento relativo sobre el eje:</p>
+<span class="math" data-display="1">\varepsilon^e = \frac{1}{l^e}\,\mathbf n^e\cdot(\mathbf u_2^e-\mathbf u_1^e) = \frac{1}{l^e}[-1\ \ 0\ \ 1\ \ 0]\,\mathbf R^e\mathbf u^e\ \ \text{(2D)},\qquad \sigma^e = E^e\varepsilon^e.</span>
+<p>Signo: <span class="math" data-display="0">\sigma&gt;0</span> es tracción. Un desplazamiento perpendicular a la barra no cambia su longitud en primer orden (pequeños desplazamientos).</p>
+
+<h3>Singularidad y modos de sólido rígido</h3>
+<p><span class="math" data-display="0">\mathbf K</span> es semidefinida positiva: <span class="math" data-display="0">\mathbf d^T\mathbf K\mathbf d \ge 0</span>, y vale cero para los <strong>modos de sólido rígido</strong>
+<span class="math" data-display="0">\mathbf d_{RBM}</span>, que no deforman ninguna barra. Hay 1 en 1D, 3 en 2D (dos traslaciones y un giro) y 6 en 3D (tres traslaciones y tres giros).</p>
+<ul>
+  <li><strong>M1. Eliminación de modos</strong>: se prescriben tantos desplazamientos como modos haya, elegidos de forma que impidan
+  <em>todos</em> los movimientos rígidos. Por ejemplo, en 2D: un nodo con <span class="math" data-display="0">u_x=u_y=0</span> y otro nodo con el desplazamiento que impide el giro.
+  Si las cargas exteriores están <strong>autoequilibradas</strong> (una estructura libre, como un avión en vuelo), distintas elecciones isostáticas dan reacciones nulas, las <strong>mismas tensiones</strong> y desplazamientos que difieren en un movimiento rígido. Si las cargas no están equilibradas, los apoyos son físicos: sus reacciones forman parte del equilibrio y cambiarlos cambia los axiles.</li>
+  <li><strong>M2. Inversa generalizada espectral</strong>: si <span class="math" data-display="0">\mathbf F</span> está autoequilibrada (sin componente en los modos rígidos),
+  <span class="math" data-display="0">\mathbf u = \sum_{\lambda_i\neq0}\frac{\mathbf x_i\mathbf x_i^T}{\lambda_i}\mathbf F</span> da la solución sin modos rígidos.</li>
+</ul>
+<div class="box warn">
+  <span class="box-title">Cuidado</span>
+  <p>Tres apoyos en 2D no bastan si están mal colocados. Por ejemplo, tres apoyos en <span class="math" data-display="0">x</span> dejan libre la traslación en <span class="math" data-display="0">y</span>, y dos apoyos en <span class="math" data-display="0">y</span> sobre la misma vertical
+  dejan libre un giro. Si el código avisa de que <span class="math" data-display="0">\mathbf K_{LL}</span> es singular (<code>rcond</code> ≈ 0), queda un modo rígido o un <strong>mecanismo</strong> interno.</p>
+</div>
+
+<div class="card">
+<p><strong>Ejemplo 3D (estructura libre).</strong> Para eliminar los 6 modos rígidos de una celosía espacial libre se pueden prescribir:
+nodo A: <span class="math" data-display="0">u_x=u_y=u_z=0</span> (las tres traslaciones); nodo B, sobre el eje <span class="math" data-display="0">x</span> desde A: <span class="math" data-display="0">u_y=u_z=0</span> (giros alrededor de <span class="math" data-display="0">z</span> y de <span class="math" data-display="0">y</span> que pasan por A);
+nodo C, fuera de la recta AB: la componente perpendicular al plano ABC (giro alrededor de AB). Comprobación: los 6 desplazamientos rígidos
+<span class="math" data-display="0">\mathbf u = \mathbf a + \boldsymbol\omega\times(\mathbf x-\mathbf x_A)</span> quedan anulados solo con <span class="math" data-display="0">\mathbf a = \boldsymbol\omega = \mathbf 0</span>. Si A, B y C están alineados,
+el giro alrededor de esa recta queda libre y <span class="math" data-display="0">\mathbf K_{LL}</span> es singular.</p>
+</div>
+
+<h3>Isostática o hiperestática</h3>
+<p>Para una celosía plana con <span class="math" data-display="0">b</span> barras, <span class="math" data-display="0">r</span> grados de libertad prescritos y <span class="math" data-display="0">n</span> nodos:</p>
+<span class="math" data-display="1">h = b + r - 2n\qquad(\text{3D: } h = b + r - 3n).</span>
+<ul>
+  <li><span class="math" data-display="0">h&lt;0</span>: mecanismo, porque sobran grados de libertad y <span class="math" data-display="0">\mathbf K_{LL}</span> es singular.</li>
+  <li><span class="math" data-display="0">h=0</span> y sin mecanismos: <strong>isostática</strong>. Las fuerzas salen solo del equilibrio y una deformación inicial (térmica) <em>no</em> genera tensiones.</li>
+  <li><span class="math" data-display="0">h&gt;0</span>: <strong>hiperestática</strong> de grado <span class="math" data-display="0">h</span>. Las fuerzas dependen de las rigideces, y los desplazamientos impuestos o los cambios de temperatura <em>pueden</em> generar tensiones: lo hacen cuando no son compatibles con las coacciones (tema 4).</li>
+</ul>
+<p>La regla es necesaria pero no suficiente: una celosía con <span class="math" data-display="0">h\ge0</span> puede tener una parte con barras de sobra y otra que sea un mecanismo. La prueba definitiva es el rango de <span class="math" data-display="0">\mathbf K_{LL}</span>.</p>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t03-celosias-2d-3d.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Fuerzas de volumen y de inercia</h3>
+<p>El peso propio de una barra (<span class="math" data-display="0">\rho g A l</span>) se reparte como fuerzas nodales equivalentes. Con interpolación lineal, la mitad va a cada nodo:</p>
+<span class="math" data-display="1">\mathbf F_g^e = -\frac{\rho^e g A^e l^e}{2}\begin{bmatrix}1\\1\end{bmatrix}\ \text{(en la dirección de la gravedad)} .</span>
+<p>Si la estructura acelera como sólido rígido con <span class="math" data-display="0">\mathbf a</span>, se trata como un problema <strong>cuasiestático</strong>: se añade la fuerza de
+inercia de d'Alembert <span class="math" data-display="0">-\rho A l\,\mathbf a/2</span> en cada nodo. Las cargas exteriores, el peso y la inercia quedan entonces autoequilibradas. Con
+un apoyo isostático solo para eliminar modos rígidos, las <strong>reacciones salen nulas</strong>, y eso sirve para comprobar el modelo
+(por ejemplo, un cohete con empuje y peso propio, o el ala delta del trabajo 2).</p>
+
+<div class="card">
+<p><strong>Ejercicio.</strong> Una celosía triangular con nodos <span class="math" data-display="0">1(0,0)</span>, <span class="math" data-display="0">2(L,0)</span>, <span class="math" data-display="0">3(L/2,h)</span> tiene las tres barras iguales (<span class="math" data-display="0">EA</span>).
+El nodo 1 está articulado y el nodo 2 es un apoyo móvil sobre una superficie horizontal (<span class="math" data-display="0">u_y=0</span>, <span class="math" data-display="0">u_x</span> libre). En el nodo 3 actúa una carga vertical <span class="math" data-display="0">-P</span>. Calcula los axiles.</p>
+<details class="sol"><summary>Solución</summary>
+<p>Es isostática (<span class="math" data-display="0">h = 3 + 3 - 6 = 0</span>), así que basta el equilibrio. Las reacciones verticales son <span class="math" data-display="0">P/2</span> en 1 y en 2. Nudo 3, por simetría,
+con barras 1–3 y 2–3 de inclinación <span class="math" data-display="0">\tan\theta = 2h/L</span>: <span class="math" data-display="0">2N\sin\theta = -P</span>, de donde <span class="math" data-display="0">N_{13}=N_{23} = -\dfrac{P}{2\sin\theta}</span> (compresión). Nudo 1 en <span class="math" data-display="0">x</span>:
+<span class="math" data-display="0">N_{12} + N_{13}\cos\theta = 0</span>, así que <span class="math" data-display="0">N_{12} = \dfrac{P}{2\tan\theta} = \dfrac{PL}{4h}</span> (tracción). Reprodúcelo en el laboratorio con el modelo «Triángulo».</p>
+</details>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>Deduce <span class="math" data-display="0">\mathbf K^e=\mathbf R^T\mathbf K&#x27;\mathbf R</span> y explica por qué <span class="math" data-display="0">\mathbf R^{-1}=\mathbf R^T</span>: es una rotación, una matriz ortogonal.</li>
+    <li>¿Cuántos y qué grados de libertad prescribes en una estructura libre en 2D o en 3D? 3 o 6, elegidos para impedir todo movimiento rígido sin añadir reacciones superfluas.</li>
+    <li>¿Por qué las reacciones salen nulas cuando las cargas están autoequilibradas y los apoyos solo eliminan modos rígidos?</li>
+    <li>¿Cómo cuentas el grado de hiperestatismo y qué consecuencias tiene para los efectos térmicos?</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Bar element 2D and 3D» (apéndices sobre invariancia del trabajo, singularidad de K y fuerzas de volumen e inercia) y guía ALG_2DBAR.</p>
+
+</section><section id="t04"><h2>Tensión inicial y térmica</h2><p class="links"><a href="er.html#er-4">▶ Video 4</a><a href="er-quiz.html#t04">8 questions</a></p>
+<p>Un cambio de temperatura no es una fuerza: es una deformación que la barra «quiere» tener. Que aparezcan tensiones
+depende de si la estructura le deja tenerla.</p>
+
+
+
+
+
+<h3>Deformación y tensión inicial</h3>
+<p>Una barra que se calienta <span class="math" data-display="0">\Delta T</span> y está libre se alarga <span class="math" data-display="0">\varepsilon_0 = \alpha\Delta T</span> sin tensión. La tensión depende solo de la parte
+<em>mecánica</em> de la deformación:</p>
+<span class="math" data-display="1">\sigma = E\,(\varepsilon-\varepsilon_0) = E\varepsilon + \sigma_0,\qquad \sigma_0 = -E\,\varepsilon_0 = -E\alpha\Delta T .</span>
+<p><span class="math" data-display="0">\sigma_0</span> es la <strong>tensión inicial</strong>: la tensión que tendría la barra si sus extremos estuvieran bloqueados (<span class="math" data-display="0">\varepsilon = 0</span>). Al calentar
+(<span class="math" data-display="0">\Delta T&gt;0</span>) es de compresión.</p>
+
+<h3>Fuerzas nodales equivalentes</h3>
+<p>El axil de la barra pasa a ser <span class="math" data-display="0">p^e = k^e(u_2^e-u_1^e) + A^e\sigma_0^e</span>, y las fuerzas que los nodos aplican a la barra en sus extremos (las fuerzas del elemento) son</p>
+<span class="math" data-display="1">\begin{bmatrix}F_1^e\\F_2^e\end{bmatrix} = \mathbf K^e\begin{bmatrix}u_1^e\\u_2^e\end{bmatrix} + A^e\sigma_0^e\begin{bmatrix}-1\\1\end{bmatrix}.</span>
+<p>Al ensamblar, <span class="math" data-display="0">\mathbf F^{\text{int}} = \mathbf K\mathbf u + \mathbf F_0^{\text{int}}</span>, y el equilibrio <span class="math" data-display="0">\mathbf F^{\text{int}} = \mathbf F^{\text{ext}} + \mathbf R</span> queda</p>
+<span class="math" data-display="1">\boxed{\ \mathbf K\mathbf u = \mathbf F^{\text{ext}} - \mathbf F_0^{\text{int}} + \mathbf R\ }</span>
+<p>El término térmico se pasa al lado de las cargas. En 2D y 3D se rota igual que la rigidez (ALG_2DBAR, sección 3.1):</p>
+<span class="math" data-display="1">\mathbf f^e = -\mathbf R^{eT}\,\sigma_0^eA^e\begin{bmatrix}-1\\0\\1\\0\end{bmatrix} = \sigma_0^eA^e\begin{bmatrix}c\\s\\-c\\-s\end{bmatrix}.</span>
+<p>Con <span class="math" data-display="0">\sigma_0&lt;0</span> (calentamiento) estas fuerzas <em>separan</em> los nodos, como haría la barra al dilatarse. Tras resolver, la tensión de cada barra es
+<span class="math" data-display="0">\sigma^e = \sigma_0^e + E^e\varepsilon^e</span>. No olvides sumar <span class="math" data-display="0">\sigma_0</span>: es el error más frecuente.</p>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t04-tension-inicial.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>¿Cuándo hay tensiones térmicas?</h3>
+<div class="box key">
+  <span class="box-title">Regla</span>
+  <p>Una deformación inicial produce tensiones solo si el campo de <strong>dilatación libre es incompatible</strong> con los apoyos o con
+  la propia estructura.</p>
+  <ul>
+    <li><strong>Estructura isostática</strong> (<span class="math" data-display="0">h=0</span>): cualquier <span class="math" data-display="0">\varepsilon_0</span> se acomoda sin tensiones; solo cambian los desplazamientos.</li>
+    <li><strong>Estructura hiperestática</strong> con un único material y <span class="math" data-display="0">\Delta T</span> uniforme, apoyada solo en un punto (o con apoyos compatibles con la homotecia): se dilata como una homotecia, sin tensiones.</li>
+    <li>Dos materiales con distinto <span class="math" data-display="0">\alpha</span> unidos de forma redundante, o apoyos que impiden la dilatación: aparecen tensiones.</li>
+  </ul>
+</div>
+<p>Para comprobarlo en el código: en una estructura <strong>isostática</strong> (también internamente, <span class="math" data-display="0">h=0</span>), un <span class="math" data-display="0">\Delta T</span> uniforme
+debe dar reacciones nulas <em>y</em> tensiones nulas; si salen tensiones, hay un error de signo en <span class="math" data-display="0">\mathbf f^e</span> o falta sumar <span class="math" data-display="0">\sigma_0</span>.
+En una estructura con redundancia interna y materiales distintos, en cambio, puede haber tensiones autoequilibradas con reacciones nulas:
+ahí la comprobación es comparar con el campo de dilatación libre o con un cálculo independiente.</p>
+
+<div class="card">
+<p><strong>Ejercicio (barra compuesta entre paredes).</strong> Dos barras en serie, de longitudes <span class="math" data-display="0">l_1,l_2</span>, con <span class="math" data-display="0">E_1A_1</span>, <span class="math" data-display="0">E_2A_2</span> y coeficientes <span class="math" data-display="0">\alpha_1,\alpha_2</span>,
+están entre dos paredes rígidas. Se calientan <span class="math" data-display="0">\Delta T</span>. Halla el axil.</p>
+<details class="sol"><summary>Solución</summary>
+<p>Compatibilidad: el alargamiento total es nulo, <span class="math" data-display="0">\Delta l_1 + \Delta l_2 = 0</span>, con <span class="math" data-display="0">\Delta l_i = \dfrac{N l_i}{E_iA_i} + \alpha_i\Delta T\,l_i</span> y el mismo <span class="math" data-display="0">N</span> en las dos barras (equilibrio):</p>
+<span class="math" data-display="1">N\left(\frac{l_1}{E_1A_1}+\frac{l_2}{E_2A_2}\right) = -\Delta T\,(\alpha_1l_1+\alpha_2l_2)\ \Rightarrow\ N = -\frac{\Delta T(\alpha_1l_1+\alpha_2l_2)}{\frac{l_1}{E_1A_1}+\frac{l_2}{E_2A_2}}.</span>
+<p>Con una sola barra: <span class="math" data-display="0">N = -EA\alpha\Delta T</span>, es decir, <span class="math" data-display="0">\sigma = \sigma_0</span>. Por elementos finitos: el nodo intermedio es el único libre y
+<span class="math" data-display="0">(k_1+k_2)u_2 = -(F_{0,2})</span> con <span class="math" data-display="0">F_{0,2} = A_1\sigma_{0,1} - A_2\sigma_{0,2}</span>, lo que lleva al mismo resultado. Pruébalo en el widget.</p>
+</details>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>¿Por qué <span class="math" data-display="0">\sigma_0 = -E\alpha\Delta T</span> y no <span class="math" data-display="0">+</span>? Porque es la tensión con la barra bloqueada, y al calentarse la barra queda comprimida.</li>
+    <li>¿Cómo entra la temperatura en el sistema? Como fuerzas nodales equivalentes que se pasan al lado de las cargas, y después hay que sumar <span class="math" data-display="0">\sigma_0</span> en el postproceso.</li>
+    <li>¿Por qué una estructura isostática no tiene tensiones térmicas? Porque los axiles se determinan solo por equilibrio, y sin cargas el equilibrio da <span class="math" data-display="0">N=0</span>.</li>
+    <li>¿Por qué al quitar los desplazamientos impuestos hay que eliminar los modos rígidos? Porque, si no, <span class="math" data-display="0">\mathbf K_{LL}</span> es singular.</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Initial stress and strain» y guía ALG_2DBAR, secciones 3.1 y 5.</p>
+
+</section><section id="t05"><h2>Pandeo de Euler</h2><p class="links"><a href="er.html#er-5">▶ Video 5</a><a href="er-quiz.html#t05">9 questions</a></p>
+<p>Una barra comprimida y esbelta puede fallar por inestabilidad con tensiones muy por debajo del límite elástico. Por eso
+en los trabajos 1 y 2 toca revisar el pandeo de cada barra comprimida.</p>
+
+
+
+
+
+<h3>Dos tipos de inestabilidad</h3>
+<ol>
+  <li><strong>Pandeo global de columna</strong>: la sección no cambia, el eje se curva. Es el modo típico de columnas macizas o de pared gruesa (Euler).</li>
+  <li><strong>Pandeo local</strong>: la sección se deforma. Le ocurre a las paredes delgadas y a las placas rigidizadas, como el revestimiento comprimido.</li>
+</ol>
+
+<h3>Carga crítica de Euler</h3>
+<p>Columna biarticulada de longitud <span class="math" data-display="0">l</span>, cargada con <span class="math" data-display="0">P</span> en compresión. En la configuración ligeramente desviada <span class="math" data-display="0">v(z)</span>, el momento es
+<span class="math" data-display="0">M = -Pv</span>, y la ecuación de la elástica <span class="math" data-display="0">EI\,v&#x27;&#x27; = M</span> queda</p>
+<span class="math" data-display="1">v&#x27;&#x27; + \mu^2 v = 0,\qquad \mu^2 = \frac{P}{EI}\ \Rightarrow\ v = A\cos\mu z + B\sin\mu z .</span>
+<p>Con <span class="math" data-display="0">v(0)=0</span> se obtiene <span class="math" data-display="0">A=0</span>, y con <span class="math" data-display="0">v(l)=0</span>, <span class="math" data-display="0">B\sin\mu l=0</span>. Para que exista solución no trivial (<span class="math" data-display="0">B\neq0</span>) hace falta <span class="math" data-display="0">\mu l=n\pi</span>:</p>
+<span class="math" data-display="1">P_{cr,n} = \frac{n^2\pi^2EI}{l^2},\qquad v = B\sin\frac{n\pi z}{l}\quad(B\ \text{indeterminado: equilibrio neutro}).</span>
+<p>Vale el modo <span class="math" data-display="0">n=1</span>, porque al superar la primera carga crítica la columna ya es inestable. Pandea alrededor del eje débil, así que <span class="math" data-display="0">I</span> es el <strong>menor momento principal de inercia</strong>, <span class="math" data-display="0">I_{\min} = \frac{I_{xx}+I_{yy}}{2}-\sqrt{\left(\frac{I_{xx}-I_{yy}}{2}\right)^2+I_{xy}^2}</span>. Solo si <span class="math" data-display="0">x, y</span> son ejes principales (<span class="math" data-display="0">I_{xy}=0</span>, por ejemplo en secciones con un eje de simetría) se reduce a <span class="math" data-display="0">\min(I_{xx},I_{yy})</span>. Hipótesis: pandeo por flexión pura (sin torsión), columna recta y carga centrada:</p>
+<span class="math" data-display="1">\boxed{\begin{aligned} &amp;P_{cr} = \frac{\pi^2EI}{l_e^2},\qquad \sigma_{cr} = \frac{P_{cr}}{A} = \frac{\pi^2EI}{l_e^2A} = \frac{\pi^2E}{\lambda^2},\\ &amp;\lambda=\frac{l_e}{r},\qquad r=\sqrt{I/A}\end{aligned}}</span>
+
+<h3>Longitud efectiva</h3>
+<div>
+<div class="tablewrap"><table class="data">
+<thead><tr><th>Condiciones de extremo</th><th><span class="math" data-display="0">l_e/l</span></th><th><span class="math" data-display="0">P_{cr}</span> relativo a biarticulada</th></tr></thead>
+<tbody>
+<tr><td>Articulada – articulada</td><td>1</td><td>1</td></tr>
+<tr><td>Empotrada – libre (ménsula)</td><td>2</td><td>1/4</td></tr>
+<tr><td>Empotrada – articulada</td><td>≈ 0,699</td><td>≈ 2,05</td></tr>
+<tr><td>Empotrada – empotrada</td><td>0,5</td><td>4</td></tr>
+</tbody></table></div>
+</div>
+<p>En una celosía, cada barra es <strong>biarticulada</strong> (<span class="math" data-display="0">l_e = l</span>): es la fórmula que piden los trabajos 1 y 2,
+<span class="math" data-display="0">\sigma_{cr}=\pi^2EI/(l^2A)</span>.</p>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t05-pandeo.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Cómo evaluar el riesgo de pandeo</h3>
+<ol>
+  <li>Para cada barra <strong>comprimida</strong> (<span class="math" data-display="0">\sigma&lt;0</span>), calcula <span class="math" data-display="0">\sigma_{cr}</span> con su <span class="math" data-display="0">E</span>, <span class="math" data-display="0">I</span>, <span class="math" data-display="0">A</span> y <span class="math" data-display="0">l</span>.</li>
+  <li>Calcula el factor de seguridad <span class="math" data-display="0">\text{FS} = \sigma_{cr}/|\sigma|</span>. Si <span class="math" data-display="0">\text{FS}&lt;1</span>, la barra pandea y la solución lineal deja de valer para ella.</li>
+  <li>Las barras traccionadas no pandean (los cables, por ejemplo, solo pueden trabajar a tracción).</li>
+  <li>Propuestas de mejora: más <span class="math" data-display="0">I</span> con la misma área (tubo de mayor diámetro y pared más delgada), acortar la barra (arriostrarla a mitad, con lo que <span class="math" data-display="0">\sigma_{cr}</span> se multiplica por 4),
+  cambiar de material (<span class="math" data-display="0">E</span> mayor) o reducir la carga.</li>
+</ol>
+<div class="box warn">
+  <span class="box-title">Pandeo con muelle (ejemplo de clase)</span>
+  <p>Una columna con un muelle lateral de rigidez <span class="math" data-display="0">k</span> en el centro tiene una carga crítica entre la biarticulada (<span class="math" data-display="0">k=0</span>) y la de dos tramos de
+  longitud <span class="math" data-display="0">l/2</span> (<span class="math" data-display="0">k\to\infty</span>, es decir, <span class="math" data-display="0">4\times</span>). El muelle «arriostra» la columna. Esta es la idea de las barras de arriostramiento en un diseño real.</p>
+</div>
+
+<div class="card">
+<p><strong>Ejercicio.</strong> Tubo de aluminio (<span class="math" data-display="0">E=70</span> GPa), <span class="math" data-display="0">D=20</span> mm, <span class="math" data-display="0">d=16</span> mm, biarticulado y de 1,5 m. ¿Qué compresión máxima admite sin pandear?</p>
+<details class="sol"><summary>Solución</summary>
+<p><span class="math" data-display="0">I = \frac{\pi}{64}(D^4-d^4)</span>, <span class="math" data-display="0">A = \frac{\pi}{4}(D^2-d^2)</span>. Numéricamente: <span class="math" data-display="0">I = 4\,637\ \text{mm}^4</span>, <span class="math" data-display="0">A = 113{,}1\ \text{mm}^2</span>, <span class="math" data-display="0">r=\sqrt{I/A}=6{,}40</span> mm y <span class="math" data-display="0">\lambda = l/r = 234</span>.</p>
+<p><span class="math" data-display="0">P_{cr} = \pi^2EI/l^2 = \pi^2\cdot 70\,000\cdot 4\,637/1\,500^2 = 1\,424\ \text{N}</span>, <span class="math" data-display="0">\sigma_{cr} = 12{,}6</span> MPa. Es muy bajo frente al límite elástico del aluminio:
+manda el pandeo. Doblar la longitud reduce <span class="math" data-display="0">P_{cr}</span> a la cuarta parte.</p>
+</details>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>Deduce <span class="math" data-display="0">P_{cr}</span> a partir de la elástica e interpreta <span class="math" data-display="0">B</span> indeterminado como equilibrio neutro.</li>
+    <li>¿Por qué se usa <span class="math" data-display="0">I_{\min}</span>? ¿Por qué solo se revisan las barras comprimidas?</li>
+    <li>¿Por qué no basta con <span class="math" data-display="0">\text{FS}&gt;1</span> en diseño? Por imperfecciones, excentricidades y la interacción con la plastificación; se exige un margen.</li>
+    <li>¿Qué propuesta harías para la barra más crítica de tu trabajo, y por qué esa?</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Buckling of columns».</p>
+
+</section><section id="t06"><h2>Elemento viga 1D y 2D</h2><p class="links"><a href="er.html#er-6">▶ Video 6</a><a href="er-quiz.html#t06">10 questions</a></p>
+<p>La viga añade el giro como grado de libertad y resiste cortante y flexión. Con funciones cúbicas de Hermite,
+cuatro grados de libertad por elemento bastan para reproducir la elástica exacta de una viga con cargas puntuales.</p>
+
+
+
+
+
+<h3>Ecuaciones de la viga</h3>
+<p>Convenio del curso: eje <span class="math" data-display="0">x</span> a lo largo de la viga, flecha <span class="math" data-display="0">w</span> (o <span class="math" data-display="0">u_y</span>) positiva hacia arriba, carga <span class="math" data-display="0">q</span> positiva hacia arriba.</p>
+<span class="math" data-display="1">M = EI\frac{d^2w}{dx^2},\qquad \frac{dM}{dx} = -S,\qquad \frac{dS}{dx} = -q\quad\Longrightarrow\quad \frac{d^2}{dx^2}\!\left(EI\frac{d^2w}{dx^2}\right) = q .</span>
+<p>Condiciones de contorno típicas: flecha y giro impuestos (<span class="math" data-display="0">w=\bar w</span>, <span class="math" data-display="0">w&#x27; = \bar\theta</span>) en un empotramiento, y cortante y momento (<span class="math" data-display="0">S=\bar P</span>, <span class="math" data-display="0">M=\bar M</span>) en un extremo libre.</p>
+
+<h3>Matriz de rigidez del elemento</h3>
+<p>Grados de libertad por nodo: flecha <span class="math" data-display="0">u_y</span> y giro <span class="math" data-display="0">\theta_z</span>. Elemento de longitud <span class="math" data-display="0">l^e</span> e inercia <span class="math" data-display="0">I_z</span>:</p>
+<span class="math" data-display="1">\mathbf K^e = \frac{E I_z}{(l^e)^3}\begin{bmatrix}
+12 &amp; 6l &amp; -12 &amp; 6l\\ 6l &amp; 4l^2 &amp; -6l &amp; 2l^2\\ -12 &amp; -6l &amp; 12 &amp; -6l\\ 6l &amp; 2l^2 &amp; -6l &amp; 4l^2\end{bmatrix},\qquad \mathbf u^e = [u_{y1},\theta_1,u_{y2},\theta_2]^T .</span>
+<p>Cada columna es el vector de fuerzas y momentos nodales que produce un desplazamiento unitario en ese grado de libertad con los demás bloqueados.
+Por eso, en cada columna, los términos de fuerza (filas 1 y 3) suman cero: equilibrio vertical.</p>
+
+<h3>Cargas distribuidas: fuerzas nodales equivalentes</h3>
+<p>Una carga repartida no se puede poner en los nodos «a ojo»: se sustituye por fuerzas y momentos nodales <em>consistentes</em>, con el mismo trabajo virtual.
+Para una carga uniforme <span class="math" data-display="0">\bar q^e</span> en el elemento (guía ALG_1DBEAM):</p>
+<span class="math" data-display="1">\mathbf F^e = \frac{\bar q^e l^e}{2}\begin{bmatrix}1\\ l^e/6\\ 1\\ -l^e/6\end{bmatrix} = \begin{bmatrix}\bar q l/2\\ \bar q l^2/12\\ \bar q l/2\\ -\bar q l^2/12\end{bmatrix}.</span>
+<p>Si la carga varía (como la sustentación <span class="math" data-display="0">q_0\cos(\pi x/2L_1)</span> o la masa decreciente del trabajo 3), se usa el valor medio <span class="math" data-display="0">\bar q^e</span> en cada elemento.
+Al refinar la malla el error de esa aproximación desaparece. Las cargas puntuales (APU, cola) se colocan en un nodo.</p>
+
+<h3>Postproceso: esfuerzos y elástica</h3>
+<ol>
+  <li>Fuerzas internas en los nodos del elemento: <span class="math" data-display="0">\hat{\mathbf F}^e_{int} = \mathbf K^e\mathbf u^e</span>. Es lo que hace la guía. Si el elemento lleva carga repartida, restar sus fuerzas equivalentes, <span class="math" data-display="0">\mathbf K^e\mathbf u^e-\mathbf F^e</span>, da los esfuerzos en los nodos (exactos cuando <span class="math" data-display="0">\mathbf u^e</span> y <span class="math" data-display="0">\mathbf F^e</span> lo son); sin restarlas, la diferencia desaparece al refinar.</li>
+  <li>Cortante y momento con el convenio de la guía: <span class="math" data-display="0">F_y(e,1) = -\hat F^e_{int,1}</span>, <span class="math" data-display="0">F_y(e,2) = \hat F^e_{int,3}</span>, <span class="math" data-display="0">M_z(e,1) = -\hat F^e_{int,2}</span>, <span class="math" data-display="0">M_z(e,2) = \hat F^e_{int,4}</span>.</li>
+  <li>Flecha dentro del elemento: el polinomio cúbico <span class="math" data-display="0">u_y(x&#x27;) = a x&#x27;^3 + b x&#x27;^2 + c x&#x27; + d</span>, con</li>
+</ol>
+<span class="math" data-display="1">\begin{bmatrix}a\\b\\c\\d\end{bmatrix} = \frac{1}{l^3}\begin{bmatrix}2 &amp; l &amp; -2 &amp; l\\ -3l &amp; -2l^2 &amp; 3l &amp; -l^2\\ 0 &amp; l^3 &amp; 0 &amp; 0\\ l^3 &amp; 0 &amp; 0 &amp; 0\end{bmatrix}\mathbf u^e,\qquad
+\theta_z(x&#x27;) = 3ax&#x27;^2 + 2bx&#x27; + c .</span>
+<div class="box key">
+  <span class="box-title">Qué es exacto y qué no</span>
+  <ul>
+    <li>Con <strong>cargas puntuales</strong> en los nodos la cúbica es la solución exacta de la elástica: un elemento por tramo basta.</li>
+    <li>Con <strong>carga distribuida</strong>, los desplazamientos y giros <em>nodales</em> son exactos en 1D si las fuerzas consistentes <span class="math" data-display="0">\mathbf F^e = \int_0^{l}\mathbf N^T q(x)\,dx</span> se integran exactamente. Para una carga uniforme eso es justo la fórmula de arriba. Para una carga variable, sustituirla por su media <span class="math" data-display="0">\bar q^e</span> (aunque la media se calcule exactamente) pierde su primer momento en el elemento y los valores nodales dejan de ser exactos: el error baja como <span class="math" data-display="0">h^2</span>. Entre nodos la cúbica tampoco reproduce la cuártica exacta.</li>
+    <li>El cortante que sale de <span class="math" data-display="0">\mathbf K^e\mathbf u^e</span> es constante por elemento y el momento, lineal: los diagramas en escalera convergen al refinar.</li>
+  </ul>
+</div>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t06-vigas-fem.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Elemento de pórtico 2D (axil + flexión)</h3>
+<p>Superponiendo el elemento barra (axil) y el de viga (flexión), cada nodo tiene <span class="math" data-display="0">u_x&#x27;, u_y&#x27;, \theta_z</span> y <span class="math" data-display="0">\mathbf K&#x27;^e</span> es de 6×6.
+Como el giro <span class="math" data-display="0">\theta_z</span> no cambia al rotar en el plano, la matriz de rotación es</p>
+<span class="math" data-display="1">\mathbf R^e = \begin{bmatrix}\mathbf r&amp;\mathbf 0\\ \mathbf 0&amp;\mathbf r\end{bmatrix},\qquad \mathbf r = \begin{bmatrix}c&amp;s&amp;0\\-s&amp;c&amp;0\\0&amp;0&amp;1\end{bmatrix},\qquad \mathbf K^e = \mathbf R^{eT}\mathbf K&#x27;^e\mathbf R^e .</span>
+
+<div class="card">
+<p><strong>Ejercicio.</strong> Voladizo de longitud <span class="math" data-display="0">L</span> con carga <span class="math" data-display="0">P</span> hacia arriba en la punta, modelado con <em>un</em> elemento. Halla la flecha y el giro de la punta y el momento en el empotramiento.</p>
+<details class="sol"><summary>Solución</summary>
+<p>Con <span class="math" data-display="0">u_1=\theta_1=0</span> queda el sistema 2×2</p>
+<span class="math" data-display="1">\frac{EI}{L^3}\begin{bmatrix}12&amp;-6L\\-6L&amp;4L^2\end{bmatrix}\begin{bmatrix}u_2\\ \theta_2\end{bmatrix} = \begin{bmatrix}P\\0\end{bmatrix}\ \Rightarrow\ u_2 = \frac{PL^3}{3EI},\ \ \theta_2 = \frac{PL^2}{2EI}.</span>
+<p>Fila 2 de <span class="math" data-display="0">\mathbf K^e\mathbf u^e</span>: <span class="math" data-display="0">\hat F_{int,2} = \frac{EI}{L^3}(-6L u_2 + 2L^2\theta_2) = -PL</span>, de donde <span class="math" data-display="0">M_z(0) = PL</span>. Coincide con la solución exacta:
+un solo elemento es exacto para cargas puntuales.</p>
+</details>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>¿Por qué cúbicas? Porque se necesitan 4 coeficientes para imponer 4 condiciones nodales (<span class="math" data-display="0">u</span> y <span class="math" data-display="0">\theta</span> en cada nodo), y porque la elástica sin carga es cúbica.</li>
+    <li>¿Qué son las fuerzas nodales equivalentes y por qué aparece un momento <span class="math" data-display="0">\pm ql^2/12</span>?</li>
+    <li>¿Por qué los diagramas de cortante y momento salen «en escalera» y cómo mejoran al refinar?</li>
+    <li>¿Cómo se estudia la convergencia y qué solución se toma como «exacta» si no hay solución analítica? Una malla muy fina.</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Beam element 1D and 2D» y guía ALG_1DBEAM.</p>
+
+</section><section id="t07"><h2>Flexión simétrica y no simétrica</h2><p class="links"><a href="er.html#er-7">▶ Video 7</a><a href="er-quiz.html#t07">10 questions</a></p>
+<p>Las estructuras aeronáuticas (ala, fuselaje, cola) son vigas de pared delgada que trabajan a flexión, cortante, torsión y axil.
+Este tema da la tensión normal producida por los momentos flectores en cualquier sección, sea simétrica o no.</p>
+
+
+
+
+
+<h3>Contexto: estructuras semimonocasco</h3>
+<p>Las cargas aerodinámicas actúan en el centro de presiones y, junto al peso, producen en cada sección <strong>axil, cortantes <span class="math" data-display="0">S_x, S_y</span>,
+flectores <span class="math" data-display="0">M_x, M_y</span> y torsor <span class="math" data-display="0">T</span></strong>. Frente a las estructuras de celosía (tubos soldados) y las monocasco puras (solo revestimiento), casi todos los aviones
+son <strong>semimonocasco</strong>: revestimiento con larguerillos, cuadernas y costillas. Los larguerillos y los largueros llevan la tensión de flexión y el revestimiento lleva el cortante.</p>
+
+<h3>Flexión pura simétrica (Euler-Bernoulli)</h3>
+<p>Hipótesis: la sección plana sigue plana y perpendicular al eje deformado, los desplazamientos son pequeños y el material es elástico lineal.
+Las fibras de la <strong>superficie neutra</strong> no cambian de longitud. Con la flecha <span class="math" data-display="0">w</span> hacia arriba y curvatura <span class="math" data-display="0">w&#x27;&#x27;</span> (positiva si la viga se curva hacia arriba, comprimiendo las fibras superiores):</p>
+<span class="math" data-display="1">\varepsilon_z = -y\,w&#x27;&#x27;,\qquad \sigma_z = -E\,y\,w&#x27;&#x27;,\qquad M_x = \int_A\sigma_z\,y\,dA = -E I_{xx}\,w&#x27;&#x27;\ \Rightarrow\ \boxed{\sigma_z = \frac{M_x\,y}{I_{xx}}}</span>
+<p>con <span class="math" data-display="0">M_x</span> el momento como vector (regla de la mano derecha). En la viga 1D del tema 6 se usa <span class="math" data-display="0">M = EIw&#x27;&#x27;</span>, es decir, <span class="math" data-display="0">M = -M_x</span>.</p>
+<p>El axil nulo, <span class="math" data-display="0">\int\sigma\,dA = 0</span>, obliga a que el eje neutro pase por el <strong>centroide</strong>. Ejemplo de la importancia de la orientación: un rectángulo <span class="math" data-display="0">b\times h</span>
+con <span class="math" data-display="0">h = 3{,}5\,b</span> es <span class="math" data-display="0">3{,}5^2 \approx 12</span> veces más rígido de canto (<span class="math" data-display="0">bh^3/12</span>) que de plano (<span class="math" data-display="0">hb^3/12</span>).</p>
+
+<h3>Flexión asimétrica</h3>
+<p>Si los ejes <span class="math" data-display="0">x, y</span> no son principales (<span class="math" data-display="0">I_{xy}\neq0</span>, como en la sección en Z con sus ejes horizontal y vertical), un momento <span class="math" data-display="0">M_x</span> produce también curvatura en el otro plano. Con ejes <span class="math" data-display="0">x, y</span>
+<strong>centroidales</strong> y momentos como vectores según la regla de la mano derecha (<span class="math" data-display="0">z</span> a lo largo de la viga), el convenio del curso es</p>
+<span class="math" data-display="1">\boxed{\ \sigma_z = -\left(\frac{M_yI_{xx}+M_xI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\right)x + \left(\frac{M_xI_{yy}+M_yI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\right)y\ }</span>
+<p>con <span class="math" data-display="0">I_{xx}=\int y^2dA</span>, <span class="math" data-display="0">I_{yy}=\int x^2dA</span>, <span class="math" data-display="0">I_{xy}=\int xy\,dA</span>. Si <span class="math" data-display="0">I_{xy}=0</span> se reduce a <span class="math" data-display="0">\sigma_z = \dfrac{M_xy}{I_{xx}} - \dfrac{M_yx}{I_{yy}}</span>.
+El signo menos aparece porque un <span class="math" data-display="0">M_y</span> positivo comprime las fibras con <span class="math" data-display="0">x&gt;0</span>.</p>
+<div class="box warn">
+  <span class="box-title">Ojo con los convenios</span>
+  <p>El libro de Megson define <span class="math" data-display="0">M_y</span> con otro signo y su fórmula tiene los signos cambiados. Usa siempre el convenio del curso y compruébalo con un caso simétrico sencillo.</p>
+</div>
+<h4>Eje neutro</h4>
+<p>Es el lugar de <span class="math" data-display="0">\sigma_z=0</span>: una recta por el centroide con</p>
+<span class="math" data-display="1">\frac{y_{NA}}{x_{NA}} = \frac{M_yI_{xx}+I_{xy}M_x}{M_xI_{yy}+I_{xy}M_y}.</span>
+<p>En general <strong>no</strong> es perpendicular al plano del momento. La tensión máxima está en el punto más alejado del eje neutro, no del eje <span class="math" data-display="0">x</span>.</p>
+<h4>Ejes principales</h4>
+<p>Girando los ejes un ángulo <span class="math" data-display="0">\alpha</span> con <span class="math" data-display="0">\tan2\alpha = -\dfrac{2I_{xy}}{I_{xx}-I_{yy}}</span> se anula el producto de inercia, y en esos ejes vale la fórmula simétrica en cada dirección. Los momentos principales son</p>
+<span class="math" data-display="1">I_{1,2} = \frac{I_{xx}+I_{yy}}{2}\pm\sqrt{\left(\frac{I_{xx}-I_{yy}}{2}\right)^2+I_{xy}^2}.</span>
+
+<h4>Procedimiento</h4>
+<ol>
+  <li>Centroide: <span class="math" data-display="0">\bar x = \sum A_i x_i/\sum A_i</span>, <span class="math" data-display="0">\bar y = \sum A_iy_i/\sum A_i</span>.</li>
+  <li>Inercias respecto al centroide (Steiner): <span class="math" data-display="0">I_{xx}=\sum(I_{xx,i}+A_i\bar y_i^2)</span>, ídem <span class="math" data-display="0">I_{yy}</span>, e <span class="math" data-display="0">I_{xy}=\sum(I_{xy,i}+A_i\bar x_i\bar y_i)</span>.</li>
+  <li>Momentos en la sección (<span class="math" data-display="0">M_x</span>, <span class="math" data-display="0">M_y</span>) a partir de las cargas.</li>
+  <li><span class="math" data-display="0">\sigma_z</span> en cada punto con la fórmula general; eje neutro; punto crítico.</li>
+</ol>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t07-flexion.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<div class="card">
+<p><strong>Ejemplo (sección en Z).</strong> Alma vertical <span class="math" data-display="0">h=200</span> mm, alas <span class="math" data-display="0">b=100</span> mm (superior hacia <span class="math" data-display="0">+x</span>, inferior hacia <span class="math" data-display="0">-x</span>) y espesor <span class="math" data-display="0">t=8</span> mm,
+con aproximación de pared delgada. Actúa <span class="math" data-display="0">M_x = 10</span> kN·m. Halla las tensiones máximas.</p>
+<details class="sol"><summary>Solución</summary>
+<p>Por antisimetría, el centroide está en el centro del alma. Despreciando términos en <span class="math" data-display="0">t^3</span>:</p>
+<span class="math" data-display="1">I_{xx} = \frac{th^3}{12} + 2bt\left(\frac h2\right)^2 = 21{,}33\times10^6,\quad I_{yy} = \frac{2tb^3}{3} = 5{,}33\times10^6,\quad I_{xy} = \frac{htb^2}{2} = 8{,}00\times10^6\ \text{mm}^4.</span>
+<p>Con <span class="math" data-display="0">M_y=0</span>: <span class="math" data-display="0">\sigma_z = \dfrac{M_x}{I_{xx}I_{yy}-I_{xy}^2}\left(-I_{xy}\,x + I_{yy}\,y\right) = -1{,}607\,x + 1{,}071\,y</span> (MPa, mm).</p>
+<p>Unión alma-ala superior <span class="math" data-display="0">(0, 100)</span>: <span class="math" data-display="0">\sigma = +107{,}1</span> MPa. Punta del ala superior <span class="math" data-display="0">(100,100)</span>: <span class="math" data-display="0">-53{,}6</span> MPa. Por antisimetría, abajo los signos se invierten.
+El eje neutro es <span class="math" data-display="0">y = 1{,}5\,x</span> (56,3° respecto a <span class="math" data-display="0">x</span>). La fórmula simétrica habría dado <span class="math" data-display="0">M_xy/I_{xx} = 46{,}9</span> MPa: <strong>menos de la mitad</strong> de la tensión real.</p>
+</details>
+</div>
+
+<h3>Cargas transversales: relación con el cortante</h3>
+<p>Con cargas transversales, <span class="math" data-display="0">M</span> varía a lo largo de la viga y aparece el cortante: <span class="math" data-display="0">\dfrac{dS}{dz} = -q</span>, <span class="math" data-display="0">\dfrac{dM}{dz} = -S</span>, con el momento de la viga 1D <span class="math" data-display="0">M = EIw&#x27;&#x27; = -M_x</span>; de forma equivalente, <span class="math" data-display="0">\dfrac{dM_x}{dz} = S_y</span> (ver el recuadro de convenios del tema 9).
+La variación de <span class="math" data-display="0">\sigma_z</span> a lo largo del eje es la que origina el <a href="#t09">flujo de cortante</a> del tema 9.</p>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>¿Por qué el eje neutro pasa por el centroide? Porque en flexión pura el axil es nulo.</li>
+    <li>¿Qué indica <span class="math" data-display="0">I_{xy}\neq0</span> y cuándo es nulo? Es nulo cuando <span class="math" data-display="0">x, y</span> son ejes principales; basta con que uno sea eje de simetría, pero una sección sin simetría también tiene ejes principales.</li>
+    <li>¿Por qué el eje neutro no es perpendicular al plano de carga en flexión asimétrica, y cómo encuentras el punto crítico?</li>
+    <li>Escribe la fórmula general y deduce el caso simétrico.</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Bending, shear and torsion of thin-walled beams» (flexión simétrica y asimétrica, ejemplo de la viga cajón de cuatro largueros).</p>
+
+</section><section id="t08"><h2>Secciones de pared delgada</h2><p class="links"><a href="er.html#er-8">▶ Video 8</a><a href="er-quiz.html#t08">8 questions</a></p>
+<p>En las estructuras aeronáuticas el espesor es mucho menor que las dimensiones de la sección. Eso permite trabajar con la
+línea media y despreciar los términos en <span class="math" data-display="0">t^2</span> y <span class="math" data-display="0">t^3</span>, y vuelve las propiedades de sección casi triviales de calcular.</p>
+
+
+
+
+
+<h3>Hipótesis de pared delgada</h3>
+<ol>
+  <li>El espesor <span class="math" data-display="0">t</span> es pequeño frente a las dimensiones de la sección (<span class="math" data-display="0">t \ll D</span>).</li>
+  <li>Las tensiones son <strong>constantes a través del espesor</strong> (salvo en torsión).</li>
+  <li>Se desprecian <span class="math" data-display="0">t^2, t^3, \dots</span> al calcular las propiedades de sección.</li>
+  <li>La sección se representa por la <strong>línea media</strong> de sus paredes, con <span class="math" data-display="0">dA = t\,ds</span>.</li>
+</ol>
+<p>Una consecuencia: la inercia propia de una pared respecto a su eje longitudinal, <span class="math" data-display="0">Lt^3/12</span>, es despreciable. Por ejemplo, en un cajón de lado <span class="math" data-display="0">a</span>, las paredes paralelas al eje de flexión contribuyen
+solo con su término de Steiner.</p>
+
+<h3>Pared recta inclinada</h3>
+<p>Pared de longitud <span class="math" data-display="0">a</span> y espesor <span class="math" data-display="0">t</span>, centrada en el origen e inclinada <span class="math" data-display="0">\theta</span> respecto a <span class="math" data-display="0">x</span>. Con <span class="math" data-display="0">x = s\cos\theta</span>, <span class="math" data-display="0">y = s\sin\theta</span>, <span class="math" data-display="0">dA = t\,ds</span>:</p>
+<span class="math" data-display="1">I_{xx} = \int_{-a/2}^{a/2}(s\sin\theta)^2t\,ds = \frac{ta^3}{12}\sin^2\theta,\quad I_{yy} = \frac{ta^3}{12}\cos^2\theta,\quad I_{xy} = \frac{ta^3}{24}\sin2\theta .</span>
+<p>Casos límite: <span class="math" data-display="0">\theta = 90°</span> (alma vertical) da <span class="math" data-display="0">I_{xx} = ta^3/12</span>, y <span class="math" data-display="0">\theta = 0</span> da <span class="math" data-display="0">I_{xx}\approx 0</span> (solo el término <span class="math" data-display="0">at^3/12</span>, despreciado).</p>
+
+<h3>Pared curva: arco y círculo</h3>
+<p>Arco de radio <span class="math" data-display="0">r</span> con <span class="math" data-display="0">s = r\theta</span>, <span class="math" data-display="0">ds = r\,d\theta</span>, <span class="math" data-display="0">x = r\cos\theta</span>, <span class="math" data-display="0">y = r\sin\theta</span>:</p>
+<span class="math" data-display="1">I_{xx} = \int y^2\,t\,r\,d\theta = t r^3\int\sin^2\theta\,d\theta,\qquad I_{yy} = t r^3\int\cos^2\theta\,d\theta .</span>
+<ul>
+  <li><strong>Círculo completo</strong> (<span class="math" data-display="0">r</span> es el radio <em>medio</em>; si te dan el exterior <span class="math" data-display="0">R</span>, usa <span class="math" data-display="0">r = R - t/2</span>): <span class="math" data-display="0">I_{xx} = I_{yy} = \pi r^3 t</span>, con área <span class="math" data-display="0">A = 2\pi rt</span>.</li>
+  <li><strong>Semicírculo</strong> (<span class="math" data-display="0">x\le0</span>, de <span class="math" data-display="0">\theta=\pi/2</span> a <span class="math" data-display="0">3\pi/2</span>): <span class="math" data-display="0">I_{xx} = \tfrac12\pi r^3t</span>, área <span class="math" data-display="0">\pi rt</span>, centroide en <span class="math" data-display="0">\bar x = -2r/\pi</span>. Respecto a su centroide, <span class="math" data-display="0">I_{yy} = \tfrac{\pi}{2}r^3t - A\bar x^2 \approx 0{,}30\,r^3t</span>.</li>
+</ul>
+<div class="box key">
+  <span class="box-title">Secciones compuestas (cuerda + arco, cajones, perfiles)</span>
+  <p>Calcula las propiedades de cada pared respecto a <em>sus</em> ejes, ponlas todas respecto a un sistema común con Steiner, halla el centroide
+  <span class="math" data-display="0">\bar y = \sum A_i y_i/\sum A_i</span> y traslada al centroide: <span class="math" data-display="0">I_{xx} = \sum I_i + \sum A_i y_i^2 - A\bar y^2</span>. Si una pared corta a otra (un suelo que corta el círculo),
+  calcula primero los puntos de intersección para conocer la longitud de la cuerda.</p>
+</div>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t08-idealizacion.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Ejemplo del curso: sección en Z</h3>
+<p>Alma <span class="math" data-display="0">h</span>, alas <span class="math" data-display="0">h/2</span>, espesor <span class="math" data-display="0">t</span> uniforme, centroide en el centro del alma (antisimetría). Despreciando los términos marcados como pequeños:</p>
+<span class="math" data-display="1">I_{xx} = \frac{th^3}{12} + 2\cdot\frac h2 t\left(\frac h2\right)^2 = \frac{th^3}{3},\qquad I_{yy} = 2\left[\frac{t}{12}\left(\frac h2\right)^3 + \left(\frac h4\right)^2\frac{th}{2}\right] = \frac{th^3}{12},\qquad I_{xy} = \frac{th^3}{8}.</span>
+<p>Con un momento <span class="math" data-display="0">M_x</span> positivo, <span class="math" data-display="0">\sigma_z = \dfrac{I_{yy}y - I_{xy}x}{I_{xx}I_{yy}-I_{xy}^2}M_x = \dfrac{M_x}{th^3}(6{,}86\,y - 10{,}3\,x)</span>. El eje neutro es <span class="math" data-display="0">y = \tfrac32x</span>
+y la tensión máxima, <span class="math" data-display="0">3{,}43\,M_x/(th^2)</span>, aparece en las uniones alma-ala, no en las puntas de las alas. Explóralo en el widget del
+<a href="#t07">tema 7</a> (forma «Z» con <span class="math" data-display="0">b = h/2</span>).</p>
+
+<h3>Complemento: idealización en largueros (booms)</h3>
+<p>En una sección semimonocasco real, la tensión normal la llevan sobre todo los larguerillos. El modelo idealizado concentra el área en
+<strong>booms</strong> que solo resisten tensión normal, mientras que el revestimiento solo resiste cortante. Si el revestimiento también trabaja a flexión, su
+contribución se reparte entre los booms adyacentes. Para un panel de anchura <span class="math" data-display="0">b</span> y espesor <span class="math" data-display="0">t_D</span> entre los booms 1 y 2:</p>
+<span class="math" data-display="1">B_1 = \frac{t_Db}{6}\left(2 + \frac{\sigma_2}{\sigma_1}\right).</span>
+<p>En el ejemplo de la viga cajón con cuatro largueros de las diapositivas, en cambio, el revestimiento se toma «inefectivo en flexión», así que se usan solo las áreas de las alas, sin el término del panel.
+Con booms, las integrales de sección se convierten en sumas: <span class="math" data-display="0">I_{xx} = \sum B_iy_i^2</span> e <span class="math" data-display="0">\int t\,y\,ds \to \sum B_iy_i</span> en el flujo de cortante.</p>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>Enuncia las hipótesis de pared delgada y explica qué términos se desprecian y por qué.</li>
+    <li>Deduce la inercia de una pared inclinada y la de un círculo de pared delgada.</li>
+    <li>¿Cómo calcularías el centroide y la inercia de un fuselaje circular con un suelo? Por paredes, con Steiner y la longitud de la cuerda.</li>
+    <li>¿Dónde está la tensión máxima en la Z y por qué no en las puntas?</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Bending – idealizations» (pared inclinada, sección curva, sección en Z).</p>
+
+</section><section id="t09"><h2>Cortante en pared delgada</h2><p class="links"><a href="er.html#er-9">▶ Video 9</a><a href="er-quiz.html#t09">15 questions</a></p>
+<p>El cortante no se reparte uniformemente: fluye por las paredes como un caudal. El <strong>flujo de cortante</strong> <span class="math" data-display="0">q = \tau t</span>
+se obtiene del equilibrio longitudinal de un elemento de pared. En una sección cerrada hace falta además una ecuación de momentos.</p>
+
+
+
+
+
+<h3>Hipótesis</h3>
+<ol>
+  <li>Pared delgada, sección uniforme a lo largo de la viga (el espesor puede variar con <span class="math" data-display="0">s</span>).</li>
+  <li>Efectos de restricción axial despreciables. Las tensiones normales a la superficie de la pared son nulas.</li>
+  <li>Las tensiones tangenciales son constantes a través del espesor: se trabaja con <span class="math" data-display="0">q(s) = \tau(s)\,t(s)</span>.</li>
+</ol>
+<p>La coordenada <span class="math" data-display="0">s</span> recorre la línea media desde un origen conveniente.</p>
+
+<h3>Equilibrio de un elemento de pared</h3>
+<p>En dirección <span class="math" data-display="0">z</span>, para un elemento <span class="math" data-display="0">\delta s\times\delta z</span> (sin cargas de volumen):</p>
+<span class="math" data-display="1">\frac{\partial q}{\partial s} + t\,\frac{\partial\sigma_z}{\partial z} = 0 .</span>
+<p>Con la fórmula de flexión del tema 7 y <span class="math" data-display="0">S_y = \dfrac{\partial M_x}{\partial z}</span>, <span class="math" data-display="0">S_x = -\dfrac{\partial M_y}{\partial z}</span> (convenio del curso):</p>
+<span class="math" data-display="1">\frac{\partial\sigma_z}{\partial z} = \frac{S_xI_{xx}-S_yI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\,x + \frac{S_yI_{yy}-S_xI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\,y .</span>
+
+<div class="box warn">
+  <span class="box-title">Convenios de signos entre temas</span>
+  <p>Aquí <span class="math" data-display="0">S_x, S_y</span> son las componentes de la fuerza cortante sobre la cara de normal <span class="math" data-display="0">+z</span> y <span class="math" data-display="0">M_x, M_y</span> los momentos como vectores (regla de la mano derecha),
+  con <span class="math" data-display="0">S_y = \partial M_x/\partial z</span> y <span class="math" data-display="0">S_x = -\partial M_y/\partial z</span>. En la viga 1D (temas 6 y 7) se usa <span class="math" data-display="0">M = EIw&#x27;&#x27;</span> con <span class="math" data-display="0">dM/dz = -S</span>. Las dos descripciones
+  son coherentes: para flexión en el plano vertical, <span class="math" data-display="0">M_x = -M</span> (un momento que curva la viga hacia arriba, <span class="math" data-display="0">w&#x27;&#x27;&gt;0</span>, comprime las fibras superiores) y <span class="math" data-display="0">S_y = S</span>.
+  Cambian los nombres y el signo del momento, no el esfuerzo cortante.</p>
+</div>
+
+<h3>Secciones abiertas</h3>
+<p>Integrando desde un borde libre (donde <span class="math" data-display="0">q=0</span>):</p>
+<span class="math" data-display="1">\boxed{\begin{aligned} q(s) = &amp;-\frac{S_xI_{xx}-S_yI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\int_0^s t\,x\,ds\\ &amp;-\frac{S_yI_{yy}-S_xI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\int_0^s t\,y\,ds\end{aligned}}</span>
+<p>Con ejes principales (<span class="math" data-display="0">I_{xy}=0</span>; por ejemplo, si <span class="math" data-display="0">x</span> o <span class="math" data-display="0">y</span> es eje de simetría):</p>
+<span class="math" data-display="1">q(s) = -\frac{S_x}{I_{yy}}\int_0^s t\,x\,ds - \frac{S_y}{I_{xx}}\int_0^s t\,y\,ds .</span>
+<p>Las integrales son los <strong>momentos estáticos</strong> de la parte de sección recorrida. Por eso, en paredes rectas de espesor constante con solo <span class="math" data-display="0">S_y</span> e <span class="math" data-display="0">I_{xy}=0</span>, <span class="math" data-display="0">q</span> es lineal en las paredes horizontales (paralelas al eje <span class="math" data-display="0">x</span>) y parabólica en las verticales;
+y en una pared <span class="math" data-display="0">dq/ds = -t\,\partial\sigma_z/\partial z</span>: si no se le unen otras ramas, <span class="math" data-display="0">|q|</span> tiene un extremo local donde <span class="math" data-display="0">\partial\sigma_z/\partial z = 0</span>. Con solo <span class="math" data-display="0">S_y</span> e <span class="math" data-display="0">I_{xy}=0</span>, <span class="math" data-display="0">dq/ds \propto t\,y</span> y ese punto es donde la pared cruza el eje centroidal <span class="math" data-display="0">y=0</span> (el eje neutro de la flexión por <span class="math" data-display="0">M_x</span>). Ojo: un <span class="math" data-display="0">M_y</span> constante puede inclinar el eje neutro de <span class="math" data-display="0">\sigma_z</span> sin cambiar <span class="math" data-display="0">q</span>, así que la regla es <span class="math" data-display="0">\partial\sigma_z/\partial z=0</span>, no «el eje neutro de <span class="math" data-display="0">\sigma_z</span>». Un <span class="math" data-display="0">q</span> negativo significa que fluye en sentido contrario a <span class="math" data-display="0">s</span>.</p>
+<div class="box key">
+  <span class="box-title">Uniones de paredes (secciones ramificadas)</span>
+  <p>En un nudo donde se juntan varias paredes, el equilibrio longitudinal de un pequeño elemento del nudo da la misma regla que la corriente en un nudo de un circuito:
+  <strong>el flujo que entra es igual a la suma de los que salen</strong>, <span class="math" data-display="0">\sum q_{\text{entra}} = \sum q_{\text{sale}}</span>. Cada rama se integra desde un punto donde <span class="math" data-display="0">q</span> es conocido
+  (un borde libre, o un punto del eje de simetría con carga simétrica) hasta el nudo, y la rama que sigue <em>arranca</em> con la suma de lo que llega.</p>
+  <p><strong>Ejemplo: sección en T</strong> con <span class="math" data-display="0">S_y</span> (ala de anchura <span class="math" data-display="0">b</span> y espesor <span class="math" data-display="0">t_f</span> a una distancia <span class="math" data-display="0">y_f</span> por encima del eje neutro, alma de espesor <span class="math" data-display="0">t_w</span> hacia abajo).
+  Cada media ala, integrada desde su extremo libre, llega al nudo con <span class="math" data-display="0">q_1 = -\dfrac{S_y}{I_{xx}}\,t_f\,\dfrac b2\,y_f</span>. El alma arranca con <span class="math" data-display="0">q = 2q_1</span> y sigue
+  <span class="math" data-display="0">q_w(s) = 2q_1 - \dfrac{S_y}{I_{xx}}\int_0^s t_w\,y\,ds</span>. Comprobación: en el extremo libre del alma <span class="math" data-display="0">q_w</span> vuelve a 0, porque el momento estático de toda la sección respecto al eje neutro es nulo.</p>
+</div>
+<p>Esta fórmula supone que la carga pasa por el <strong>centro de cortante</strong>: así la sección no gira. Si no pasa, al cortante se le suma un torsor.</p>
+
+<h3>Centro de cortante</h3>
+<p>Es el punto de la sección por el que deben pasar las cargas cortantes para que no haya torsión. Se halla igualando el momento de la resultante con el momento de los flujos
+respecto a un punto conveniente (donde se cortan muchas paredes, para que sus flujos no den momento):</p>
+<span class="math" data-display="1">S_y\,\xi_S = \oint r_\perp(s)\,q(s)\,ds .</span>
+<ul>
+  <li>Si la sección tiene un eje de simetría, el centro de cortante está sobre él.</li>
+  <li>En secciones en ángulo o en cruz, donde todas las paredes se cortan en un punto, el centro de cortante es ese punto.</li>
+  <li>En el canal (U) de espesor uniforme, alma <span class="math" data-display="0">h</span> y alas <span class="math" data-display="0">b</span>, queda fuera de la sección, a <span class="math" data-display="0">\xi_S = \dfrac{3b^2}{h+6b}</span> del alma, en el lado contrario a las alas.</li>
+</ul>
+
+
+<p><a href="https://sergiogd112.github.io/MUEA_ER-study/t09-cortante.html" target="_blank" rel="noopener">Gráfico interactivo de este apartado</a> (en el sitio de la asignatura)</p>
+
+
+<h3>Secciones cerradas</h3>
+<p>En una sección cerrada no hay borde libre, así que el valor de <span class="math" data-display="0">q</span> en el origen es una incógnita <span class="math" data-display="0">q_{s,0}</span>. Se «corta» la sección en <span class="math" data-display="0">s=0</span>,
+se calcula el flujo abierto y se añade una constante:</p>
+<span class="math" data-display="1">q(s) = q_{\text{open}}(s) + q_{s,0}.</span>
+<p><span class="math" data-display="0">q_{s,0}</span> sale del equilibrio de momentos respecto a un punto <span class="math" data-display="0">A</span>: el momento de la carga aplicada iguala al de los flujos. Como <span class="math" data-display="0">\oint \mathbf r\times\mathbf t\,ds = 2A_{in}\,\mathbf e_3</span>,
+con <span class="math" data-display="0">A_{in}</span> el área encerrada por la línea media,</p>
+<span class="math" data-display="1">2A_{in}\,q_{s,0}\,\mathbf e_3 = \mathbf r_A\times\mathbf S - \oint\mathbf r(s)\times\mathbf q_{\text{open}}(s)\,ds .</span>
+<p>Aquí <span class="math" data-display="0">\mathbf r_A</span> es el vector desde <span class="math" data-display="0">A</span> hasta cualquier punto de la línea de acción de <span class="math" data-display="0">\mathbf S</span>, y <span class="math" data-display="0">\mathbf r(s)</span> se mide también desde <span class="math" data-display="0">A</span>. Si <span class="math" data-display="0">A</span> está sobre la línea de acción de <span class="math" data-display="0">\mathbf S</span>, el primer término desaparece. Si la sección es simétrica y la carga actúa en el plano de simetría, se puede elegir el origen sobre ese eje,
+donde <span class="math" data-display="0">q=0</span>, y entonces <span class="math" data-display="0">q_{s,0}=0</span>.</p>
+<div class="box key">
+  <span class="box-title">Tubo circular de pared delgada</span>
+  <p>Con <span class="math" data-display="0">S_y</span> por el centro y <span class="math" data-display="0">I_{xx} = \pi r^3t</span>: <span class="math" data-display="0">q(\theta) = \dfrac{S_y}{\pi r}\cos\theta</span> (con <span class="math" data-display="0">\theta</span> medido desde el eje neutro), así que
+  <span class="math" data-display="0">\tau_{\max} = \dfrac{S_y}{\pi rt} = \dfrac{2S_y}{A}</span> en el eje neutro: el doble del cortante medio.</p>
+</div>
+
+<h4>Secciones multicelulares</h4>
+<p>Con <span class="math" data-display="0">n</span> células hay <span class="math" data-display="0">n</span> incógnitas <span class="math" data-display="0">q_{s,0}</span> (una por célula, cortándolas todas). Las ecuaciones son el equilibrio de momentos de toda la sección y <span class="math" data-display="0">n-1</span>
+condiciones de <strong>compatibilidad</strong>: todas las células giran lo mismo por unidad de longitud,</p>
+<span class="math" data-display="1">\theta&#x27;_i = \frac{1}{2A_iG}\oint_{i}\frac{q}{t}\,ds,\qquad \theta&#x27;_1 = \theta&#x27;_2 = \dots ,</span>
+<p>donde <span class="math" data-display="0">A_i</span> es el área encerrada por la célula <span class="math" data-display="0">i</span> y, en una pared compartida, el flujo es la diferencia de los flujos de las dos células (con el signo de cada
+recorrido). Si la carga actúa en un plano de simetría de la sección y ninguna pared está sobre el eje (una pared central a lo largo del eje sí lleva flujo), el flujo se anula en los puntos donde las paredes cortan el eje de simetría. Cortando por
+esos puntos, cada mitad es una sección abierta ramificada y no hace falta la compatibilidad.</p>
+
+<h4>Torsión de secciones cerradas (Bredt-Batho)</h4>
+<p>Un momento torsor <span class="math" data-display="0">T</span> en una sección cerrada de una célula produce un flujo <strong>constante</strong> a lo largo de toda la pared, y el giro por unidad de longitud sale de la misma integral que la compatibilidad:</p>
+<span class="math" data-display="1">q = \frac{T}{2A},\qquad \tau = \frac{q}{t},\qquad \theta&#x27; = \frac{T}{4A^2G}\oint\frac{ds}{t},</span>
+<p>con <span class="math" data-display="0">A</span> el área encerrada por la línea media. La tensión es máxima donde la pared es más delgada. Una carga cortante que no pasa por el centro de cortante se trata
+como un cortante por el centro de cortante más este torsor, y los flujos se suman. Las secciones abiertas, en cambio, son muy poco rígidas a torsión.</p>
+
+<h3>Combinación con flexión: punto crítico</h3>
+<p>En cada punto de la pared hay a la vez <span class="math" data-display="0">\sigma_z</span> (flexión, máxima lejos del eje neutro) y <span class="math" data-display="0">\tau</span> (cortante, máxima cerca del eje neutro). El criterio de von Mises para
+este estado plano es</p>
+<span class="math" data-display="1">\sigma_{VM} = \sqrt{\sigma_z^2 + 3\tau^2}.</span>
+<p>Hay que recorrer la sección más solicitada (y, si hace falta, varias secciones) buscando el máximo. Este es el procedimiento del apartado E del trabajo 3.</p>
+
+<div class="card">
+<p><strong>Ejercicio.</strong> Canal de espesor <span class="math" data-display="0">t</span> uniforme, alma <span class="math" data-display="0">h = 200</span> mm y alas <span class="math" data-display="0">b = 100</span> mm, con <span class="math" data-display="0">S_y = 10</span> kN. Halla el flujo en la unión ala-alma, el máximo y el centro de cortante.</p>
+<details class="sol"><summary>Solución</summary>
+<p><span class="math" data-display="0">I_{xx} = \dfrac{th^3}{12} + 2bt\left(\dfrac h2\right)^2 = \dfrac{th^2(h+6b)}{12}</span>. En el ala, desde la punta: <span class="math" data-display="0">|q| = \dfrac{S_y}{I_{xx}}\,t\,\dfrac h2\,s</span>.
+En la unión (<span class="math" data-display="0">s=b</span>): <span class="math" data-display="0">|q_1| = \dfrac{S_y\,t\,hb/2}{I_{xx}} = \dfrac{6S_yb}{h(h+6b)} = 37{,}5</span> N/mm.</p>
+<p>En el alma la parábola alcanza su máximo en el eje neutro: <span class="math" data-display="0">|q_{\max}| = \dfrac{S_yt}{I_{xx}}\left(\dfrac{hb}{2} + \dfrac{h^2}{8}\right) = 56{,}25</span> N/mm.</p>
+<p>Centro de cortante: tomando momentos respecto al punto medio del alma, solo las alas dan momento, <span class="math" data-display="0">2\cdot\tfrac12 q_1 b\cdot\tfrac h2</span>, de donde
+<span class="math" data-display="0">\xi_S = \dfrac{q_1bh}{2S_y} = \dfrac{3b^2}{h+6b} = 37{,}5</span> mm desde el alma, hacia fuera. Compruébalo en el widget. Los resultados no dependen de <span class="math" data-display="0">t</span>, porque <span class="math" data-display="0">t</span> se cancela.</p>
+</details>
+</div>
+
+<div class="box oral">
+  <span class="box-title">Para el oral</span>
+  <ul>
+    <li>Deduce <span class="math" data-display="0">\partial q/\partial s = -t\,\partial\sigma_z/\partial z</span> y de ahí la fórmula de <span class="math" data-display="0">q(s)</span>.</li>
+    <li>¿Por qué <span class="math" data-display="0">q=0</span> en un borde libre? ¿Qué cambia en una sección cerrada y cómo se calcula <span class="math" data-display="0">q_{s,0}</span>?</li>
+    <li>Define el centro de cortante y explica dónde está en un canal y por qué.</li>
+    <li>¿Dónde es máxima la tensión de cortante en un tubo y por qué no coincide con el máximo de <span class="math" data-display="0">\sigma_z</span>? ¿Cómo combinas ambas?</li>
+  </ul>
+</div>
+<p class="svg-muted" style="font-size:13px">Referencia: diapositivas «Shear of open and closed thin-walled beams» (ejemplos de flujo en sección abierta, centro de cortante y sección cerrada).</p>
+
+</section><section id="trabajos"><h2>Método para los tres trabajos</h2><p class="links"><a href="er.html#er-3">▶ Video 3</a><a href="er.html#er-4">▶ Video 4</a><a href="er.html#er-5">▶ Video 5</a><a href="er.html#er-6">▶ Video 6</a><a href="er.html#er-9">▶ Video 9</a><a href="er-quiz.html#trabajos">13 questions</a></p>
+<p>Qué se pide y cómo plantearlo, con los temas que usa cada uno. En el oral te preguntarán el porqué de cada decisión, así que mira también las preguntas de la
+categoría «Trabajos» del <a href="er-quiz.html">banco</a>.</p>
+
+<div class="box key">
+  <span class="box-title">Formato común (plan de trabajo)</span>
+  <ul>
+    <li>Código propio (MATLAB recomendado) siguiendo las guías ALG_2DBAR / ALG_1DBEAM y las plantillas de Atenea.</li>
+    <li>Informe: nombres del grupo (máximo 2), resumen sintético de los pasos, respuesta a <em>todas</em> las preguntas y conclusiones.</li>
+    <li>Un ZIP con el informe y todos los ficheros <code>.m</code>; solo entrega un miembro.</li>
+    <li>Fechas: A1 26 nov, A2 17 dic, A3 8 ene (o todo junto hasta el 15 ene). El oral de cada trabajo es el 20 ene.</li>
+  </ul>
+</div>
+
+<h3>Trabajo 1 · Barras 2D: mecanismo flexible</h3>
+<p>Celosía plana de dos materiales con un muelle entre dos nodos, un nodo fijo y desplazamientos verticales impuestos en otros dos. Después, un cambio uniforme de temperatura.
+<strong>Temas: <a href="#t02">2</a>, <a href="#t03">3</a>, <a href="#t04">4</a>, <a href="#t05">5</a>.</strong></p>
+<ol>
+  <li>Completa las funciones de la plantilla: <code>connectDOFs</code> (<span class="math" data-display="0">\mathbf T_d</span>), <code>computeKelBar</code>, <code>assemblyKG</code>, <code>computeF</code>, <code>applyCond</code>, <code>solveSys</code> y <code>computeStrainStressBar</code>.</li>
+  <li>Lee la conectividad de la figura con cuidado y dibuja tu propia numeración de barras para el informe.</li>
+  <li>El muelle es un elemento barra cuya rigidez axial <span class="math" data-display="0">EA/L</span> vale <span class="math" data-display="0">k</span>.</li>
+  <li>Desplazamientos impuestos: van en <span class="math" data-display="0">\mathbf u_R</span> con su signo, y <span class="math" data-display="0">\mathbf K_{LR}\mathbf u_R</span> actúa como carga.</li>
+  <li>Temperatura: <span class="math" data-display="0">\sigma_0 = -E\alpha\Delta T</span> y fuerzas nodales equivalentes. No olvides sumar <span class="math" data-display="0">\sigma_0</span> a la tensión. Por linealidad, el caso combinado (<span class="math" data-display="0">\Delta T</span> y desplazamientos impuestos) es la suma del caso solo mecánico y el caso solo térmico: una buena comprobación independiente.</li>
+  <li>Sin desplazamientos impuestos: con el nodo 3 fijo solo queda libre el giro rígido alrededor de 3; añade un apoyo que lo impida y justifica la elección.</li>
+  <li>Pandeo: <span class="math" data-display="0">\sigma_{cr} = \pi^2EI/(L^2A)</span> en cada barra comprimida.</li>
+  <li>Antes de escribir, pregúntate qué te dicen el <strong>equilibrio de momentos</strong> y el <strong>grado de hiperestatismo</strong>. Un buen informe explica los resultados además de listarlos.</li>
+</ol>
+
+<h3>Trabajo 2 · Barras 3D: ala delta</h3>
+<p>Estructura espacial de tubos y cables que desciende a velocidad constante. Cargas: masa suspendida, peso propio de las barras, sustentación y resistencia repartidas,
+y la fuerza del piloto que evita el giro. Después, una ráfaga.
+<strong>Temas: <a href="#t03">3</a> (3D, fuerzas de volumen e inercia), <a href="#t05">5</a>.</strong></p>
+<ol>
+  <li>Generaliza las funciones a 3D: <span class="math" data-display="0">\mathbf K^e</span> de 6×6 con los cosenos directores.</li>
+  <li>Peso propio: <span class="math" data-display="0">\rho gAl/2</span> en cada nodo de cada barra (tubo: <span class="math" data-display="0">A = \frac\pi4(D^2-d^2)</span>, <span class="math" data-display="0">I = \frac{\pi}{64}(D^4-d^4)</span>; varilla maciza: <span class="math" data-display="0">A=\frac\pi4D^2</span>).</li>
+  <li><strong>Equilibrio global primero</strong>: con la estructura como sólido rígido, plantea <span class="math" data-display="0">\sum F = 0</span> y <span class="math" data-display="0">\sum M = 0</span> para obtener <span class="math" data-display="0">L</span>, <span class="math" data-display="0">D</span> y <span class="math" data-display="0">T</span> (vuelo a velocidad constante).</li>
+  <li>Las cargas quedan autoequilibradas, así que basta con prescribir 6 grados de libertad que eliminen los modos rígidos. Las reacciones deben salir (casi) nulas: es la comprobación.</li>
+  <li>Ráfaga: las cargas aerodinámicas crecen un 15 %. El momento extra lo compensa el piloto con <span class="math" data-display="0">T&#x27;</span> y la fuerza neta en <span class="math" data-display="0">x</span> y <span class="math" data-display="0">z</span> produce una aceleración. Aplica d'Alembert: fuerzas de inercia <span class="math" data-display="0">-m\,\mathbf a</span> repartidas según la masa de cada nodo.</li>
+  <li>Los cables (varillas finas) solo deberían trabajar a tracción. Si alguno sale comprimido, coméntalo.</li>
+  <li>La plantilla menciona la función <code>plotBarStress3D</code>; si no la tienes, adapta <code>plotBarStressDef</code> a 3D (<code>plot3</code>/<code>patch</code> con <code>z</code>).</li>
+</ol>
+
+<h3>Trabajo 3 · Vigas 1D: fuselaje posterior</h3>
+<p>Fuselaje trasero modelado como voladizo con masa repartida variable, sustentación del fuselaje, APU en la punta y carga de cola, más una sección circular de pared delgada con suelo.
+<strong>Temas: <a href="#t06">6</a>, <a href="#t07">7</a>, <a href="#t08">8</a>, <a href="#t09">9</a>.</strong></p>
+<ol>
+  <li>A) Propiedades de la sección: centroide e inercia de un círculo de pared delgada más una cuerda (el suelo). La longitud de la cuerda sale de la intersección con el círculo. Usa Steiner. Notación: el <span class="math" data-display="0">I_{zz}</span> del enunciado y de ALG_1DBEAM (flexión con flecha <span class="math" data-display="0">u_y</span>) es el <span class="math" data-display="0">I_{xx}</span> del tema 7, respecto al eje horizontal centroidal; y si el radio dado es el exterior, en pared delgada se trabaja con el radio medio <span class="math" data-display="0">R - t_s/2</span> (o se justifica la diferencia).</li>
+  <li>B) Carga de cola: <span class="math" data-display="0">M_z(0) = 0</span> es una ecuación de momentos en el empotramiento con todas las cargas: integrales de <span class="math" data-display="0">\lambda(x)g</span> y <span class="math" data-display="0">q(x)</span> por su brazo, más las cargas puntuales.</li>
+  <li>C) Elementos viga: carga por elemento con su valor medio <span class="math" data-display="0">\bar q^e</span> (fuerzas consistentes), cargas puntuales en el nodo de la punta y postproceso con la guía ALG_1DBEAM.</li>
+  <li>D) Convergencia: error relativo de la flecha en la punta frente a una malla muy fina, en escala logarítmica. Comenta la pendiente.</li>
+  <li>E) Sección crítica: combina <span class="math" data-display="0">\sigma</span> de flexión y <span class="math" data-display="0">\tau</span> del flujo de cortante. La sección con suelo es <strong>cerrada y de dos células</strong>: piensa cómo repartir el cortante y cómo afecta a <span class="math" data-display="0">\tau</span>. Aplica von Mises punto a punto.</li>
+</ol>
+
+<div class="box oral">
+  <span class="box-title">Para el oral de cada trabajo</span>
+  <ul>
+    <li>Debes saber abrir tu código y señalar dónde se ensambla, dónde entran las condiciones de contorno y dónde se calcula la tensión.</li>
+    <li>Ten preparadas dos o tres comprobaciones independientes: equilibrio global, un caso analítico sencillo, una malla más fina.</li>
+    <li>Prepara una frase que explique cada resultado «sorprendente».</li>
+  </ul>
+</div>
+</section></article></div>
+<script type="application/json" id="data">{"subj": "er", "lang": "es", "penalty": false, "rich": true, "topics": [{"id": "t01", "title": "Introducción e idealización", "review": false}, {"id": "t02", "title": "Barras 1D", "review": false}, {"id": "t03", "title": "Celosías 2D y 3D", "review": false}, {"id": "t04", "title": "Tensión inicial y térmica", "review": false}, {"id": "t05", "title": "Pandeo de Euler", "review": false}, {"id": "t06", "title": "Elemento viga 1D y 2D", "review": false}, {"id": "t07", "title": "Flexión simétrica y no simétrica", "review": false}, {"id": "t08", "title": "Secciones de pared delgada", "review": false}, {"id": "t09", "title": "Cortante en pared delgada", "review": false}, {"id": "trabajos", "title": "Método para los tres trabajos", "review": false}], "videos": {"er-1": "Introducción e idealización", "er-2": "Barras 1D", "er-3": "Celosías 2D y 3D", "er-4": "Tensión inicial y térmica", "er-5": "Pandeo de Euler", "er-6": "Elemento viga 1D y 2D", "er-7": "Flexión simétrica y no simétrica", "er-8": "Secciones de pared delgada", "er-9": "Cortante en pared delgada"}, "questions": [{"id": "er-t01-000", "topic": "t01", "q": "¿Qué modelo estructural corresponde a un cable o a un tubo con uniones articuladas?", "type": "single", "options": ["Viga", "Barra", "Placa", "Lámina"], "answer": 1, "explanation": "Al ser esbelto y estar articulado no transmite momentos: solo trabaja a esfuerzo axil, así que es una barra.", "source": "Tema 1", "video": "er-1", "t": 0}, {"id": "er-t01-001", "topic": "t01", "q": "En una estructura semimonocasco, ¿qué elemento lleva principalmente la tensión normal de flexión?", "type": "single", "options": ["El revestimiento", "Los larguerillos y largueros", "Las costillas", "Las cuadernas"], "answer": 1, "explanation": "Los larguerillos y los largueros concentran el área lejos del eje neutro y resisten $\\sigma_z$; el revestimiento trabaja sobre todo a cortante.", "source": "Tema 1", "video": "er-1", "t": 0}, {"id": "er-t01-002", "topic": "t01", "q": "¿Qué tres conjuntos de ecuaciones debe satisfacer la solución de un problema estructural?", "type": "single", "options": ["Equilibrio, compatibilidad/contorno y ley constitutiva", "Solo equilibrio", "Equilibrio y energía cinética", "Continuidad y Bernoulli"], "answer": 0, "explanation": "Equilibrio (Newton), relación constitutiva (Hooke o la ley del laminado) y compatibilidad con las condiciones de contorno.", "source": "Tema 1", "video": "er-1", "t": 0}, {"id": "er-t01-003", "topic": "t01", "q": "Enumera las cargas que actúan sobre un avión y di cuáles aparecen en un vuelo no estacionario.", "type": "open", "answer": "<p>Peso (de estructura, combustible y carga de pago), sustentación $L$, resistencia $D$ y empuje $T$. En maniobras y ráfagas el factor de carga $n=L/W\\neq1$ y aparecen fuerzas de inercia $-m\\mathbf a$ (d'Alembert). Además: presurización de cabina, aterrizaje e impacto, y cargas térmicas.<\/p>", "explanation": "Puntos que se esperan: Peso, L, D, T; maniobra y ráfaga: factor de carga; fuerzas de inercia de d'Alembert; presurización y aterrizaje.", "source": "Tema 1", "video": "er-1", "t": 0}, {"id": "er-t01-004", "topic": "t01", "q": "¿Qué significa la hipótesis de pequeños desplazamientos y qué consecuencias tiene en el cálculo?", "type": "open", "answer": "<p>Se supone que los desplazamientos son pequeños frente a las dimensiones. Por eso el equilibrio se plantea en la <strong>geometría inicial<\/strong> y la relación deformación-desplazamiento es lineal. Con material elástico lineal, el problema es lineal ($\\mathbf K\\mathbf u = \\mathbf F$): se puede superponer, y $\\mathbf K$ no depende de la carga. Por eso las deformadas se dibujan <em>amplificadas<\/em>.<\/p>", "explanation": "Puntos que se esperan: equilibrio en la configuración inicial; linealidad y superposición; K independiente de u; deformadas amplificadas.", "source": "Tema 1", "video": "er-1", "t": 0}, {"id": "er-t01-005", "topic": "t01", "q": "Describe el esquema general del método de elementos finitos que vas a programar.", "type": "open", "answer": "<ol><li>Geometría: nodos, elementos y conectividades ($\\mathbf T_n$, $\\mathbf T_d$).<\/li><li>Matrices de rigidez (y fuerzas) elementales.<\/li><li>Ensamblaje en $\\mathbf K$ y $\\mathbf F$.<\/li><li>Condiciones de contorno: partición en libres y prescritos, y solución.<\/li><li>Postproceso: reacciones, deformaciones, tensiones y pandeo.<\/li><\/ol>", "explanation": "Puntos que se esperan: discretización y conectividades; rigidez elemental; ensamblaje; partición y solución; postproceso.", "source": "Tema 1", "video": "er-1", "t": 0}, {"id": "er-t02-006", "topic": "t02", "q": "La matriz de rigidez global $\\mathbf K$ de una estructura sin apoyos es…", "type": "single", "options": ["Definida positiva e invertible", "Singular (semidefinida positiva)", "Antisimétrica", "Diagonal"], "answer": 1, "explanation": "Admite movimientos de sólido rígido sin fuerzas: $\\mathbf K\\mathbf d_{RBM} = \\mathbf 0$. Deja de ser singular al imponer apoyos suficientes.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-007", "topic": "t02", "q": "¿Qué representa físicamente el término $K_{ij}$?", "type": "single", "options": ["La fuerza en el GDL $i$ cuando $u_j=1$ y el resto es nulo", "El desplazamiento en $i$ por una fuerza unitaria en $j$", "La energía de deformación del elemento", "La reacción en $i$"], "answer": 0, "explanation": "Las columnas de $\\mathbf K$ son vectores de fuerza producidos por desplazamientos unitarios. El desplazamiento por fuerza unitaria es la flexibilidad, $\\mathbf K^{-1}$.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-008", "topic": "t02", "q": "¿Por qué $\\mathbf K$ es simétrica?", "type": "single", "options": ["Por la ley de Hooke lineal y pequeñas deformaciones (reciprocidad)", "Porque todos los elementos son iguales", "Por la numeración de nodos", "No lo es en general"], "answer": 0, "explanation": "Material elástico lineal con pequeñas deformaciones: existe una energía de deformación cuadrática, y por el teorema de Maxwell-Betti $K_{ij}=K_{ji}$.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-009", "topic": "t02", "q": "Deduce la matriz de rigidez de una barra 1D a partir de sus hipótesis.", "type": "open", "answer": "<p>Desplazamiento lineal: $u(x) = u_1 + (u_2-u_1)(x-x_1)/l$, así que $\\varepsilon = (u_2-u_1)/l$ es constante. Hooke: $\\sigma = E\\varepsilon$, y el axil es $p = A\\sigma = \\frac{EA}{l}(u_2-u_1)$. El equilibrio de los extremos da $F_1 = -p$ y $F_2 = p$:<\/p>$$\\begin{bmatrix}F_1\\\\F_2\\end{bmatrix} = \\frac{EA}{l}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}\\begin{bmatrix}u_1\\\\u_2\\end{bmatrix}.$$", "explanation": "Puntos que se esperan: u lineal, ε constante; Hooke y p = Aσ; equilibrio F1 = −p, F2 = p; EA/l [1 −1; −1 1].", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-010", "topic": "t02", "q": "Explica la partición del sistema en grados de libertad libres y prescritos y cómo se obtienen las reacciones.", "type": "open", "answer": "$$\\begin{bmatrix}\\mathbf K_{RR}&\\mathbf K_{RL}\\\\\\mathbf K_{LR}&\\mathbf K_{LL}\\end{bmatrix}\\begin{bmatrix}\\mathbf u_R\\\\\\mathbf u_L\\end{bmatrix}=\\begin{bmatrix}\\mathbf F_R\\\\\\mathbf F_L\\end{bmatrix}+\\begin{bmatrix}\\mathbf R_R\\\\\\mathbf 0\\end{bmatrix}$$<p>La fila libre da $\\mathbf u_L = \\mathbf K_{LL}^{-1}(\\mathbf F_L - \\mathbf K_{LR}\\mathbf u_R)$, porque las reacciones solo existen en los GDL prescritos. La fila prescrita da $\\mathbf R_R = \\mathbf K_{RR}\\mathbf u_R + \\mathbf K_{RL}\\mathbf u_L - \\mathbf F_R$. Un desplazamiento impuesto $\\mathbf u_R\\neq0$ entra como carga: $-\\mathbf K_{LR}\\mathbf u_R$.<\/p>", "explanation": "Puntos que se esperan: separar L y R; u_L de la fila libre; R de la fila prescrita; u_R ≠ 0 actúa como carga.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-011", "topic": "t02", "q": "¿Cómo implementas el ensamblaje en código y qué papel juega la tabla $\\mathbf T_d$?", "type": "open", "answer": "<p>$\\mathbf T_d(e,i)$ da el GDL global del GDL local $i$ del elemento $e$ (en 2D, $T_d(e,(a-1)n_i+j) = n_i(T_n(e,a)-1)+j$). El ensamblaje es un doble bucle: <code>KG(Td(e,i),Td(e,j)) += Kel(i,j,e)<\/code>. Así no hay que construir matrices expandidas con ceros.<\/p>", "explanation": "Puntos que se esperan: Td: local → global; fórmula n_i(nodo−1)+j; doble bucle de suma; sin expandir con ceros.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-012", "topic": "t02", "q": "Dos muelles en serie: $k_1 = 2000$ N/mm (empotrado en el nodo 1) y $k_2 = 1000$ N/mm (del nodo 2 al 3), con una fuerza de 300 N en el nodo 3. ¿Cuánto vale $u_3$ (mm)?", "type": "numeric", "answer": 0.45, "unit": "mm", "tol": 0.02, "explanation": "En serie la fuerza es la misma en los dos muelles: $u_3 = F/k_1 + F/k_2 = 0{,}150 + 0{,}300 = 0{,}450$ mm.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-013", "topic": "t02", "q": "Barra 1–2 con $k_1 = 2k$ y barra 2–3 con $k_2 = k$, con $u_1=0$ y $u_3 = \\Delta = 1$ mm impuesto y sin fuerzas. ¿Cuánto vale $u_2$ (mm)?", "type": "numeric", "answer": 0.333333, "unit": "mm", "tol": 0.02, "explanation": "Fila del nodo 2: $3k\\,u_2 - k\\Delta = 0$, así que $u_2 = \\Delta/3 = 0{,}333$ mm. La barra blanda absorbe la mayor parte del alargamiento.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t02-014", "topic": "t02", "q": "Barra de aluminio ($E = 70$ GPa, $A = 100$ mm², $L = 2$ m) empotrada en un extremo y con 7 kN de tracción en el otro. ¿Alargamiento (mm)?", "type": "numeric", "answer": 2.0, "unit": "mm", "tol": 0.02, "explanation": "$\\Delta l = PL/(EA) = 7000\\cdot2000/(70000\\cdot100) = 2{,}000$ mm.", "source": "Tema 2", "video": "er-2", "t": 0}, {"id": "er-t03-015", "topic": "t03", "q": "En 2D, ¿cuántos modos de sólido rígido hay que eliminar con los apoyos?", "type": "single", "options": ["1", "2", "3", "6"], "answer": 2, "explanation": "Dos traslaciones y un giro. En 3D son 6: tres traslaciones y tres giros.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-016", "topic": "t03", "q": "¿Por qué $\\mathbf R^{-1} = \\mathbf R^T$ en la transformación local-global?", "type": "single", "options": ["Porque $\\mathbf R$ es una rotación (matriz ortogonal)", "Porque $\\mathbf R$ es simétrica", "Por convenio", "Solo en 2D"], "answer": 0, "explanation": "Las filas de $\\mathbf R$ son los vectores unitarios ortonormales de los ejes locales, así que $\\mathbf R\\mathbf R^T = \\mathbf I$.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-017", "topic": "t03", "q": "Una celosía plana con $b = 9$ barras, $n = 6$ nodos y $r = 3$ GDL prescritos (sin mecanismos) es…", "type": "single", "options": ["Isostática", "Hiperestática de grado 1", "Un mecanismo", "Hiperestática de grado 3"], "answer": 0, "explanation": "$h = b + r - 2n = 9 + 3 - 12 = 0$: isostática.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-018", "topic": "t03", "q": "Si cambias la elección de apoyos isostáticos de una estructura con cargas autoequilibradas, ¿qué cambia?", "type": "single", "options": ["Las tensiones", "Solo los desplazamientos, en un movimiento de sólido rígido", "Las reacciones, que dejan de ser nulas", "Nada en absoluto"], "answer": 1, "explanation": "Las deformaciones y las tensiones no dependen de los modos rígidos. Las reacciones siguen siendo nulas y solo cambia el campo de desplazamientos.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-019", "topic": "t03", "q": "Una barra horizontal 1–2 sufre en el nodo 2 un desplazamiento vertical pequeño $v$, con el nodo 1 fijo. Su deformación es…", "type": "single", "options": ["$v/l$", "0 en primer orden", "$v^2/l$", "$-v/l$"], "answer": 1, "explanation": "$\\varepsilon = \\mathbf n\\cdot(\\mathbf u_2-\\mathbf u_1)/l$ con $\\mathbf n=(1,0)$: un desplazamiento perpendicular no alarga la barra en teoría lineal (solo en segundo orden, $v^2/2l^2$).", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-020", "topic": "t03", "q": "Deduce la matriz de rigidez de una barra 2D en ejes globales.", "type": "open", "answer": "<p>En ejes locales $\\mathbf K'^e$ solo tiene rigidez axial $EA/l$. Los desplazamientos y las fuerzas se transforman con $\\mathbf u' = \\mathbf R\\mathbf u$ y $\\mathbf F' = \\mathbf R\\mathbf F$ (con $c,s$ de la barra). Entonces $\\mathbf F = \\mathbf R^T\\mathbf F' = \\mathbf R^T\\mathbf K'\\mathbf R\\,\\mathbf u$, es decir, $\\mathbf K^e = \\mathbf R^T\\mathbf K'\\mathbf R = \\frac{EA}{l}\\begin{bmatrix}\\mathbf n\\mathbf n^T&-\\mathbf n\\mathbf n^T\\\\-\\mathbf n\\mathbf n^T&\\mathbf n\\mathbf n^T\\end{bmatrix}$ con $\\mathbf n=(c,s)$. Lo mismo se obtiene por invariancia del trabajo interno.<\/p>", "explanation": "Puntos que se esperan: K' local solo axial; u' = R u y F' = R F; K = Rᵀ K' R; bloques ±n nᵀ.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-021", "topic": "t03", "q": "¿Qué es un mecanismo y cómo lo detectarías en tu programa?", "type": "open", "answer": "<p>Es una estructura (o una parte de ella) que puede moverse sin deformar ninguna barra porque le faltan barras o apoyos ($h<0$ o una mala disposición). Entonces $\\mathbf K_{LL}$ es singular: <code>rcond<\/code> ≈ 0, MATLAB avisa de «matrix is singular» o aparecen desplazamientos enormes. Se detecta con el rango de $\\mathbf K_{LL}$ o con sus autovalores nulos, cuyos autovectores son los modos.<\/p>", "explanation": "Puntos que se esperan: movimiento sin deformación; K_LL singular; rcond / rango / autovalores nulos; h < 0 no es la única causa.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-022", "topic": "t03", "q": "¿Cómo incluyes el peso propio de las barras y una aceleración de sólido rígido en un cálculo estático?", "type": "open", "answer": "<p>Peso: $\\rho gAl$ por barra, la mitad a cada nodo (fuerzas nodales equivalentes con interpolación lineal). Aceleración: problema cuasiestático con d'Alembert, sumando la fuerza de inercia $-\\rho Al\\,\\mathbf a/2$ en cada nodo (y $-m\\mathbf a$ en las masas concentradas). Con las cargas, el peso y la inercia autoequilibrados, basta con apoyos isostáticos que eliminen los modos rígidos, y las reacciones deben salir nulas.<\/p>", "explanation": "Puntos que se esperan: ρgAl/2 por nodo; d'Alembert −m a; cargas autoequilibradas; reacciones nulas como comprobación.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-023", "topic": "t03", "q": "Barra a 30° con $EA/l = 10^4$ N/mm. ¿Cuánto vale el término $K_{12}$ de $\\mathbf K^e$ (N/mm)?", "type": "numeric", "answer": 4330.13, "unit": "N/mm", "tol": 0.02, "explanation": "$K_{12} = \\frac{EA}{l}cs = 10^4\\cos30°\\sin30° = 4330$ N/mm.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t03-024", "topic": "t03", "q": "Triángulo isostático: nodos $(0,0)$, $(4,0)$, $(2,1)$ m, con una carga vertical de 10 kN hacia abajo en el vértice superior. ¿Axil de la barra inferior (kN, tracción +)?", "type": "numeric", "answer": 10.0, "unit": "kN", "tol": 0.02, "explanation": "$N_{12} = PL/(4h) = 10\\cdot4/(4\\cdot1) = 10{,}0$ kN (tracción). Las diagonales llevan $-P/(2\\sin\\theta) = -11{,}18$ kN.", "source": "Tema 3", "video": "er-3", "t": 0}, {"id": "er-t04-025", "topic": "t04", "q": "Al calentar ($\\Delta T>0$) una barra con los dos extremos bloqueados, su tensión es…", "type": "single", "options": ["$+E\\alpha\\Delta T$ (tracción)", "$-E\\alpha\\Delta T$ (compresión)", "Nula", "$-\\alpha\\Delta T$"], "answer": 1, "explanation": "$\\varepsilon = 0$, así que $\\sigma = E(\\varepsilon - \\alpha\\Delta T) = -E\\alpha\\Delta T$: la barra quiere alargarse y las paredes la comprimen.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-026", "topic": "t04", "q": "Una celosía isostática sufre un $\\Delta T$ uniforme con dos materiales distintos. ¿Qué tensiones aparecen?", "type": "single", "options": ["Ninguna", "Solo en las barras del material con mayor $\\alpha$", "En todas", "Depende de la carga exterior"], "answer": 0, "explanation": "En una estructura isostática los axiles se determinan solo por equilibrio. Sin cargas exteriores $N=0$: la dilatación se acomoda con desplazamientos.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-027", "topic": "t04", "q": "Después de resolver con deformación inicial, la tensión en cada barra es…", "type": "single", "options": ["$E\\varepsilon$", "$\\sigma_0 + E\\varepsilon$", "$\\sigma_0$", "$E(\\varepsilon+\\varepsilon_0)$"], "answer": 1, "explanation": "$\\sigma = E(\\varepsilon - \\varepsilon_0) = E\\varepsilon + \\sigma_0$, con $\\sigma_0 = -E\\varepsilon_0$. Olvidar $\\sigma_0$ es el error más típico.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-028", "topic": "t04", "q": "Deduce las fuerzas nodales equivalentes de una deformación inicial en una barra 2D.", "type": "open", "answer": "<p>Axil: $p = k(u_2'-u_1') + A\\sigma_0$. En ejes locales, las fuerzas internas son $\\mathbf K'\\mathbf u' + A\\sigma_0[-1\\ 0\\ 1\\ 0]^T$. Al rotar a globales y pasar el término conocido al lado de las cargas: $\\mathbf K\\mathbf u = \\mathbf F^{ext} + \\mathbf f_0 + \\mathbf R$ con $\\mathbf f_0^e = -\\mathbf R^T A\\sigma_0[-1\\ 0\\ 1\\ 0]^T = A\\sigma_0[c\\ s\\ -c\\ -s]^T$. Al calentar ($\\sigma_0<0$), estas fuerzas separan los nodos.<\/p>", "explanation": "Puntos que se esperan: p = k Δu + Aσ0; término conocido a la derecha; rotar con Rᵀ; σ0 = −EαΔT.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-029", "topic": "t04", "q": "¿Por qué una estructura hiperestática puede no tener tensiones térmicas? Pon un ejemplo.", "type": "open", "answer": "<p>Las tensiones térmicas aparecen solo si la <strong>dilatación libre es incompatible<\/strong> con los apoyos o con la estructura. Ejemplos: una estructura de un solo material con $\\Delta T$ uniforme se dilata como una homotecia, y si los apoyos son compatibles con esa homotecia (por ejemplo, un punto fijo y apoyos deslizantes radiales respecto a él) no hay tensiones aunque sea hiperestática. En cambio, dos materiales con $\\alpha$ distinto unidos de forma redundante o una barra entre dos paredes sí tienen tensiones.<\/p>", "explanation": "Puntos que se esperan: compatibilidad de la dilatación libre; homotecia con un solo material; apoyos compatibles; contraejemplo con α distintos.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-030", "topic": "t04", "q": "Barra de aluminio ($E=70$ GPa, $\\alpha = 23\\times10^{-6}$ K⁻¹) empotrada en ambos extremos y calentada 60 °C. ¿$\\sigma$ (MPa, con signo; tracción positiva)?", "type": "numeric", "answer": -96.6, "unit": "MPa", "tol": 0.02, "explanation": "$\\sigma = -E\\alpha\\Delta T = -70\\,000\\cdot23\\times10^{-6}\\cdot60 = -96{,}6$ MPa (compresión).", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-031", "topic": "t04", "q": "Barra de aluminio (1 m, $E=70$ GPa, $\\alpha=23\\times10^{-6}$) seguida de una de acero (1 m, $E=200$ GPa, $\\alpha=12\\times10^{-6}$), ambas de 100 mm², entre paredes rígidas y calentadas 50 °C. ¿Axil (kN, con signo; tracción positiva)?", "type": "numeric", "answer": -9.07407, "unit": "kN", "tol": 0.02, "explanation": "$N = -\\dfrac{\\Delta T(\\alpha_1l_1+\\alpha_2l_2)}{l_1/E_1A_1+l_2/E_2A_2} = -9{,}07$ kN.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t04-032", "topic": "t04", "q": "Una barra de 2 m de acero ($\\alpha = 12\\times10^{-6}$ K⁻¹), libre, se enfría 40 °C. ¿Cambio de longitud (mm, con signo; alargamiento positivo)?", "type": "numeric", "answer": -0.96, "unit": "mm", "tol": 0.02, "explanation": "$\\Delta l = \\alpha\\Delta T\\,l = 12\\times10^{-6}\\cdot(-40)\\cdot2000 = -0{,}96$ mm, sin tensión.", "source": "Tema 4", "video": "er-4", "t": 0}, {"id": "er-t05-033", "topic": "t05", "q": "Si duplicas la longitud de una columna biarticulada, su carga crítica…", "type": "single", "options": ["Se reduce a la mitad", "Se reduce a la cuarta parte", "No cambia", "Se duplica"], "answer": 1, "explanation": "$P_{cr} = \\pi^2EI/l^2$.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-034", "topic": "t05", "q": "¿Qué inercia se usa en la fórmula de Euler?", "type": "single", "options": ["$I_{\\max}$", "$I_{\\min}$", "$I_{xx}+I_{yy}$", "El momento polar $J$"], "answer": 1, "explanation": "La columna pandea alrededor del eje de menor rigidez.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-035", "topic": "t05", "q": "Longitud efectiva de una columna empotrada-libre:", "type": "single", "options": ["$l/2$", "$0{,}7l$", "$l$", "$2l$"], "answer": 3, "explanation": "La ménsula equivale a media columna biarticulada de longitud $2l$: $P_{cr} = \\pi^2EI/(4l^2)$.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-036", "topic": "t05", "q": "¿Por qué no se revisa el pandeo de una barra traccionada?", "type": "single", "options": ["Porque la tracción estabiliza la barra", "Porque su $I$ es mayor", "Sí se revisa", "Porque $E$ cambia"], "answer": 0, "explanation": "El pandeo es una inestabilidad por compresión: una desviación lateral bajo tracción genera un momento que la endereza.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-037", "topic": "t05", "q": "Deduce la carga crítica de Euler de una columna biarticulada.", "type": "open", "answer": "<p>Configuración desviada $v(z)$: $M = -Pv$ y $EIv'' = -Pv$, así que $v'' + \\mu^2v = 0$ con $\\mu^2 = P/EI$ y $v = A\\cos\\mu z + B\\sin\\mu z$. Con $v(0)=0$, $A=0$, y con $v(l)=0$, $B\\sin\\mu l = 0$. Para que exista solución no trivial, $\\mu l = n\\pi$, de donde $P_{cr} = n^2\\pi^2EI/l^2$; el primer modo es $n=1$. $B$ queda indeterminado: es equilibrio neutro.<\/p>", "explanation": "Puntos que se esperan: EI v'' = −P v; solución armónica; condiciones de contorno → sin μl = 0; n = 1, B indeterminado.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-038", "topic": "t05", "q": "En tu celosía, una barra comprimida tiene un FS de pandeo de 0,8. ¿Qué propones y por qué?", "type": "open", "answer": "<p>FS < 1 indica que pandea antes de alcanzar la carga, y la solución lineal deja de valer para esa barra. Hay que aumentar $\\sigma_{cr} = \\pi^2EI/(l^2A)$: (1) más inercia por unidad de área, con un tubo de mayor diámetro y pared delgada, porque $I/A = r^2$ crece; (2) acortar la longitud libre con un arriostramiento, que multiplica por 4 al dividir $l$ por 2; (3) un material con más $E$; o (4) cambiar la geometría para que esa barra trabaje a tracción. Con un margen, por ejemplo FS ≥ 1,5, por imperfecciones.<\/p>", "explanation": "Puntos que se esperan: FS < 1: pandea; aumentar r² = I/A; arriostrar (l/2 → ×4); margen por imperfecciones.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-039", "topic": "t05", "q": "Tubo de aluminio $D = 20$ mm, $d = 16$ mm, $E = 70$ GPa, biarticulado y de 1,5 m. ¿$P_{cr}$ (N)?", "type": "numeric", "answer": 1423.81, "unit": "N", "tol": 0.02, "explanation": "$I = \\frac{\\pi}{64}(D^4-d^4) = 4637$ mm⁴; $P_{cr} = \\pi^2EI/l^2 = 1424$ N.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-040", "topic": "t05", "q": "Varilla maciza de acero de $D = 4$ mm, $E = 200$ GPa y 1 m de longitud, biarticulada. ¿$\\sigma_{cr}$ (MPa)?", "type": "numeric", "answer": 1.97392, "unit": "MPa", "tol": 0.02, "explanation": "$\\sigma_{cr} = \\pi^2EI/(l^2A) = \\pi^2E(D/4)^2/l^2 = 1{,}974$ MPa: muy bajo, porque una varilla tan esbelta casi no admite compresión.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t05-041", "topic": "t05", "q": "Esbeltez de transición $\\lambda_t = \\pi\\sqrt{E/\\sigma_y}$ para un aluminio con $E = 70$ GPa y $\\sigma_y = 270$ MPa:", "type": "numeric", "answer": 50.5844, "unit": "", "tol": 0.02, "explanation": "$\\lambda_t = \\pi\\sqrt{70\\,000/270} = 50{,}6$. Por encima de este valor manda Euler.", "source": "Tema 5", "video": "er-5", "t": 0}, {"id": "er-t06-042", "topic": "t06", "q": "¿Cuántos grados de libertad tiene el elemento viga 1D de Euler-Bernoulli?", "type": "single", "options": ["2", "3", "4", "6"], "answer": 2, "explanation": "Flecha y giro en cada uno de sus dos nodos: $[u_{y1},\\theta_1,u_{y2},\\theta_2]$.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-043", "topic": "t06", "q": "Fuerzas nodales equivalentes de una carga uniforme $q$ en un elemento de longitud $l$:", "type": "single", "options": ["$[ql/2,\\ 0,\\ ql/2,\\ 0]$", "$[ql/2,\\ ql^2/12,\\ ql/2,\\ -ql^2/12]$", "$[ql,\\ 0,\\ 0,\\ 0]$", "$[ql/3,\\ ql^2/6,\\ ql/3,\\ -ql^2/6]$"], "answer": 1, "explanation": "Son las fuerzas consistentes (mismo trabajo virtual). Los momentos $\\pm ql^2/12$ son los de empotramiento perfecto.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-044", "topic": "t06", "q": "Voladizo con una carga puntual en la punta modelado con un solo elemento viga. La flecha en la punta es…", "type": "single", "options": ["Exacta", "Aproximada, con un error del 25 %", "Nula", "Depende de la malla"], "answer": 0, "explanation": "Sin carga en el vano, la elástica exacta es cúbica, y la interpolación de Hermite la reproduce exactamente.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-045", "topic": "t06", "q": "Con el postproceso $\\mathbf K^e\\mathbf u^e$ y carga distribuida, el diagrama de cortante por elemento es…", "type": "single", "options": ["Exacto", "Constante a trozos (escalonado)", "Parabólico", "Cúbico"], "answer": 1, "explanation": "La derivada tercera de una cúbica es constante: el cortante sale constante por elemento y el momento, lineal. Convergen al refinar.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-046", "topic": "t06", "q": "¿Por qué el elemento viga usa polinomios cúbicos (Hermite)?", "type": "open", "answer": "<p>Hay 4 condiciones nodales ($u$ y $\\theta=u'$ en cada nodo), así que hacen falta 4 coeficientes. Además, la solución homogénea de $EIw''''=0$ es cúbica: sin carga en el vano el elemento es exacto. Las funciones de Hermite garantizan continuidad $C^1$ (flecha y giro), que es lo que exige la energía de flexión, con $w''$ al cuadrado.<\/p>", "explanation": "Puntos que se esperan: 4 GDL → 4 coeficientes; EI w'''' = 0 → cúbica; continuidad C1; exacto con cargas nodales.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-047", "topic": "t06", "q": "¿Cómo estudias la convergencia de tu modelo de vigas si no tienes solución analítica?", "type": "open", "answer": "<p>Se toma como referencia una malla muy fina y se calcula el error relativo de una magnitud (la flecha en la punta) para mallas cada vez más finas. Se representa en <strong>log-log<\/strong> frente al tamaño $h$; la pendiente es el orden de convergencia. Con fuerzas consistentes exactas los valores nodales serían exactos. Si la carga se aproxima por su media por elemento, el error viene de esa aproximación y baja con $h$ (pendiente ≈ 2). Hay que comprobar también que la referencia está convergida.<\/p>", "explanation": "Puntos que se esperan: malla fina como referencia; error relativo; log-log, pendiente = orden; origen del error: carga media por elemento.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-048", "topic": "t06", "q": "Explica el convenio de signos de cortante y momento del curso y cómo se obtienen de $\\mathbf K^e\\mathbf u^e$.", "type": "open", "answer": "<p>$M = EIw''$, $dM/dx = -S$ y $dS/dx = -q$. En cada elemento, $\\hat{\\mathbf F}^e = \\mathbf K^e\\mathbf u^e$ y, según la guía, $F_y(e,1) = -\\hat F_1$, $F_y(e,2) = \\hat F_3$, $M_z(e,1) = -\\hat F_2$, $M_z(e,2) = \\hat F_4$: en el nodo 1 la fuerza sobre el elemento tiene signo opuesto al esfuerzo interno de la sección. Comprobación: un voladizo con carga $P$ hacia arriba en la punta tiene $M(0) = PL > 0$.<\/p>", "explanation": "Puntos que se esperan: M = EI w''; dM/dx = −S, dS/dx = −q; signos de la guía; comprobación en voladizo.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-049", "topic": "t06", "q": "Voladizo de 2 m con $EI = 2\\times10^5$ N·m² y 1 kN en la punta. ¿Magnitud de la flecha en la punta (mm)?", "type": "numeric", "answer": 13.3333, "unit": "mm", "tol": 0.02, "explanation": "$\\delta = PL^3/(3EI) = 1000\\cdot8/(6\\times10^5) = 13{,}33$ mm.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-050", "topic": "t06", "q": "Mismo voladizo ($L = 2$ m, $EI = 2\\times10^5$ N·m²) con una carga uniforme de 500 N/m. ¿Magnitud de la flecha en la punta (mm)?", "type": "numeric", "answer": 5.0, "unit": "mm", "tol": 0.02, "explanation": "$\\delta = qL^4/(8EI) = 500\\cdot16/(1{,}6\\times10^6) = 5{,}00$ mm.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t06-051", "topic": "t06", "q": "Elemento de 0,5 m con carga uniforme de 2 kN/m. ¿Momento nodal equivalente en el primer nodo (N·m)?", "type": "numeric", "answer": 41.6667, "unit": "N·m", "tol": 0.02, "explanation": "$ql^2/12 = 2000\\cdot0{,}25/12 = 41{,}7$ N·m.", "source": "Tema 6", "video": "er-6", "t": 0}, {"id": "er-t07-052", "topic": "t07", "q": "En flexión pura, el eje neutro pasa por…", "type": "single", "options": ["El centro de cortante", "El centroide", "La fibra más alejada", "El centro de presiones"], "answer": 1, "explanation": "El axil nulo exige $\\int\\sigma\\,dA = 0$ y, con $\\sigma$ lineal, el eje neutro pasa por el centroide.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-053", "topic": "t07", "q": "¿Cuál de estas condiciones basta para que $I_{xy}=0$?", "type": "single", "options": ["Siempre", "Cuando $x$ o $y$ es eje de simetría", "Solo en secciones cerradas", "Cuando $I_{xx} = I_{yy}$"], "answer": 1, "explanation": "Por simetría, las contribuciones $xy\\,dA$ se cancelan dos a dos. No es necesaria: en los ejes principales de cualquier sección, también sin simetría, $I_{xy}=0$.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-054", "topic": "t07", "q": "En flexión asimétrica, el eje neutro…", "type": "single", "options": ["Es perpendicular al plano del momento", "En general no es perpendicular al plano del momento", "Coincide con el eje $x$", "No pasa por el centroide"], "answer": 1, "explanation": "Solo es perpendicular si el momento actúa según un eje principal.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-055", "topic": "t07", "q": "Con el convenio del curso, en una sección con ejes principales $x, y$ sobre la que actúa <strong>solo<\/strong> $M_y>0$ ($M_x=0$), las fibras con $x>0$ están a…", "type": "single", "options": ["tracción", "compresión", "nada", "cortante"], "answer": 1, "explanation": "$\\sigma_z = M_xy/I_{xx} - M_yx/I_{yy}$: con $M_y>0$ y $x>0$, $\\sigma<0$.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-056", "topic": "t07", "q": "Escribe la fórmula general de la tensión de flexión y deduce el caso simétrico.", "type": "open", "answer": "$$\\sigma_z = -\\frac{M_yI_{xx}+M_xI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\\,x + \\frac{M_xI_{yy}+M_yI_{xy}}{I_{xx}I_{yy}-I_{xy}^2}\\,y$$<p>($x$, $y$ centroidales; momentos según la mano derecha con $z$ a lo largo de la viga). Se obtiene imponiendo $\\sigma = ax + by$ (secciones planas) con $M_x = \\int\\sigma y\\,dA$ y $M_y = -\\int\\sigma x\\,dA$. Con $I_{xy}=0$ queda $\\sigma_z = M_xy/I_{xx} - M_yx/I_{yy}$.<\/p>", "explanation": "Puntos que se esperan: σ lineal en x, y; M_x = ∫σy dA, M_y = −∫σx dA; fórmula general; I_xy = 0 → caso simétrico.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-057", "topic": "t07", "q": "¿Cómo encuentras el punto más solicitado de una sección en flexión asimétrica?", "type": "open", "answer": "<p>(1) Centroide e inercias $I_{xx}$, $I_{yy}$, $I_{xy}$ (Steiner). (2) $\\sigma_z(x,y)$ con la fórmula general. (3) Eje neutro: $y/x = (M_yI_{xx}+M_xI_{xy})/(M_xI_{yy}+M_yI_{xy})$. (4) El máximo está en el punto más alejado del <em>eje neutro<\/em> (no del eje $x$). En la Z del ejemplo del curso (alas $h/2$, solo $M_x$) resulta estar en las uniones alma-ala; con otras proporciones o con $M_y$ puede estar en las puntas.<\/p>", "explanation": "Puntos que se esperan: propiedades de la sección; fórmula general; eje neutro; punto más alejado del eje neutro.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-058", "topic": "t07", "q": "Sección en Z (alma $h = 200$ mm, alas $h/2$, $t = 8$ mm, pared delgada) con $M_x = 10$ kN·m. ¿Tensión máxima (MPa)? Usa $\\sigma_{\\max} = 3{,}43\\,M_x/(th^2)$.", "type": "numeric", "answer": 107.143, "unit": "MPa", "tol": 0.02, "explanation": "Por el ejemplo del curso: $\\sigma = \\frac{M_x}{th^3}(6{,}86y - 10{,}3x)$, con el máximo en $(0, h/2)$: $3{,}43\\,M_x/(th^2) = 107{,}1$ MPa.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-059", "topic": "t07", "q": "Rectángulo macizo $b = 50$ mm × $h = 100$ mm con $M_x = 5$ kN·m (flexión de canto). ¿$\\sigma_{\\max}$ (MPa)?", "type": "numeric", "answer": 60.0, "unit": "MPa", "tol": 0.02, "explanation": "$\\sigma = M c/I = 5\\times10^6\\cdot50/(50\\cdot100^3/12) = 60$ MPa.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-060", "topic": "t07", "q": "El mismo rectángulo de 50×100 mm girado 90° (flexión de plano, con canto 50 mm). ¿Factor por el que se multiplica $\\sigma_{\\max}$?", "type": "numeric", "answer": 2.0, "unit": "", "tol": 0.02, "explanation": "$\\sigma = 6M/(bh^2)$: al intercambiar $b$ y $h$ el cociente vale $h/b = 2$.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t07-061", "topic": "t07", "q": "Una sección tiene $I_{xx} = 21{,}33$, $I_{yy} = 5{,}33$ e $I_{xy} = 8{,}00$ ($\\times10^6$ mm⁴). ¿Ángulo $\\alpha\\in(-45°,45°]$ del eje principal más próximo a $x$, con $\\tan2\\alpha = -2I_{xy}/(I_{xx}-I_{yy})$?", "type": "numeric", "answer": -22.5, "unit": "°", "tol": 0.03, "explanation": "$\\tan2\\alpha = -16/16 = -1$, así que $\\alpha = -22{,}5°$.", "source": "Tema 7", "video": "er-7", "t": 0}, {"id": "er-t08-062", "topic": "t08", "q": "En la aproximación de pared delgada se desprecian…", "type": "single", "options": ["Los términos en $t$", "Los términos en $t^2$, $t^3$", "Los términos de Steiner", "Las alas"], "answer": 1, "explanation": "Se trabaja con la línea media; la inercia propia $Lt^3/12$ de una pared respecto a su eje longitudinal es despreciable.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-063", "topic": "t08", "q": "Inercia de un tubo circular de pared delgada (radio medio $r$, espesor $t$):", "type": "single", "options": ["$\\pi r^4/4$", "$\\pi r^3t$", "$2\\pi r^3t$", "$\\pi r^2t$"], "answer": 1, "explanation": "$I = \\int y^2t\\,ds = tr^3\\int_0^{2\\pi}\\sin^2\\theta\\,d\\theta = \\pi r^3t$.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-064", "topic": "t08", "q": "Para una pared inclinada un ángulo $\\theta$, de longitud $a$, $I_{xx}$ vale…", "type": "single", "options": ["$ta^3\\cos^2\\theta/12$", "$ta^3\\sin^2\\theta/12$", "$ta^3/12$", "$ta^3\\sin2\\theta/24$"], "answer": 1, "explanation": "$y = s\\sin\\theta$, así que $I_{xx} = \\int_{-a/2}^{a/2}s^2\\sin^2\\theta\\,t\\,ds$.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-065", "topic": "t08", "q": "¿Cómo calcularías el centroide y $I_{xx}$ de un fuselaje circular de pared delgada con un suelo recto (una cuerda) por debajo del centro?", "type": "open", "answer": "<p>(1) Longitud de la cuerda: a una distancia $h_f$ por debajo del centro, la semicuerda es $\\sqrt{R^2-h_f^2}$. (2) Áreas: círculo $2\\pi Rt_s$ y suelo $b\\,t_f$. (3) Centroide vertical: $\\bar y = \\sum A_iy_i/\\sum A_i$ (el círculo en $y=0$ y el suelo en $y=-h_f$). (4) Inercias propias: círculo $\\pi R^3t_s$, suelo ≈ 0 (horizontal y de pared delgada). (5) Steiner: $I_{xx} = \\pi R^3t_s + 2\\pi Rt_s\\bar y^2 + b\\,t_f(h_f+\\bar y)^2$, o, de forma equivalente, $\\sum(I_i + A_iy_i^2) - A\\bar y^2$.<\/p>", "explanation": "Puntos que se esperan: longitud de la cuerda; áreas y centroide; inercias propias; Steiner.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-066", "topic": "t08", "q": "¿Qué es la idealización en largueros (booms) y para qué sirve?", "type": "open", "answer": "<p>Se concentra el área que resiste tensión normal en puntos (booms): los larguerillos más una parte del revestimiento, $B = \\frac{t_Db}{6}(2+\\sigma_2/\\sigma_1)$. El revestimiento queda solo a cortante. Las integrales de la sección se convierten en sumas ($I_{xx} = \\sum B_iy_i^2$) y el flujo de cortante es constante entre booms, con saltos en cada uno. Simplifica mucho el análisis de las secciones semimonocasco.<\/p>", "explanation": "Puntos que se esperan: área concentrada; revestimiento solo a cortante; fórmula de B; sumas en lugar de integrales.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-067", "topic": "t08", "q": "Tubo de pared delgada $R = 1{,}5$ m (radio medio) y $t = 2$ mm. ¿$I_{xx}$ en m⁴?", "type": "numeric", "answer": 0.0212058, "unit": "m⁴", "tol": 0.02, "explanation": "$\\pi R^3t = \\pi\\cdot1{,}5^3\\cdot0{,}002 = 0{,}0212$ m⁴.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-068", "topic": "t08", "q": "Semicírculo de pared delgada: ¿a qué distancia del centro (en múltiplos de $r$) está su centroide?", "type": "numeric", "answer": 0.63662, "unit": "r", "tol": 0.02, "explanation": "$\\bar x = -2r/\\pi \\approx -0{,}637\\,r$ (distancia $2r/\\pi$).", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t08-069", "topic": "t08", "q": "Pared de 100 mm × 2 mm inclinada 30°. ¿$I_{xx}$ respecto a su centroide (mm⁴)?", "type": "numeric", "answer": 41666.7, "unit": "mm⁴", "tol": 0.02, "explanation": "$ta^3\\sin^2\\theta/12 = 2\\cdot10^6\\cdot0{,}25/12 = 41667$ mm⁴.", "source": "Tema 8", "video": "er-8", "t": 0}, {"id": "er-t09-070", "topic": "t09", "q": "En el borde libre de una sección abierta, el flujo de cortante vale…", "type": "single", "options": ["El máximo", "Cero", "$S_y/h$", "$q_{s,0}$"], "answer": 1, "explanation": "No hay material más allá que pueda transmitir cortante: $q = 0$, y es el origen natural de la integración.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-071", "topic": "t09", "q": "¿Dónde es máximo $q$ en el alma de un canal bajo $S_y$?", "type": "single", "options": ["En las uniones con las alas", "En el eje neutro", "En los bordes libres", "Es constante"], "answer": 1, "explanation": "$q$ es proporcional al momento estático de la parte recorrida, que es máximo al llegar al eje neutro.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-072", "topic": "t09", "q": "El centro de cortante de una sección en L (dos alas que se cortan) está…", "type": "single", "options": ["En el centroide", "En la esquina donde se cortan las alas", "Fuera de la sección, detrás del alma", "En la punta de un ala"], "answer": 1, "explanation": "Los flujos van a lo largo de las alas, y todas sus líneas de acción pasan por la esquina: el momento respecto a ese punto es nulo.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-073", "topic": "t09", "q": "En una sección cerrada, ¿por qué hace falta una ecuación adicional?", "type": "single", "options": ["Porque no hay borde libre: $q(0) = q_{s,0}$ es desconocido", "Porque $I_{xy}\\neq0$", "Por la torsión de Saint-Venant", "No hace falta"], "answer": 0, "explanation": "Se corta la sección, se calcula $q_{open}$ y $q_{s,0}$ se obtiene del equilibrio de momentos (con $\\oint\\mathbf r\\times\\mathbf t\\,ds = 2A$).", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-074", "topic": "t09", "q": "En un tubo circular de pared delgada con cortante $S$, $\\tau_{\\max}$ vale…", "type": "single", "options": ["$S/A$", "$2S/A$", "$1{,}5\\,S/A$", "$S/(2A)$"], "answer": 1, "explanation": "$q_{\\max} = S/(\\pi r)$ en el eje neutro, así que $\\tau = S/(\\pi rt) = 2S/A$ con $A = 2\\pi rt$.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-075", "topic": "t09", "q": "Deduce la ecuación $\\partial q/\\partial s = -t\\,\\partial\\sigma_z/\\partial z$ y la fórmula del flujo en una sección abierta.", "type": "open", "answer": "<p>Equilibrio en $z$ de un elemento de pared $\\delta s\\times\\delta z$: $\\frac{\\partial q}{\\partial s}\\delta s\\delta z + \\frac{\\partial\\sigma_z}{\\partial z}t\\,\\delta s\\delta z = 0$. Con la fórmula de flexión, $S_y = \\partial M_x/\\partial z$ y $S_x = -\\partial M_y/\\partial z$, se integra desde el borde libre ($q=0$): $q(s) = -\\frac{S_xI_{xx}-S_yI_{xy}}{D}\\int_0^s tx\\,ds - \\frac{S_yI_{yy}-S_xI_{xy}}{D}\\int_0^s ty\\,ds$.<\/p>", "explanation": "Puntos que se esperan: equilibrio longitudinal del elemento; derivar σ_z con S = dM/dz; integrar desde q = 0; momentos estáticos.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-076", "topic": "t09", "q": "Define el centro de cortante y explica cómo lo calculas.", "type": "open", "answer": "<p>Es el punto por el que debe pasar la carga cortante para que la sección no gire (sin torsión). Se calcula $q(s)$ con la carga supuesta en el centro de cortante y se igualan momentos: $S_y\\,\\xi_S = \\oint r_\\perp q\\,ds$ respecto a un punto conveniente (donde se cortan paredes). Está sobre los ejes de simetría y en el cruce de las paredes de L y T. En un canal queda fuera, detrás del alma.<\/p>", "explanation": "Puntos que se esperan: sin torsión; momentos de q = momento de S; punto conveniente; simetrías y casos típicos.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-077", "topic": "t09", "q": "En una sección ramificada (por ejemplo una T, o el suelo que se une al revestimiento), ¿cómo se calcula el flujo de cortante en la unión de varias paredes?", "type": "open", "answer": "<p>Por equilibrio longitudinal de un pequeño elemento del nudo, <strong>el flujo que entra es igual a la suma de los que salen<\/strong> (como la corriente en un nudo de un circuito). Se integra cada rama desde un punto donde $q$ es conocido (borde libre, o un punto del eje de simetría con carga simétrica) hasta el nudo, y la rama siguiente arranca con la suma de lo que llega. En una T con $S_y$: cada media ala llega al nudo con $q_1 = -\\frac{S_y}{I_{xx}}t_f\\frac b2 y_f$, el alma arranca con $2q_1$ y en su extremo libre $q$ vuelve a 0, porque el momento estático de toda la sección respecto al eje neutro es nulo: es la comprobación.<\/p>", "explanation": "Puntos que se esperan: Σ q entra = Σ q sale; integrar cada rama desde q conocido; la rama siguiente arranca con la suma; comprobación: q = 0 en el último borde libre.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-078", "topic": "t09", "q": "¿Cómo combinas flexión y cortante para localizar el punto crítico de una sección? ¿Qué criterio usas?", "type": "open", "answer": "<p>En cada punto de la pared hay $\\sigma_z$ (flexión, máxima lejos del eje neutro) y $\\tau = q/t$ (cortante, máxima cerca del eje neutro). Con von Mises, $\\sigma_{VM} = \\sqrt{\\sigma^2+3\\tau^2}$, se recorre la sección (y las secciones candidatas: la de momento máximo y la de cortante máximo) buscando el máximo. Hay que tener en cuenta que en una sección cerrada multicelular $q$ requiere ecuaciones adicionales.<\/p>", "explanation": "Puntos que se esperan: σ y τ en el mismo punto; von Mises √(σ²+3τ²); barrido de la sección; secciones candidatas.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-079", "topic": "t09", "q": "¿Cómo se reparte un momento torsor en una sección cerrada de pared delgada de una célula, y cuánto gira?", "type": "open", "answer": "<p>Torsión pura (Bredt-Batho): el flujo es <strong>constante<\/strong> a lo largo de la pared, $q = T/(2A)$, con $A$ el área encerrada por la línea media, y la tensión es $\\tau = q/t$ (máxima donde la pared es más delgada). El giro por unidad de longitud es $\\theta' = \\frac{T}{4A^2G}\\oint\\frac{ds}{t}$. Si la carga cortante no pasa por el centro de cortante, se descompone en un cortante por el centro de cortante más este torsor, y se suman los flujos.<\/p>", "explanation": "Puntos que se esperan: q = T/(2A) constante; τ = q/t; θ' = T/(4A²G)∮ds/t; superposición con el cortante.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-080", "topic": "t09", "q": "Cajón cerrado de pared delgada que encierra 0,2 m² (por la línea media), con $t = 2$ mm, sometido a un torsor de 1 kN·m. ¿$\\tau$ (MPa)?", "type": "numeric", "answer": 1.25, "unit": "MPa", "tol": 0.02, "explanation": "$q = T/(2A) = 10^6/(2\\cdot2\\times10^5) = 2{,}5$ N/mm y $\\tau = q/t = 1{,}25$ MPa.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-081", "topic": "t09", "q": "Canal de espesor uniforme, alma $h = 200$ mm y alas $b = 100$ mm. ¿Distancia del centro de cortante al alma (mm)?", "type": "numeric", "answer": 37.5, "unit": "mm", "tol": 0.02, "explanation": "$\\xi_S = 3b^2/(h+6b) = 30\\,000/800 = 37{,}5$ mm, por fuera del alma.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-082", "topic": "t09", "q": "En ese canal, con $S_y = 10$ kN, ¿flujo en la unión ala-alma (N/mm)?", "type": "numeric", "answer": 37.5, "unit": "N/mm", "tol": 0.02, "explanation": "$q_1 = 6S_yb/[h(h+6b)] = 37{,}5$ N/mm.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-083", "topic": "t09", "q": "Tubo de pared delgada de radio medio 100 mm y $t = 2$ mm, con $S = 20$ kN. ¿$\\tau_{\\max}$ (MPa)?", "type": "numeric", "answer": 31.831, "unit": "MPa", "tol": 0.02, "explanation": "$\\tau_{\\max} = S/(\\pi rt) = 20\\,000/(\\pi\\cdot200) = 31{,}8$ MPa.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-t09-084", "topic": "t09", "q": "Von Mises con $\\sigma = 120$ MPa y $\\tau = 40$ MPa:", "type": "numeric", "answer": 138.564, "unit": "MPa", "tol": 0.02, "explanation": "$\\sqrt{120^2+3\\cdot40^2} = 138{,}6$ MPa.", "source": "Tema 9", "video": "er-9", "t": 0}, {"id": "er-a1-085", "topic": "trabajos", "q": "Trabajo 1. Trabajo 1: ¿cómo has modelado el muelle entre los nodos 4 y 13?", "type": "open", "answer": "<p>Como un elemento barra más, cuya rigidez axial $EA/L$ es igual a $k$ (por ejemplo, $E = kL$ y $A = 1$, sin dilatación térmica). Su «tensión» de salida es entonces la fuerza del muelle. Se ensambla como cualquier barra con su dirección $\\mathbf n$.<\/p>", "explanation": "Puntos que se esperan: barra equivalente EA/L = k; sin α; salida = fuerza; ensamblaje normal.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a1-086", "topic": "trabajos", "q": "Trabajo 1. Trabajo 1: ¿cómo impones los desplazamientos $\\delta$ de los nodos 1 y 11 y qué grados de libertad quedan libres?", "type": "open", "answer": "<p>En <code>fixNod<\/code>: nodo 3 ($x$ e $y$) = 0, $u_{y,1} = +\\delta$, $u_{y,11} = -\\delta$ (con los sentidos de las flechas). Los desplazamientos horizontales de 1 y 11 quedan libres. En la solución, $\\mathbf u_R\\neq0$ entra en $\\mathbf F_L - \\mathbf K_{LR}\\mathbf u_R$, y las reacciones en 1 y 11 son las fuerzas necesarias para imponer $\\delta$.<\/p>", "explanation": "Puntos que se esperan: fixNod con valor; signos de δ; x libres en 1 y 11; −K_LR u_R.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a1-087", "topic": "trabajos", "q": "Trabajo 1. Trabajo 1: sin desplazamientos impuestos, ¿qué apoyos usas y por qué?", "type": "open", "answer": "<p>Al quitar $u_{y,1}$ y $u_{y,11}$ queda solo el nodo 3 articulado, que deja libre el giro rígido alrededor de 3, y $\\mathbf K_{LL}$ es singular. Se añade <em>un<\/em> apoyo que impida ese giro sin sobrecoaccionar (por ejemplo, $u_y$ de un nodo alejado horizontalmente de 3). Es un apoyo isostático: cualquier elección válida da las mismas tensiones y desplazamientos que difieren en un giro rígido.<\/p>", "explanation": "Puntos que se esperan: giro rígido alrededor de 3; K_LL singular; un apoyo extra isostático; independencia de la elección.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a1-088", "topic": "trabajos", "q": "Trabajo 1. Trabajo 1: ¿cómo evalúas el riesgo de pandeo de cada barra?", "type": "open", "answer": "<p>Para cada barra comprimida, $\\sigma_{cr} = \\pi^2EI/(L^2A)$ con sus propias $E, I, A, L$ (biarticulada). El factor de seguridad es $\\sigma_{cr}/|\\sigma|$; si es menor que 1, la barra pandea. Las barras traccionadas no pandean. Para las críticas se proponen mejoras: más $I$, arriostramiento o menos carga.<\/p>", "explanation": "Puntos que se esperan: σcr por barra; solo comprimidas; FS = σcr/|σ|; propuesta de mejora.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a1-089", "topic": "trabajos", "q": "Trabajo 1. Trabajo 1: ¿qué comprobaciones independientes harías de tus resultados?", "type": "open", "answer": "<p>Equilibrio global (suma de reacciones nula sin cargas exteriores); equilibrio de momentos de cada subestructura respecto al nodo fijo; un segundo código o un cálculo a mano en un caso simple; el campo de dilatación libre analítico para el caso térmico; y simetrías de la geometría.<\/p>", "explanation": "Puntos que se esperan: ΣR = 0; momentos respecto al nodo fijo; código independiente; dilatación libre analítica.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a2-090", "topic": "trabajos", "q": "Trabajo 2. Trabajo 2: ¿cómo obtienes $L$, $D$ y $T$ antes de resolver la celosía?", "type": "open", "answer": "<p>Con equilibrio de sólido rígido de toda el ala delta (descenso a velocidad constante, así que no hay aceleración): $\\sum F_x = 0$, $\\sum F_z = 0$ y $\\sum M_y = 0$ respecto a un punto conveniente, con el peso de la masa, el peso de las barras (calculado con $\\rho$, $A$ y $l$ de cada una), la sustentación y la resistencia repartidas en los nodos de la superficie superior, y $T$ en los nodos 1-2. Son tres ecuaciones con tres incógnitas; los brazos salen de las coordenadas de los nodos.<\/p>", "explanation": "Puntos que se esperan: sólido rígido, a = 0; ΣFx, ΣFz, ΣMy; peso propio incluido; 3 incógnitas.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a2-091", "topic": "trabajos", "q": "Trabajo 2. Trabajo 2: ¿qué grados de libertad prescribes y qué esperas en las reacciones?", "type": "open", "answer": "<p>Como las cargas están en equilibrio, solo hay que eliminar los 6 modos rígidos en 3D: por ejemplo, un nodo con $u_x=u_y=u_z=0$, otro con dos componentes y un tercero con una, elegidos para no estar alineados. Las reacciones deben salir prácticamente nulas: es la prueba de que $L$, $D$ y $T$ están bien calculados. Si no lo son, el equilibrio global está mal.<\/p>", "explanation": "Puntos que se esperan: 6 modos rígidos en 3D; apoyos isostáticos no alineados; reacciones ≈ 0; diagnóstico del equilibrio.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a2-092", "topic": "trabajos", "q": "Trabajo 2. Trabajo 2: ¿cómo incluyes la ráfaga (aumento del 15 % de la carga aerodinámica)?", "type": "open", "answer": "<p>Las cargas aerodinámicas aumentan y deja de haber equilibrio. Se calcula la fuerza extra del piloto $T'$ que anula el momento respecto al centro de masas y, con la fuerza neta, la aceleración $a_x = \\sum F_x/m_{tot}$, $a_z = \\sum F_z/m_{tot}$. Con d'Alembert se añade en cada nodo $-m_i\\mathbf a$ (masas nodales del peso propio y de la carga), con lo que el sistema vuelve a estar autoequilibrado y se resuelve como un problema estático con los mismos apoyos isostáticos.<\/p>", "explanation": "Puntos que se esperan: +15 % en L y D; T' para el momento; a = F_net/m; inercia −m a por nodo.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a2-093", "topic": "trabajos", "q": "Trabajo 2. Trabajo 2: ¿por qué hay que vigilar el signo del axil en los cables?", "type": "open", "answer": "<p>Los cables (varillas muy finas, $\\sigma_{cr}$ casi nulo) solo pueden trabajar a tracción. Si el modelo lineal da compresión en un cable, en la realidad este se destensaría y la estructura cambiaría. Hay que comentarlo y, si hace falta, proponer una pretensión o un cambio de geometría.<\/p>", "explanation": "Puntos que se esperan: cable solo tracción; σcr ≈ 0; cable flojo cambia el modelo; pretensión o rediseño.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a3-094", "topic": "trabajos", "q": "Trabajo 3. Trabajo 3: ¿cómo calculas la carga de cola $L_t$ para que $M_z(0) = 0$?", "type": "open", "answer": "<p>Equilibrio de momentos respecto al empotramiento de todo el voladizo: $\\int_0^{L}(q(x) - \\lambda(x)g)\\,x\\,dx - M_{APU}g\\,L - L_t\\,L = 0$ (con los signos de las cargas: peso hacia abajo, sustentación hacia arriba y $L_t$ hacia abajo). Se integra a trozos (tramo constante y tramo lineal de la masa; coseno de la sustentación hasta $L_1$) y se despeja $L_t$.<\/p>", "explanation": "Puntos que se esperan: momento en el empotramiento; integrales a trozos; cargas puntuales en la punta; despejar L_t.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a3-095", "topic": "trabajos", "q": "Trabajo 3. Trabajo 3: ¿cómo discretizas las cargas distribuidas en el modelo de vigas?", "type": "open", "answer": "<p>En cada elemento se usa la carga media $\\bar q^e$ (sustentación menos peso, $q - \\lambda g$) y sus fuerzas consistentes $\\frac{\\bar ql}{2}[1, l/6, 1, -l/6]$. Las cargas puntuales (APU y $L_t$) se ponen en el nodo de la punta. Los nodos deben coincidir con $x = L_1$ para no mezclar tramos en un elemento.<\/p>", "explanation": "Puntos que se esperan: carga media por elemento; fuerzas consistentes; cargas puntuales en el nodo; nodo en L1.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a3-096", "topic": "trabajos", "q": "Trabajo 3. Trabajo 3: ¿qué esperas del estudio de convergencia y por qué?", "type": "open", "answer": "<p>El error de la flecha en la punta baja al refinar la malla, de forma aproximadamente lineal en log-log. La pendiente indica el orden. Con cargas consistentes exactas los valores nodales serían exactos, así que el error viene de aproximar $q(x)$ por su media por elemento (y de las discontinuidades de la carga). Se usa como referencia la malla de $h = 0{,}15625$ m.<\/p>", "explanation": "Puntos que se esperan: error decrece con h; log-log y pendiente; origen del error; malla de referencia.", "source": "Guía de los trabajos", "video": null, "t": null}, {"id": "er-a3-097", "topic": "trabajos", "q": "Trabajo 3. Trabajo 3: la sección tiene un suelo que corta el círculo. ¿Qué implica para el cálculo del cortante?", "type": "open", "answer": "<p>La sección es <strong>cerrada y de dos células<\/strong> (encima y debajo del suelo). En general hay dos incógnitas $q_{s,0}$: además del equilibrio de momentos hace falta la compatibilidad de giro, $\\theta' = \\frac{1}{2A_iG}\\oint_i \\frac{q}{t}ds$ igual en las dos células ($A_i$ = área de cada célula; en el suelo compartido el flujo es la diferencia de los dos). Pero la sección es simétrica respecto al eje vertical y el cortante actúa sobre ese eje: el flujo se anula donde las paredes cortan el eje (arriba, abajo y en el centro del suelo). Cortando por esos puntos cada mitad es una sección abierta ramificada y $q(s)$ sale directamente de la fórmula de sección abierta, sin compatibilidad.<\/p>", "explanation": "Puntos que se esperan: dos células; compatibilidad con 1/(2A_i G); simetría: q = 0 en el eje; mitades como secciones abiertas.", "source": "Guía de los trabajos", "video": null, "t": null}]}</script>
+</main>
+<footer>Unofficial study notes. Explanations and figures are original. Page numbers refer to the course files, which are not reproduced here.
+For exam study only, not for aircraft operation or maintenance.<br>
+Video narration: synthetic voices, <a href="https://fish.audio">Built with Fish Audio</a>.</footer>
+<script src="site.js"></script><script src="katex/katex.min.js"></script><script src="math.js"></script><script src="quizcore.js"></script><script src="lab.js"></script><script src="figs-er.js"></script><script src="study.js"></script>
+</body></html>

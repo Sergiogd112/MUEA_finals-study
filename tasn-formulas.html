@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASN formulas</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="site.css">
+<script>try{const t=localStorage.getItem('finals-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body style="--accent:#4338ca">
+<header class="top"><a class="home" href="index.html">MUEA finals</a><nav aria-label="Subjects"><a href="va.html">VA</a><a href="spa.html">SPA</a><a href="srf.html">SRF</a><a href="tasn.html" class="on">TASN</a><a href="er.html">ER</a></nav>
+<button id="theme" type="button" aria-label="Switch light or dark theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></header>
+<main><nav class="tabs" aria-label="Subject"><a href="tasn.html">Videos</a><a href="tasn-summary.html">Summary</a><a href="tasn-formulas.html" class=on aria-current=page>Formulas</a><a href="tasn-quiz.html">Quiz</a></nav>
+<article class="notes wide" data-kind="formulas"><h1>Navigation Systems: formula sheet</h1><p><a class="btn" href="media/tasn/tasn-formula-sheet.pdf">Print version (4 A4 sides, PDF)</a></p><div id="studybar"><button id="hide" type="button" class="btn alt" aria-pressed="false">Hide the answers</button><div class="meter"><i></i></div><span class="tally"></span></div>
+<div class="sheet">
+<h2 class="face">Review, Wind &amp; Bearings, Passband Signals &amp; Modulations</h2>
+
+<div class="box" data-topic="review">
+<h2><a href="tasn-summary.html#review">Summary</a>1. First-Half Tools [repàs] &amp; Constants</h2>
+<p>Speed of light <span class="math" data-display="0">c\simeq 3\times 10^8\text{ m/s}</span> (<span class="math" data-display="0">300\text{ m}/\mu\text{s}</span>), wavelength <span class="math" data-display="0">\lambda=c/f\text{ [m]}</span> for <span class="math" data-display="0">f\text{ [Hz]}</span>, <span class="math" data-display="0">1\text{ NM}=1852\text{ m}</span>, <span class="math" data-display="0">1\text{ kt}=1\text{ NM/h}</span>, <span class="math" data-display="0">1\text{ ft}=0.3048\text{ m}</span> <small>(outside slides)</small>.</p>
+<div class="fx"><span class="math" data-display="1">G_{\rm dB}=10\log_{10}\!\left(\frac{P_2}{P_1}\right)=20\log_{10}\!\left(\frac{V_2}{V_1}\right)\;\text{(equal }Z\text{)}</span></div>
+<div class="fx"><span class="math" data-display="1">P_{\rm dBm}=10\log_{10}\!\left(\frac{P}{1\text{ mW}}\right),\qquad \lambda=\frac{c}{f}</span></div>
+<p><b>Sampling:</b> baseband bandlimited to <span class="math" data-display="0">W\text{ [Hz]}</span> <span class="math" data-display="0">\Rightarrow</span> ideal Nyquist <span class="math" data-display="0">f_s\ge 2W</span>, practical <span class="math" data-display="0">f_s&gt;2W</span> (non-ideal anti-aliasing filter). <span class="math" data-display="0">n</span> bits/sample <span class="math" data-display="0">\Rightarrow 2^n</span> levels, raw bit rate <span class="math" data-display="0">R_b=nf_s\text{ [bit/s]}</span>. <small>(Conversió A/D pp. 6, 11)</small></p>
+<div class="warn"><b>Trap:</b> Add gains [dB] to <em>one</em> absolute power [dBm]. Never add two dBm values as powers.</div>
+</div>
+
+<div class="box" data-topic="wind">
+<h2><a href="tasn-summary.html#wind">Summary</a>2. Sign Conventions &amp; Wind Triangle [triangle de vent]</h2>
+<p><b>Compass angles:</b> one north reference (magnetic or true), clockwise <span class="math" data-display="0">[0^\circ,360^\circ)</span>, East = <span class="math" data-display="0">x</span>, North = <span class="math" data-display="0">y</span>. Heading [rumb] <span class="math" data-display="0">H</span> = nose; track [derrota] <span class="math" data-display="0">T</span> = ground path; drift [deriva] <span class="math" data-display="0">=T-H</span> (wrapped to <span class="math" data-display="0">\pm 180^\circ</span>). Bearing [demora] <span class="math" data-display="0">B</span> = from north; relative bearing [marcació] <span class="math" data-display="0">\beta=(B-H)\bmod 360^\circ</span> = clockwise from nose.</p>
+<p><b>Wind FROM convention:</b> wind vector points <em>downwind</em> (<span class="math" data-display="0">F+180^\circ</span>); always report where wind blows <b>from</b>, <span class="math" data-display="0">F</span>. Speeds <span class="math" data-display="0">G</span> (ground), <span class="math" data-display="0">A</span> (TAS), <span class="math" data-display="0">W</span> (wind) all in kt.</p>
+<svg viewBox="0 0 260 44" style="height:38pt;margin:1pt auto">
+  <line x1="16" y1="38" x2="16" y2="8" stroke="currentColor" stroke-width="0.9"/>
+  <polygon points="16,6 13.5,11 18.5,11" fill="currentColor"/>
+  <text x="19" y="12" font-size="7.5" fill="currentColor">N (000°)</text>
+  <line x1="68" y1="36" x2="152" y2="12" stroke="currentColor" stroke-width="1.3"/>
+  <polygon points="152,12 145,11 147,16" fill="currentColor"/>
+  <line x1="152" y1="12" x2="218" y2="28" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <polygon points="218,28 211,23.5 210,29" fill="currentColor"/>
+  <line x1="68" y1="36" x2="218" y2="28" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="218,28 211,25.5 211.5,31" fill="currentColor"/>
+  <text x="92" y="20" font-size="7.5" fill="currentColor">Air (A, H)</text>
+  <text x="168" y="13" font-size="7.5" fill="currentColor">w → F+180°</text>
+  <text x="130" y="42" font-size="7.5" fill="currentColor">Ground (G, T)</text>
+  <text x="222" y="30" font-size="7" fill="currentColor">w = G−A</text>
+</svg>
+<div class="fx"><span class="math" data-display="1">\mathbf v(s,\theta)=(s\sin\theta,\,s\cos\theta),\qquad \mathbf w=\mathbf v(G,T)-\mathbf v(A,H)=(w_E,w_N)</span></div>
+<div class="fx"><span class="math" data-display="1">W=\sqrt{w_E^2+w_N^2},\qquad F=\operatorname{atan2}(-w_E,-w_N)\bmod 360^\circ\quad(W&gt;0)</span></div>
+<p><b>Assigned track <span class="math" data-display="0">T</span> (given <span class="math" data-display="0">A,W,F</span>):</b> wind components along/across track (<span class="math" data-display="0">|w_\perp|\le A</span>, <span class="math" data-display="0">G&gt;0</span>):</p>
+<div class="fx"><span class="math" data-display="1">w_\perp=W\sin(F+180^\circ-T),\qquad w_\parallel=W\cos(F+180^\circ-T)</span></div>
+<div class="fx"><span class="math" data-display="1">H=(T-\arcsin(w_\perp/A))\bmod 360^\circ,\qquad G=A\cos(H-T)+w_\parallel</span></div>
+<h3>How to solve (wind or heading)</h3>
+<ol>
+<li>Pair <span class="math" data-display="0">(G,T)</span> and <span class="math" data-display="0">(A,H)</span>; convert wind FROM <span class="math" data-display="0">F</span> to downwind <span class="math" data-display="0">F+180^\circ</span>.</li>
+<li>Find wind: <span class="math" data-display="0">\mathbf w=\mathbf v(G,T)-\mathbf v(A,H)</span>, then <span class="math" data-display="0">W=\|\mathbf w\|</span> and <span class="math" data-display="0">F=\operatorname{atan2}(-w_E,-w_N)\bmod 360^\circ</span>.</li>
+<li>Find heading: compute <span class="math" data-display="0">w_\perp, w_\parallel</span>, verify <span class="math" data-display="0">|w_\perp|\le A</span>, solve <span class="math" data-display="0">H</span> and <span class="math" data-display="0">G&gt;0</span>.</li>
+</ol>
+<p><b>Check:</b> <span class="math" data-display="0">G=130\text{ kt}</span> on <span class="math" data-display="0">070^\circ</span>, <span class="math" data-display="0">A=100\text{ kt}</span> on <span class="math" data-display="0">060^\circ\Rightarrow \mathbf w=(35.56,-5.54)\text{ kt}\Rightarrow W=36.0\text{ kt}</span>, <span class="math" data-display="0">F=279^\circ</span>. <small>(Col·lecció §1, F17/F20 p. 1)</small></p>
+<div class="warn"><b>Trap:</b> Subtracting speeds (<span class="math" data-display="0">G-A</span>) drops crosswind; forgetting <span class="math" data-display="0">+180^\circ</span> gives wind <em>toward</em> instead of <em>from</em>.</div>
+</div>
+
+<div class="box" data-topic="wind">
+<h2><a href="tasn-summary.html#wind">Summary</a>3. Moving Bearing Fix [marcacions]</h2>
+<p>One stationary beacon, straight no-wind leg (<span class="math" data-display="0">T=H</span>, speed <span class="math" data-display="0">G</span> [kt], elapsed <span class="math" data-display="0">\Delta t</span> [s], baseline <span class="math" data-display="0">L</span> and ranges <span class="math" data-display="0">r_1,r_2</span> [NM]):</p>
+<div class="fx"><span class="math" data-display="1">L=\frac{G\,\Delta t}{3600},\qquad \beta_i=(B_i-H)\bmod 360^\circ\quad(i=1,2)</span></div>
+<p>For increasing right-side bearings <span class="math" data-display="0">0^\circ&lt;\beta_1&lt;\beta_2&lt;180^\circ</span>, interior angles at P1, P2 (backward leg!), and beacon are <span class="math" data-display="0">a=\beta_1</span>, <span class="math" data-display="0">b=180^\circ-\beta_2</span>, <span class="math" data-display="0">g=\beta_2-\beta_1</span>:</p>
+<div class="fx"><span class="math" data-display="1">r_1=L\,\frac{\sin b}{\sin g},\qquad r_2=L\,\frac{\sin a}{\sin g}\qquad(\sin g\neq 0)</span></div>
+<svg viewBox="0 0 260 64" style="height:50pt;margin:1pt auto">
+  <line x1="22" y1="50" x2="176" y2="50" stroke="currentColor" stroke-width="1.3"/>
+  <polygon points="176,50 169,47 169,53" fill="currentColor"/>
+  <line x1="22" y1="50" x2="192" y2="10" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="142" y1="50" x2="192" y2="10" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="22" cy="50" r="2.2" fill="currentColor"/><circle cx="142" cy="50" r="2.2" fill="currentColor"/>
+  <polygon points="192,6 188,13 196,13" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="14" y="61" font-size="7.5" fill="currentColor">P1</text>
+  <text x="136" y="61" font-size="7.5" fill="currentColor">P2</text>
+  <text x="64" y="61" font-size="7.5" fill="currentColor">L = GΔt/3600</text>
+  <text x="199" y="12" font-size="7.5" fill="currentColor">Beacon (g=β₂−β₁)</text>
+  <text x="58" y="47" font-size="7.2" fill="currentColor">a=β₁</text>
+  <text x="97" y="47" font-size="7.2" fill="currentColor">b=180°−β₂</text>
+  <text x="155" y="47" font-size="7.2" fill="currentColor">β₂→</text>
+  <text x="95" y="25" font-size="7.5" fill="currentColor">r₁</text>
+  <text x="171" y="34" font-size="7.5" fill="currentColor">r₂</text>
+</svg>
+<h3>How to solve</h3>
+<ol>
+<li>Compute <span class="math" data-display="0">L=G\Delta t/3600</span> and relative bearings <span class="math" data-display="0">\beta_1,\beta_2</span>.</li>
+<li>Sketch triangle with <em>backward</em> baseline at P2; verify <span class="math" data-display="0">a+b+g=180^\circ</span>.</li>
+<li>Apply sine rule (<span class="math" data-display="0">r_1</span> faces <span class="math" data-display="0">b</span>, <span class="math" data-display="0">r_2</span> faces <span class="math" data-display="0">a</span>). With wind: use <span class="math" data-display="0">T</span> for leg geometry, <span class="math" data-display="0">H</span> for nose-relative ADF readings.</li>
+</ol>
+<p><b>Check:</b> <span class="math" data-display="0">G=150\text{ kt}</span>, <span class="math" data-display="0">H=310^\circ</span>, <span class="math" data-display="0">B_1=030^\circ</span>, <span class="math" data-display="0">B_2=060^\circ</span>, <span class="math" data-display="0">\Delta t=96\text{ s}\Rightarrow \beta_1=80^\circ,\beta_2=110^\circ</span>, <span class="math" data-display="0">L=4\text{ NM}</span>, <span class="math" data-display="0">a=80^\circ,b=70^\circ,g=30^\circ\Rightarrow r_1=7.52\text{ NM}</span>, <span class="math" data-display="0">r_2=7.88\text{ NM}</span>. <small>(58 pp. 13–14, F17 Q1)</small></p>
+<div class="warn"><b>Trap:</b> Never use <span class="math" data-display="0">\beta_2</span> directly as the interior angle at P2; small <span class="math" data-display="0">g</span> (near-parallel rays) gives a weak fix.</div>
+</div>
+
+<div class="box" data-topic="band">
+<h2><a href="tasn-summary.html#band">Summary</a>4. Passband, Analytic Signal &amp; Complex Envelope [senyals pas-banda]</h2>
+<p>Real passband signal <span class="math" data-display="0">x(t)</span> [V] around carrier <span class="math" data-display="0">f_0</span> (<span class="math" data-display="0">\omega_0=2\pi f_0</span> [rad/s], <span class="math" data-display="0">W\ll f_0</span>). Pure carrier <span class="math" data-display="0">A\cos(2\pi f_0 t)\leftrightarrow \frac{A}{2}[\delta(f-f_0)+\delta(f+f_0)]</span>.</p>
+<p><b>Hilbert transform [transformada de Hilbert]:</b> shifts <span class="math" data-display="0">+f</span> by <span class="math" data-display="0">-90^\circ</span>, <span class="math" data-display="0">-f</span> by <span class="math" data-display="0">+90^\circ</span> (<span class="math" data-display="0">\cos\to\sin</span>, <span class="math" data-display="0">\sin\to -\cos</span>). With unit step <span class="math" data-display="0">U(f)</span> and convolution <span class="math" data-display="0">*</span>:</p>
+<div class="fx"><span class="math" data-display="1">\widehat X(f)=-j\operatorname{sgn}(f)X(f),\qquad \hat x(t)=x(t)*\frac{1}{\pi t}</span></div>
+<p><b>Analytic signal [senyal analític]:</b> deletes <span class="math" data-display="0">f&lt;0</span>, doubles <span class="math" data-display="0">f&gt;0</span>:</p>
+<div class="fx"><span class="math" data-display="1">a(t)=x(t)+j\hat x(t)=e(t)e^{j\theta_i(t)},\qquad A_x(f)=2U(f)X(f)</span></div>
+<p><b>Complex envelope [envolupant complex]:</b> shifts <span class="math" data-display="0">+f</span> band down to baseband (<span class="math" data-display="0">f=0</span>), same units as <span class="math" data-display="0">x</span>:</p>
+<div class="fx"><span class="math" data-display="1">b(t)=a(t)e^{-j\omega_0 t}=I(t)+jQ(t)=e(t)e^{j\phi(t)},\quad B_x(f)=A_x(f+f_0)</span></div>
+<div class="fx"><span class="math" data-display="1">x(t)=\Re\{b(t)e^{j\omega_0 t}\}=I(t)\cos\omega_0 t - Q(t)\sin\omega_0 t=e(t)\cos(\omega_0 t+\phi(t))</span></div>
+<div class="fx"><span class="math" data-display="1">e(t)=|b(t)|=\sqrt{I^2+Q^2}\ge 0,\qquad \phi(t)=\operatorname{atan2}(Q,I)</span></div>
+<div class="fx"><span class="math" data-display="1">\theta_i(t)=\omega_0 t+\phi(t),\qquad f_i(t)=\frac{1}{2\pi}\frac{d\theta_i}{dt}=f_0+\frac{\dot\phi(t)}{2\pi}\;\text{[Hz]}</span></div>
+<p>Unwrap <span class="math" data-display="0">\phi</span> in radians before differentiating (away from <span class="math" data-display="0">e=0</span>). In an I/Q constellation: <b>radial</b> spread = amplitude noise, <b>tangential</b> spread = phase noise; <span class="math" data-display="0">M</span> points carry <span class="math" data-display="0">\log_2 M</span> bits/symbol (e.g. <span class="math" data-display="0">2\times 8=16\Rightarrow 4\text{ bit/sym}</span>).</p>
+<p><b>Low-pass equivalent filter:</b> when both <span class="math" data-display="0">x</span> and impulse response <span class="math" data-display="0">h</span> use this doubled analytic convention:</p>
+<div class="fx"><span class="math" data-display="1">B_y(f)=\frac{1}{2}B_h(f)B_x(f),\qquad b_y(t)=\frac{1}{2}(b_h*b_x)(t)</span></div>
+<h3>How to extract <span class="math" data-display="0">b, e, \phi, f_i</span></h3>
+<ol>
+<li>Rewrite <span class="math" data-display="0">x</span> as <span class="math" data-display="0">I\cos\omega_0 t - Q\sin\omega_0 t</span> (note the minus!).</li>
+<li>Form <span class="math" data-display="0">b=I+jQ</span>, compute <span class="math" data-display="0">e=\sqrt{I^2+Q^2}</span> and <span class="math" data-display="0">\phi=\operatorname{atan2}(Q,I)</span>.</li>
+<li>For instantaneous freq., unwrap <span class="math" data-display="0">\phi</span> [rad] and take <span class="math" data-display="0">f_i=f_0+\dot\phi/(2\pi)</span>.</li>
+</ol>
+<p><b>Check:</b> <span class="math" data-display="0">x=3\cos\omega_0 t+4\sin\omega_0 t\text{ V}\Rightarrow I=3,Q=-4\Rightarrow b=3-j4\text{ V}</span>, <span class="math" data-display="0">e=5\text{ V}</span>, <span class="math" data-display="0">\phi=-53.13^\circ</span>. <small>(Tractament pp. 3–14)</small></p>
+<div class="warn"><b>Trap:</b> Missing the minus on <span class="math" data-display="0">-Q\sin\omega_0 t</span> flips <span class="math" data-display="0">\phi</span>; omitting <span class="math" data-display="0">1/2</span> in <span class="math" data-display="0">b_y=\frac{1}{2}b_h*b_x</span> double-counts the analytic factor of 2.</div>
+</div>
+
+<div class="box" data-topic="band">
+<h2><a href="tasn-summary.html#band">Summary</a>5. Four Modulations: AM, DSB-SC, PM, FM</h2>
+<p>Zero-mean normalised message <span class="math" data-display="0">u(t)</span>, <span class="math" data-display="0">|u(t)|\le 1</span>, baseband bandwidth <span class="math" data-display="0">W\ll f_0</span> [Hz], carrier amplitude <span class="math" data-display="0">A</span> [V].</p>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Passband <span class="math" data-display="0">x(t)</span> / <span class="math" data-display="0">\phi(t)</span></th><th>Envelope <span class="math" data-display="0">e(t)</span> &amp; Spectrum</th></tr>
+<tr><td><b>AM</b> [mod. d'amp.]</td><td><span class="math" data-display="0">A(1+mu)\cos\omega_0 t</span><br>(<span class="math" data-display="0">0\le m\le 1</span>)</td><td><span class="math" data-display="0">e=A(1+mu)</span>; carrier <span class="math" data-display="0">\delta</span> at <span class="math" data-display="0">\pm f_0</span> + USB/LSB width <span class="math" data-display="0">2W</span>. Tone <span class="math" data-display="0">f_m</span>: side amp <span class="math" data-display="0">Am/2</span> at <span class="math" data-display="0">f_0\pm f_m</span>.</td></tr>
+<tr><td><b>DSB-SC</b> [doble banda lat.]</td><td><span class="math" data-display="0">Au(t)\cos\omega_0 t</span></td><td><span class="math" data-display="0">e=A|u|</span> (loses sign!). <span class="math" data-display="0">\frac{A}{2}[U(f-f_0)+U(f+f_0)]</span>: width <span class="math" data-display="0">2W</span>, <b>no carrier <span class="math" data-display="0">\delta</span></b>.</td></tr>
+<tr><td><b>PM</b> [mod. de fase]</td><td><span class="math" data-display="0">\phi=k_p u</span> (<span class="math" data-display="0">k_p</span> [rad])<br><span class="math" data-display="0">f_i=f_0+\frac{k_p}{2\pi}\dot u</span></td><td>Constant <span class="math" data-display="0">e=A</span> (even in BPSK sign flips, e.g. GPS). Infinite BW (truncated).</td></tr>
+<tr><td><b>FM</b> [mod. de freq.]</td><td><span class="math" data-display="0">f_i=f_0+\Delta f\,u</span><br><span class="math" data-display="0">\phi=2\pi\Delta f\!\int u\,dt</span></td><td>Constant <span class="math" data-display="0">e=A</span>. Peak dev. <span class="math" data-display="0">\Delta f</span> [Hz]. Tone <span class="math" data-display="0">f_m</span>: index <span class="math" data-display="0">\beta=\Delta f/f_m</span>. Infinite BW.</td></tr>
+</table></div>
+<div class="fx"><span class="math" data-display="1">m=\frac{e_{\max}-e_{\min}}{e_{\max}+e_{\min}}\;\text{(full-scale AM, }0\le m\le 1\text{)}</span></div>
+<div class="fx"><span class="math" data-display="1">B_{\rm FM}\approx 2(\Delta f_{\rm peak}+W)\;\text{[Hz] (Carson&#x27;s rule, outside slides)}</span></div>
+<p><b>Trade-off &amp; constant message:</b> angular modulation (PM/FM) spends far more bandwidth than AM/baseband for superior <span class="math" data-display="0">S/N</span> and <span class="math" data-display="0">S/I</span> immunity. Envelope detection fails for signed DSB-SC (needs coherent phase ref., outside slides). Constant <span class="math" data-display="0">u</span>: PM holds fixed <span class="math" data-display="0">\phi</span>; FM holds fixed <span class="math" data-display="0">f_i</span>.</p>
+<h3>How to identify &amp; compute</h3>
+<ol>
+<li>Envelope first: constant = PM/FM (look at phase or frequency). If it varies, linear AM type: carrier <span class="math" data-display="0">\delta</span> present = AM; absent (zero-mean <span class="math" data-display="0">u</span>) = DSB-SC, envelope <span class="math" data-display="0">|u|</span>.</li>
+<li>For full-scale AM use <span class="math" data-display="0">m=(e_{\max}-e_{\min})/(e_{\max}+e_{\min})</span>; for FM tone use <span class="math" data-display="0">\beta=\Delta f/f_m</span>.</li>
+</ol>
+<p><b>Checks:</b> AM <span class="math" data-display="0">A=6\text{ V}, m=0.5\Rightarrow e_{\max}=9, e_{\min}=3\text{ V}</span>; <span class="math" data-display="0">e\in[2,10]\text{ V}\Rightarrow m=8/12=0.667</span>; FM <span class="math" data-display="0">\Delta f=480\text{ Hz}, f_m=30\text{ Hz}\Rightarrow \beta=16</span>, Carson <span class="math" data-display="0">B\approx 2(480+30)=1020\text{ Hz}</span>. <small>(Notes I pp. 23–27, Tractament pp. 10–12)</small></p>
+</div>
+
+
+
+<h2 class="face">Direction Finding I, ADF/VOR &amp; IFR Charts, DME</h2>
+
+<div class="box" data-topic="df">
+<h2><a href="tasn-summary.html#df">Summary</a>6. Antenna Reception &amp; Direction Finding I [radiogoniometria I]</h2>
+<p>Matched polarisation, electric field <span class="math" data-display="0">E</span> [V/m], effective length <span class="math" data-display="0">\ell_{\rm eff}</span> [m], wave impedance <span class="math" data-display="0">\eta\simeq 120\pi\ \Omega</span>, antenna resistance <span class="math" data-display="0">R_{\rm ant}=R_{\rm rad}+R_\Omega\simeq R_{\rm rad}</span> [<span class="math" data-display="0">\Omega</span>], linear directivity <span class="math" data-display="0">D</span>:</p>
+<div class="fx"><span class="math" data-display="1">A_{\rm eff}=\frac{\ell_{\rm eff}^2\,\eta}{4R_{\rm ant}}\;\text{[m}^2\text{]},\qquad V=\ell_{\rm eff}E=\lambda E\sqrt{\frac{R_{\rm ant}D}{\pi\eta}}=\text{const}\cdot\sqrt{D}\,E\;\text{[V]}</span></div>
+<p><b>Check:</b> <span class="math" data-display="0">\ell_{\rm eff}=0.5\text{ m}, R_{\rm ant}=75\ \Omega\Rightarrow A_{\rm eff}=0.25(120\pi)/300=0.314\text{ m}^2</span>. <small>(57 p. 3, Notes I pp. 3–5)</small></p>
+<h3>Six direction-finding observables</h3>
+<p>Incidence from broadside <span class="math" data-display="0">\varphi</span> [rad], baseline <span class="math" data-display="0">d</span> [m], wavenumber <span class="math" data-display="0">k=2\pi/\lambda</span> [rad/m].</p>
+<ol>
+<li><b>Rotating narrow beam:</b> angular speed <span class="math" data-display="0">\Omega</span> [rad/s]; peak at time <span class="math" data-display="0">t</span> from north <span class="math" data-display="0">\Rightarrow \varphi=\Omega t</span>. Reject sidelobes by comparing against an omni control channel seeing the <em>same</em> field <span class="math" data-display="0">E</span>. <small>(57 p. 6)</small></li>
+<li><b>Two squinted beams (monopulse amplitude):</b> Gaussian power patterns <span class="math" data-display="0">t_{1,2}(\varphi)=e^{-\gamma(\varphi\mp\alpha)^2}</span> (<span class="math" data-display="0">\gamma</span> [rad<span class="math" data-display="0">^{-2}</span>], <span class="math" data-display="0">\alpha</span> [rad], beam 1 at <span class="math" data-display="0">+\alpha</span>). Envelope <span class="math" data-display="0">y_i\propto\sqrt{t_i}\Rightarrow</span> log difference cancels <span class="math" data-display="0">E</span>:
+<div class="fx"><span class="math" data-display="1">\ln(y_2/y_1)=-2\gamma\alpha\varphi\qquad\text{(linear in }\varphi\text{ near crossover)}</span></div>
+<small>(57 pp. 7–8, Notes I pp. 9–11)</small></li>
+<li><b>Interferometer [interferòmetre]:</b> origin at baseline centre <span class="math" data-display="0">\Rightarrow \psi_{1,2}=\pm(kd/2)\sin\varphi</span>. Chain: superhet <span class="math" data-display="0">\to</span> <b>hard limiter [limitador]</b> (comparator clipping to <span class="math" data-display="0">\pm A</span> square wave with odd harmonics <span class="math" data-display="0">f_0,3f_0,5f_0,\dots</span> + BPF keeping fundamental <span class="math" data-display="0">f_0</span> for constant envelope) <span class="math" data-display="0">\to</span> phase detectors <span class="math" data-display="0">\to</span> subtractor <span class="math" data-display="0">w=v_1-v_2</span>:
+<div class="fx"><span class="math" data-display="1">\Delta\psi=\psi_1-\psi_2=kd\sin\varphi=\frac{2\pi d}{\lambda}\sin\varphi\pmod{2\pi}</span></div>
+Unambiguous forward sector requires <span class="math" data-display="0">d\le\lambda/2</span>; <span class="math" data-display="0">d&gt;\lambda/2</span> causes ambiguities. Reversing ports flips sign. <b>Check:</b> <span class="math" data-display="0">d=\lambda/2</span>, <span class="math" data-display="0">\Delta\psi=\pi/2\Rightarrow \varphi=\arcsin(1/2)=30^\circ</span>. <small>(57 pp. 9–11, Notes I pp. 12–15)</small></li>
+<li><b>Doppler shift:</b> <span class="math" data-display="0">f_D=-v_r/\lambda</span> [Hz] (recession speed <span class="math" data-display="0">v_r</span> [m/s]).
+<ul>
+<li><em>Linear motion</em> at speed <span class="math" data-display="0">v</span> along baseline: path <span class="math" data-display="0">vt\sin\varphi\Rightarrow f_D=-(v/\lambda)\sin\varphi</span>; FM discriminator outputs <span class="math" data-display="0">y\propto\sin\varphi</span> (impractical: must stop/reverse). <small>(57 p. 12)</small></li>
+<li><em>Circular scan</em> (radius <span class="math" data-display="0">a</span> [m], rate <span class="math" data-display="0">\Omega</span> [rad/s]): <span class="math" data-display="0">\phi(t)=ka\cos(\Omega t-\varphi)</span>,
+<div class="fx"><span class="math" data-display="1">f_i(t)=f_0-\frac{a\Omega}{\lambda}\sin(\Omega t-\varphi)\;\text{[Hz]}</span></div>
+FM demod + phase comparison with rotation ref. yields <span class="math" data-display="0">\varphi</span> (keep I/Q to resolve <span class="math" data-display="0">\cos</span> sign ambiguity). <small>(57 pp. 13–15)</small></li>
+</ul></li>
+<li><b>Pulse arrival delay [retard]:</b> one-way <span class="math" data-display="0">\Delta t=d\sin\varphi/c\text{ [s]}</span> (<span class="math" data-display="0">|c\Delta t|\le d</span>). <b>Check:</b> <span class="math" data-display="0">d=12\text{ m}, \varphi=30^\circ\Rightarrow \Delta t=20\text{ ns}</span>. <small>(57 p. 16)</small></li>
+<li><b>Multibeam [multifeix]:</b> fixed parallel beams or electronic weight/phase steering (no moving parts). <small>(57 pp. 17–19)</small></li>
+</ol>
+<div class="warn"><b>Trap:</b> Squinted beams use <span class="math" data-display="0">\sqrt{t_i}</span> (voltage), giving <span class="math" data-display="0">-2\gamma\alpha\varphi</span> (not <span class="math" data-display="0">-4\gamma\alpha\varphi</span>). Interferometer needs a hard limiter so amplitude fading does not corrupt phase.</div>
+</div>
+
+<div class="box" data-topic="radio">
+<h2><a href="tasn-summary.html#radio">Summary</a>7. NDB &amp; ADF [radiogoniometria II]</h2>
+<p><b>NDB [radiofar no direccional]:</b> ~300 kHz, vertically polarised ground wave. Small vertical loop / elemental dipole power pattern <span class="math" data-display="0">t(\theta,\varphi)=\sin^2\theta</span>: max at <span class="math" data-display="0">\theta=90^\circ</span>, <b>two opposite nulls</b> at <span class="math" data-display="0">0^\circ,180^\circ</span> (180° ambiguity). Adding a phased omnidirectional <b>sense monopole</b> forms a cardioid with <b>one unique null</b>. <small>(58 pp. 2–5)</small></p>
+<p><b>Bellini–Tosi:</b> two fixed perpendicular external loops feed crossed internal coils; rotatable pickup coil at angle <span class="math" data-display="0">\alpha</span> outputs <span class="math" data-display="0">V\propto\cos(\varphi+\alpha)</span>, nulls at <span class="math" data-display="0">\varphi=-\alpha\pm 90^\circ</span> (sense still needed; servo seeks null). <small>(58 pp. 6–10)</small></p>
+<p><b>Electronic ADF chain:</b> <small>(58 p. 11)</small></p>
+<div class="chain">v₁=cosφ·cosωt, v₂=sinφ·cosωt → ×(cosΩt, sinΩt, 90°)
+→ 180° hybrid: v=cos(Ωt+φ)cosωt → AM det: v'=cos(Ωt+φ)
+→ ×cosΩt: w=½[cosφ+cos(2Ωt+φ)] → LPF: w'=½cosφ</div>
+<p>Digital ADF samples loop channels directly. <b>Fixing:</b> north-referenced bearing <span class="math" data-display="0">B=(H+\beta)\bmod 360^\circ</span>. Intersect 2 NDBs; add a <b>3rd NDB</b> when 2 bearing lines cross at a shallow angle to shrink/verify the error zone. <small>(58 pp. 12–15)</small></p>
+<div class="warn"><b>Trap:</b> Loop alone has two opposite nulls (<span class="math" data-display="0">180^\circ</span> ambiguity); always need the phased sense monopole. Always add heading <span class="math" data-display="0">H</span> (not track <span class="math" data-display="0">T</span>) to nose-relative <span class="math" data-display="0">\beta</span>.</div>
+</div>
+
+<div class="box" data-topic="radio">
+<h2><a href="tasn-summary.html#radio">Summary</a>8. VOR [radiofar omnidireccional de VHF] &amp; IFR Charts</h2>
+<p><b>Operating specs:</b> <b>108–118 MHz</b> (108–112 MHz shared with ILS), horizontal polarisation, line-of-sight up to <b>150 NM</b> (lecture example), terrain-limited, automatic monitors. <small>(58 pp. 16–27)</small></p>
+<p><b>Radial, QDR/QDM &amp; TO/FROM sign conventions:</b></p>
+<ul>
+<li><b>Radial <span class="math" data-display="0">R</span>:</b> magnetic azimuth <b>from</b> station to aircraft (= <b>QDR</b>, outside slides), independent of aircraft heading. Shown when CDI centres with <b>FROM</b>.</li>
+<li><b>Inbound course:</b> magnetic bearing <b>to</b> station (= <b>QDM</b>, outside slides) <span class="math" data-display="0">=(R+180^\circ)\bmod 360^\circ</span>. Shown when CDI centres with <b>TO</b>.</li>
+<li>Under p. 18 polar lag convention (coincide at mag. north; variable lags clockwise by <span class="math" data-display="0">\Delta t</span> [s]):
+<div class="fx"><span class="math" data-display="1">R=360^\circ\,(30\text{ Hz})\,\Delta t\pmod{360^\circ}</span></div>
+<b>Check:</b> <span class="math" data-display="0">\Delta t=5\text{ ms}\Rightarrow R=360\times 30\times 0.005=54^\circ</span>. <small>(58 p. 18; note p. 22 prints <span class="math" data-display="0">+\phi</span> in <span class="math" data-display="0">\sin(2\pi\cdot 30t+\phi)</span>—use p. 18 lag rule for radials)</small></li>
+</ul>
+<p><b>Composite VOR baseband</b> (summed into <span class="math" data-display="0">x_{\rm BB}</span> before RF AM <span class="math" data-display="0">A[1+m\,x_{\rm BB}]\cos 2\pi f_0 t</span>): (1) <b>30 Hz</b> variable tone; (2) <b>1020 Hz</b> AM Morse ID (+ optional voice); (3) FM subcarrier (<span class="math" data-display="0">\Delta f=480\text{ Hz}</span>, <span class="math" data-display="0">\beta=16</span>) carrying 30 Hz ref. <b>Discrepancy:</b> 58 pp. 22–23 &amp; Notes II p. 9 print <b>9660 Hz</b>, while 58 p. 26 datasheet &amp; SRF give <b>9960 Hz</b> (standard; treat 9660 Hz as transcription error).</p>
+<div class="tablewrap"><table>
+<tr><th>Feature</th><th>Conventional VOR (CVOR)</th><th>Doppler VOR (DVOR)</th></tr>
+<tr><td>Ground array</td><td>4 fixed antennas (4 pairs of Alford loops) in a square, phased electronically</td><td>Central antenna + circular ring of ~48 switched Alford loops (simulates rotation)</td></tr>
+<tr><td>Modulation</td><td>AM = 30 Hz variable; FM = 30 Hz ref.</td><td>AM = 30 Hz ref.; FM = 30 Hz variable (reversed rotation keeps Rx identical)</td></tr>
+</table></div>
+<h3>How to use CDI &amp; read IFR chart</h3>
+<ol>
+<li>Tune freq., verify <b>Morse ID</b>, check <b>OFF flag</b> is cleared.</li>
+<li>Turn <b>OBS</b> to centre needle; read course + <b>TO/FROM</b> flag (overflying station flips flag; <span class="math" data-display="0">H=\text{course}</span> only if no wind).</li>
+<li><b>Chart symbols:</b> hexagon in square = VOR/DME; dotted circle = NDB; filled <span class="math" data-display="0">\blacktriangle</span> = compulsory reporting; open <span class="math" data-display="0">\triangle</span> = voluntary.</li>
+<li>Sum boxed NM between adjacent fixes (ignore FLs). <b>Check:</b> RES <span class="math" data-display="0">049^\circ</span> inbound <span class="math" data-display="0">\Rightarrow 049+180=229^\circ</span> FROM (<span class="math" data-display="0">\approx 230^\circ</span> on <span class="math" data-display="0">5^\circ</span> dial); legs <span class="math" data-display="0">16+15+39=70\text{ NM}</span>. <small>(Exercici VOR pp. 1–4, LE_ENR_6_1_1_en)</small></li>
+</ol>
+<div class="warn"><b>Trap:</b> Centred needle alone is ambiguous by <span class="math" data-display="0">180^\circ</span>—always state TO or FROM (e.g. <span class="math" data-display="0">235^\circ\text{ FROM}\leftrightarrow 055^\circ\text{ TO}</span>).</div>
+</div>
+
+<div class="box" data-topic="range">
+<h2><a href="tasn-summary.html#range">Summary</a>9. DME [mesura de distància]</h2>
+<p><b>Who asks:</b> aircraft interrogates; ground transponder replies (opposite of SSR!). Gaussian RF pulse pairs limit BW while preserving sharp timing &amp; multipath rejection. Fixed intra-pair spacing + <b>irregular (jittered)</b> inter-pair intervals let each aircraft correlate its own replies (~100 aircraft share ~3000 replies/s; coasts up to 10 s).</p>
+<div class="tablewrap"><table>
+<tr><th>DME parameter</th><th>Course value (59 pp. 2–6)</th></tr>
+<tr><td>Band &amp; channel step</td><td><b>962–1213 MHz</b>, <b>1 MHz</b> spacing</td></tr>
+<tr><td>Pulse shape &amp; timing</td><td>Gaussian; width <b>3.5 ± 0.5 µs</b> (rise/fall 2.5 ± 0.5 µs); ~<b>6 µs/NM</b> one-way</td></tr>
+<tr><td>Intra-pair spacing</td><td>X channels: <b>12 µs</b>; Y channels: <b>36 µs</b></td></tr>
+<tr><td>Transponder delay <span class="math" data-display="0">t_b</span></td><td><b>50 µs</b> (round-trip <span class="math" data-display="0">\simeq 50\ \mu\text{s}+12\ \mu\text{s/NM}</span>)</td></tr>
+<tr><td>Interrogation rate</td><td>Spec (p. 6): <b>120–150 ppps</b> search, <b>22–30 ppps</b> track. Illus. (p. 4): <b>62.5 ms</b> (= 16 ppps)</td></tr>
+<tr><td>Power &amp; sensitivity</td><td>Peak pulsed <b>1–2.5 kW</b>; Rx sensitivity <b>−90 dBm</b></td></tr>
+<tr><td>Station ID</td><td><b>1350 Hz</b> pure Morse tone, <b>3 s every 37 s</b></td></tr>
+<tr><td>Accuracy &amp; coverage</td><td><b>±(0.1 NM + 0.2% dist.)</b>; max <b>195 NM @ 40,000 ft</b></td></tr>
+</table></div>
+<div class="fx"><span class="math" data-display="1">s=\frac{c(T-t_b)}{2}\;\text{[m]},\qquad x=\sqrt{s^2-h^2}\;\text{[m]}\qquad(s\ge |h|)</span></div>
+<p>Round-trip <span class="math" data-display="0">T</span> [s], delay <span class="math" data-display="0">t_b</span> [s], slant range [distància obliqua] <span class="math" data-display="0">s</span>, ground range <span class="math" data-display="0">x</span>, height diff. <span class="math" data-display="0">h</span> [m]. Overhead: <span class="math" data-display="0">s=|h|</span>. <b>Checks:</b> <span class="math" data-display="0">T=250\ \mu\text{s}, t_b=50\ \mu\text{s}\Rightarrow s=30\text{ km}</span>, <span class="math" data-display="0">h=6\text{ km}\Rightarrow x=29.39\text{ km}</span>; error @ <span class="math" data-display="0">150\text{ NM}=0.1+0.002(150)=0.4\text{ NM}</span>.</p>
+<div class="warn"><b>Trap:</b> Subtract <span class="math" data-display="0">t_b=50\ \mu\text{s}</span> <em>once</em>; never subtract intra-pair spacing (12/36 µs). DME reads slant range, not ground distance.</div>
+</div>
+
+
+
+<h2 class="face">TACAN, ILS, Other Radio Aids &amp; PSR/SMR</h2>
+
+<div class="box" data-topic="range">
+<h2><a href="tasn-summary.html#range">Summary</a>10. TACAN [navegació tàctica] &amp; VORTAC</h2>
+<p>Combines DME ranging with azimuth by amplitude-modulating the pulse train (replies + ref. bursts + <b>filler / squitter pairs [polsos de farciment]</b> so envelope stays visible at low traffic). Two coaxial dielectric cylinders with parasitic metal reflectors rotate around the central DME antenna at <b>15 rev/s (900 rpm)</b>: <small>(59 pp. 9–18)</small></p>
+<div class="tablewrap"><table>
+<tr><th>Pattern / Burst</th><th>Hardware &amp; Timing</th><th>Function</th></tr>
+<tr><td><b>15 Hz</b> coarse AM</td><td>Inner cylinder (1 reflector)</td><td>Coarse cardioid sector</td></tr>
+<tr><td><b>135 Hz</b> fine AM</td><td>Outer cylinder (9 reflectors)</td><td>Fine ripple (repeats every <b>40°</b>)</td></tr>
+<tr><td><b>MRB</b> (Main Ref.)</td><td><b>12 pairs spaced 30 µs</b></td><td>Emitted when 15 Hz peak points mag. N</td></tr>
+<tr><td><b>ARB</b> (Aux. Ref.)</td><td><b>6 pairs spaced 24 µs</b></td><td>Emitted every <b>40°</b> (combined lobe east)</td></tr>
+</table></div>
+<div class="fx"><span class="math" data-display="1">\theta_{\rm coarse}=360^\circ\,(15\text{ Hz})\,\Delta t_{\rm MRB}\pmod{360^\circ},\qquad\text{Azimuth precision: }\pm 0.5^\circ</span></div>
+<p><b>How to solve:</b> find coarse sector from MRB <span class="math" data-display="0">\to</span> 15 Hz peak (<span class="math" data-display="0">\Delta t_{\rm MRB}</span>), then refine from preceding ARB <span class="math" data-display="0">\to</span> 135 Hz peak. <b>Check:</b> <span class="math" data-display="0">\Delta t_{\rm MRB}=1/60\text{ s}\Rightarrow \theta=90^\circ</span>. <b>VORTAC</b> = collocated VOR + TACAN.</p>
+<div class="warn"><b>Trap:</b> 135 Hz alone is ambiguous every <span class="math" data-display="0">40^\circ</span> (9 fine peaks/rev); filler (squitter) pairs are required so the AM envelope remains detectable when traffic is low.</div>
+</div>
+
+<div class="box" data-topic="ils">
+<h2><a href="tasn-summary.html#ils">Summary</a>11. ILS [aterratge instrumental]: Layout, Localizer &amp; Glide</h2>
+<p>Course VFR example: ceiling <b>&gt; 1000 ft</b>, visibility <b>&gt; 3 NM</b> (60 p. 2). Non-precision IFR = lateral only; precision = lateral + vertical. <b>40 paired channels</b> (tuning localizer selects glide automatically), horizontal polarisation.</p>
+<svg viewBox="0 0 280 54" style="height:46pt;margin:1pt auto">
+  <line x1="8" y1="30" x2="172" y2="30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="240" y1="30" x2="270" y2="30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <rect x="172" y="24" width="68" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="195" y="33" font-size="7.5" font-weight="bold" fill="currentColor">RWY</text>
+  <line x1="254" y1="18" x2="254" y2="42" stroke="currentColor" stroke-width="1.6"/>
+  <text x="245" y="13" font-size="7.5" font-weight="bold" fill="currentColor">LOC</text>
+  <rect x="178" y="11" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="165" y="9" font-size="7.5" font-weight="bold" fill="currentColor">GS (+DME)</text>
+  <circle cx="30" cy="30" r="3.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="96" cy="30" r="3.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <circle cx="144" cy="30" r="3.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  <text x="15" y="44" font-size="7" fill="currentColor">OM 4-7NM</text>
+  <text x="78" y="44" font-size="7" fill="currentColor">MM 3-4kft</text>
+  <text x="130" y="44" font-size="7" fill="currentColor">IM ~1kft</text>
+  <text x="10" y="12" font-size="7.5" fill="currentColor">Inbound →</text>
+  <text x="58" y="21" font-size="7.3" fill="currentColor">Left/High: 90 Hz (DDM&lt;0)</text>
+  <text x="178" y="51" font-size="7.3" fill="currentColor">Right/Low: 150 Hz (DDM&gt;0)</text>
+</svg>
+<div class="tablewrap"><table>
+<tr><th>Subsystem</th><th>Band &amp; Power (deck 60)</th><th>Coverage / Angle &amp; ID</th><th>90 Hz &gt;</th><th>150 Hz &gt;</th></tr>
+<tr><td><b>Localizer</b> [localitzador]</td><td><b>108–112 MHz</b> (40 ch), <b>200 W</b></td><td>~<b>25 NM</b>, <b>1020 Hz</b> AM Morse</td><td><b>Left</b></td><td><b>Right</b></td></tr>
+<tr><td><b>Glide slope</b> [camí de descens]</td><td><b>328.6–335.4 MHz</b> (329–335 p. 11), <b>50 W</b></td><td><b>2–4°</b> descent (typ. 3°)</td><td><b>High</b></td><td><b>Low</b></td></tr>
+</table></div>
+<p><b>DDM sign convention (inbound pilot view):</b> central dipoles radiate <b>CSB</b> (carrier + sidebands, symmetric <span class="math" data-display="0">\cos</span>); outer pairs radiate <b>SBO</b> (sidebands only, antisymmetric <span class="math" data-display="0">\sin</span>, opposite signs for 90 &amp; 150 Hz). Receiver compares fractional modulation depths (not carrier power):</p>
+<div class="fx"><span class="math" data-display="1">\mathrm{DDM}=m_{150}-m_{90}\quad(\mathrm{DDM}&gt;0\Rightarrow\text{right / low};\;\mathrm{DDM}&lt;0\Rightarrow\text{left / high})</span></div>
+<p><b>Localizer array</b> (positions <span class="math" data-display="0">d_i</span> [m], feeds <span class="math" data-display="0">A_i</span>, <span class="math" data-display="0">k=2\pi/\lambda</span>, lateral angle <span class="math" data-display="0">\varphi</span>, common depth <span class="math" data-display="0">m</span>, <span class="math" data-display="0">\alpha_i=kd_i\sin\varphi</span>):</p>
+<div class="fx"><span class="math" data-display="1">m_{150,90}=m\pm\frac{\sum_{i\ge 1}A_i\sin\alpha_i}{\cos\alpha_0},\qquad \mathrm{DDM}=\frac{2\sum_{i\ge 1}A_i\sin\alpha_i}{\cos\alpha_0}</span></div>
+<p>With <span class="math" data-display="0">d_0=d, d_1=2d</span> and small <span class="math" data-display="0">\varphi</span> [rad]: <span class="math" data-display="0">\mathrm{DDM}\approx 8\pi A_1 d\varphi/\lambda</span>. <b>Check:</b> <span class="math" data-display="0">m_{150}=0.24, m_{90}=0.16\Rightarrow \mathrm{DDM}=+0.08</span> (right of centreline or below glide). <small>(60 pp. 14–21)</small></p>
+<p><b>Glide slope image array:</b> vertical stack of 2–3 <b>horizontal</b> <span class="math" data-display="0">\lambda/2</span> dipoles over conducting ground plane <span class="math" data-display="0">\Rightarrow</span> opposite-current images double effective elements without a tall mast. Heights <span class="math" data-display="0">h_i</span> [m], elevation <span class="math" data-display="0">\gamma</span>:</p>
+<div class="fx"><span class="math" data-display="1">\mathrm{DDM}&#x27;=2A_1\frac{\sin(kh_1\sin\gamma)}{\sin(kh_0\sin\gamma)}</span></div>
+<div class="fx"><span class="math" data-display="1">h_1=\frac{\lambda}{2\sin\gamma}\qquad\text{(first valid zero: }kh_1\sin\gamma=\pi\text{)}</span></div>
+<p><b>How to solve glide height:</b> compute <span class="math" data-display="0">\lambda=c/f</span> [m], then <span class="math" data-display="0">h_1=\lambda/(2\sin\gamma)</span>. <b>Check:</b> <span class="math" data-display="0">f=330\text{ MHz}</span>, <span class="math" data-display="0">\gamma=3^\circ\Rightarrow h_1=8.69\text{ m}</span> (<span class="math" data-display="0">2.5^\circ\Rightarrow 10.42\text{ m}</span>). <small>(60 pp. 25–30, Notes ILS p. 8)</small></p>
+<div class="warn"><b>Traps:</b> (1) State <em>position</em> before opposite correction! (2) At <span class="math" data-display="0">\gamma=0</span> both fields vanish (<span class="math" data-display="0">\mathrm{DDM}&#x27;=0/0</span>, undefined—cannot guide). (3) Higher periodic zeros create <b>false glide paths</b> <span class="math" data-display="0">\Rightarrow</span> intercept <b>from below</b>.</div>
+</div>
+
+<div class="box" data-topic="ils">
+<h2><a href="tasn-summary.html#ils">Summary</a>12. ILS Markers [balises] &amp; ICAO Categories</h2>
+<p><b>Marker beacons:</b> all at <b>75 MHz</b>, upward fan beams (some airports omit markers). <small>(60 pp. 33–36)</small></p>
+<div class="tablewrap"><table>
+<tr><th>Marker</th><th>Dist. before threshold</th><th>Tone &amp; Keying</th><th>Light</th></tr>
+<tr><td><b>Outer (OM)</b></td><td>4–7 NM</td><td>400 Hz dashes (— —)</td><td>Blue/purple</td></tr>
+<tr><td><b>Middle (MM)</b></td><td>3000–4000 ft</td><td>1300 Hz alt. (— ·)</td><td>Amber</td></tr>
+<tr><td><b>Inner (IM)</b></td><td>~1000 ft</td><td>3000 Hz dots (· · ·)</td><td>White</td></tr>
+</table></div>
+<p><b>Visibility categories</b> (course model, 60 pp. 5–8; DH = decision height [alçada de decisió], RVR = runway visual range [abast visual en pista]):</p>
+<div class="tablewrap"><table>
+<tr><th>Cat.</th><th>DH &amp; RVR limits (deck 60)</th><th>Airborne equipment / notes</th></tr>
+<tr><td><b>I</b></td><td>DH <b>&gt; 200 ft</b>; vis. <b>&gt; 2600 ft</b> (<b>RVR &gt; 1800 ft</b> w/ lighting)</td><td>Single ILS Rx + marker beacon Rx</td></tr>
+<tr><td><b>II</b></td><td>DH <b>&gt; 100 ft</b>; RVR <b>&gt; 1200 ft</b> (350 m)</td><td><b>Dual ILS Rx</b> + <b>radio altimeter or IM Rx</b> + missed-app. attitude (autoland/redundancy starts)</td></tr>
+<tr><td><b>IIIA</b></td><td>DH <b>&lt; 100 ft</b>; RVR <b>&gt; 700 ft</b> (200 m)</td><td>"See to land"</td></tr>
+<tr><td><b>IIIB</b></td><td>DH <b>&lt; 50 ft</b>; RVR <b>&gt; 150 ft</b> (50 m)</td><td>"See to taxi"</td></tr>
+<tr><td><b>IIIC</b></td><td>Zero visibility, no DH/RVR limits</td><td>Unrestricted in lecture model</td></tr>
+</table></div>
+<div class="warn"><b>Trap:</b> Airport category alone is not enough—airport, aircraft equipment, <em>and</em> crew must all be certified.</div>
+</div>
+
+<div class="box" data-topic="other">
+<h2><a href="tasn-summary.html#other">Summary</a>13. Other Radio Aids [altres sistemes]</h2>
+<p><b>Hyperbolic systems</b> (recognition level, Notes altres p. 2): after removing Tx offsets, TDOA <span class="math" data-display="0">\Delta t</span> [s] gives <span class="math" data-display="0">\Delta r=r_1-r_2=c\Delta t</span> [m] (one hyperbola branch). Need <b>≥ 3 synchronised stations</b> for 2D fix. <b>Check:</b> <span class="math" data-display="0">\Delta t=20\ \mu\text{s}\Rightarrow \Delta r=6000\text{ m}</span>.</p>
+<ul>
+<li><b>Decca:</b> early hyperbolic radio aid (61 p. 2).</li>
+<li><b>Omega (1971–1997):</b> <b>8 stations</b>, global (5,000–15,000 NM; ≤500 m diff.), <b>continuous VLF 10–14 kHz</b> (4 common freqs, time/freq mux; carrier phase comparison, outside slides). <small>(61 pp. 4–7)</small></li>
+<li><b>Loran-C:</b> <b>90–110 kHz</b> ground-wave pulse groups (master + secondaries, ≥3 stations, <b>&gt; 1000 NM</b>, chain ID = GRI), TDOA + <b>phase</b>. <small>(61 pp. 8–13)</small></li>
+<li><b>MLS:</b> ICAO <b>1985</b>, <b>~5 GHz</b> scanning arrays (fwd/back az. &amp; el.) + <b>DME/P</b> (<b>&lt; 100 ft</b>, DME-compat.). <b>Curved &amp; missed approaches</b>; low uptake (cost + DGPS). <b>ACARS:</b> digital air-ground messaging. <small>(61 pp. 14–15)</small></li>
+</ul>
+</div>
+
+<div class="box" data-topic="surv">
+<h2><a href="tasn-summary.html#surv">Summary</a>14. Surveillance [vigilància aèria]: Classes, PSR &amp; SMR</h2>
+<p>Civil: safe separation. Military: detect &amp; identify every aircraft. <small>(R pp. 2–9)</small></p>
+<div class="tablewrap"><table>
+<tr><th>Class</th><th>Position source</th><th>Course systems</th></tr>
+<tr><td><b>Indep. non-coop.</b></td><td>Ground (echo)</td><td><b>PSR</b>, <b>SMR</b> (X/Ku <b>8–18 GHz</b>, <b>1 rev/s</b>, clutter, no ID)</td></tr>
+<tr><td><b>Indep. coop.</b></td><td>Ground (xpdr Tx)</td><td><b>SSR</b>, <b>Mode S</b>, <b>MLAT</b></td></tr>
+<tr><td><b>Dependent</b></td><td>Onboard + report</td><td>Manual (VHF/HF voice); Auto (<b>ADS-C</b>, <b>ADS-B</b>)</td></tr>
+</table></div>
+<p><b>PSR timing &amp; power:</b> single rotating antenna uses a <b>duplexer [duplexor]</b> (not diplexer!). Echo delay <span class="math" data-display="0">t</span>, uncompressed pulse width <span class="math" data-display="0">\tau</span>, recovery <span class="math" data-display="0">t_r</span>, PRT <span class="math" data-display="0">T=1/\text{PRF}</span> [s], ranges [m], powers [W]:</p>
+<div class="fx"><span class="math" data-display="1">R=\frac{ct}{2},\qquad R_{\min}=\frac{c(\tau+t_r)}{2},\qquad R_{\max}=\frac{c(T-\tau)}{2}</span></div>
+<div class="fx"><span class="math" data-display="1">\Delta R\simeq\frac{c\tau}{2},\qquad P_{\rm avg}=P_{\rm pk}\frac{\tau}{T},\qquad P_r=\frac{P_t\,G^2\,\sigma\,\lambda^2}{(4\pi)^3\,R^4}</span></div>
+<p>Deck subtracts <span class="math" data-display="0">\tau</span> so full echo finishes before next Tx (<span class="math" data-display="0">R_{\max}\approx (T-\tau)[\mu\text{s}]/6.66</span> km). <span class="math" data-display="0">G</span> linear antenna gain (<span class="math" data-display="0">=D</span> if lossless). Echo at <span class="math" data-display="0">T-\tau&lt;t&lt;T</span> overlaps the next Tx; later echoes look like near targets <span class="math" data-display="0">\Rightarrow</span> <b>staggering</b> PRT exposes range ambiguity. Narrow azimuth beam (wide dish), broad vertical fan (2D: no elevation). <span class="math" data-display="0">2\times R\Rightarrow P_r/16</span> (<b>−12 dB</b>). RCS [secció recta radar] <span class="math" data-display="0">\sigma</span> [m²]. <b>Clutter:</b> unwanted reflections (≠ thermal noise).</p>
+<p><b>Check:</b> <span class="math" data-display="0">\tau=2\ \mu\text{s}, t_r=1\ \mu\text{s}, T=1\text{ ms}, P_{\rm pk}=1\text{ MW}\Rightarrow R_{\min}=450\text{ m}</span>, <span class="math" data-display="0">\Delta R=300\text{ m}</span>, <span class="math" data-display="0">R_{\max}=149.7\text{ km}</span>, <span class="math" data-display="0">P_{\rm avg}=2000\text{ W}</span>. <small>(R pp. 8–22)</small></p>
+<div class="warn"><b>Trap:</b> <em>Duplexer</em> = Tx/Rx switch (same freq); <em>diplexer</em> = combines different freqs. PSR is <span class="math" data-display="0">R^{-4}</span>; SSR links are <span class="math" data-display="0">R^{-2}</span> each way.</div>
+</div>
+
+
+
+<h2 class="face">SSR, Sidelobe Suppression, Mode S/ADS &amp; GNSS</h2>
+
+<div class="box" data-topic="surv">
+<h2><a href="tasn-summary.html#surv">Summary</a>15. SSR Waveforms, Octal Decoding &amp; Sidelobe Suppression</h2>
+<p>Ground interrogates on <b>1030 MHz</b>, aircraft replies on <b>1090 MHz</b> (two <span class="math" data-display="0">R^{-2}</span> links; subtract fixed transponder delay before halving time). Vertical dipole array atop PSR dish: vertical pol., narrow azimuth, wide elevation. <small>(R pp. 23–37)</small></p>
+<p><b>Interrogation (1030 MHz):</b> <b>0.8 µs</b> pulses P1, P3; omni control pulse P2 follows <b>2 µs</b> after P1. P1–P3 spacing selects mode:</p>
+<div class="tablewrap"><table>
+<tr><th>Mode</th><th>1</th><th>2</th><th><b>3/A</b></th><th>B</th><th><b>C</b></th><th>D</th></tr>
+<tr><td>P1–P3 [µs]</td><td>3 (mil)</td><td>5 (mil)</td><td><b>8 (ID)</b></td><td>17 (un.)</td><td><b>21 (alt)</b></td><td>25 (un.)</td></tr>
+</table></div>
+<p>Transponder set to C replies to alternating A (ID) and C (std. pressure altitude in <b>100 ft</b> steps; Mode S = 25 ft) requests separately.</p>
+<p><b>Reply (1090 MHz):</b> <b>0.45 µs</b> pulses, <b>1 µs</b> gap (1.45 µs pitch). Permanent brackets <b>F1, F2</b> spaced <b>20.3 µs</b> (12 data slots + unused centre slot <b>X</b>). <b>SPI</b> (IDENT) follows <b>4.35 µs</b> after F2:</p>
+<div class="chain">F1 C1A1 C2A2 C4A4 [X] B1D1 B2D2 B4D4 F2 (4.35µs) SPI</div>
+<p><b>Octal decoding:</b> group 4 digits <code>(A4 A2 A1)(B4 B2 B1)(C4 C2 C1)(D4 D2 D1)</code> with weights <span class="math" data-display="0">4,2,1\Rightarrow 8^4=4096</span> codes (<code>0000</code>–<code>7777</code>). <b>Check:</b> pulses at <code>A4,A1,B2,C4,C2,D1</code> <span class="math" data-display="0">\Rightarrow (4+1)(2)(4+2)(1)=</span> <b>5261</b>. Special: <b>7500</b> hijack, <b>7600</b> comms fail, <b>7700</b> emergency.</p>
+<h3>Sidelobe suppression [supressió de lòbuls secundaris]</h3>
+<ul>
+<li><b>ISLS (at aircraft):</b> omni <span class="math" data-display="0">\Omega</span> sends P2 (2 µs after P1); transponder replies if <span class="math" data-display="0">\Sigma\ge\Omega+9\text{ dB}</span> (deck), inhibits for <b>35 µs</b> in sidelobes.</li>
+<li><b>RSLS (at ground Rx):</b> compares directional <span class="math" data-display="0">\Sigma</span> and omni <span class="math" data-display="0">\Omega</span> seeing the <b>same field <span class="math" data-display="0">E</span></b> (cancel common path/field terms!).</li>
+</ul>
+<p><b>Omni amplifier gain problem:</b> let <span class="math" data-display="0">M=D_d+G_d</span> (directional peak directivity + amp gain), <span class="math" data-display="0">L&gt;0</span> (main-to-side drop), <span class="math" data-display="0">D_o</span> (omni directivity), <span class="math" data-display="0">G_o</span> (omni amp gain), <span class="math" data-display="0">K</span> (comparator margin), all in dB. Main must pass, strongest sidelobe (<span class="math" data-display="0">M-L</span>) must be rejected:</p>
+<div class="fx"><span class="math" data-display="1">\begin{aligned}
+\Sigma\ge\Omega+K:&amp;\quad M-L-D_o-K\;&lt;\;G_o\;\le\;M-D_o-K\\
+\Sigma&gt;\Omega+K:&amp;\quad M-L-D_o-K\;\le\;G_o\;&lt;\;M-D_o-K
+\end{aligned}</span></div>
+<h3>How to solve RSLS gain interval</h3>
+<ol>
+<li>Compute peak <span class="math" data-display="0">M=D_d+G_d</span> and strongest sidelobe <span class="math" data-display="0">S=M-L</span> [dB].</li>
+<li>Write omni threshold <span class="math" data-display="0">D_o+G_o+K</span> and read the <b>exact inequality</b> printed in the exam (<span class="math" data-display="0">\ge</span> vs <span class="math" data-display="0">&gt;</span>).</li>
+<li>Solve for <span class="math" data-display="0">G_o</span> and verify endpoints: main passes, sidelobe fails.</li>
+</ol>
+<p><b>Check:</b> <span class="math" data-display="0">D_d=28, G_d=54, L=18, D_o=3, K=9\text{ dB}\Rightarrow M=82, S=64</span>: for <span class="math" data-display="0">\Sigma\ge\Omega+K</span> (2017 Q2), <span class="math" data-display="0">52&lt;G_o\le 70\text{ dB}</span>; for strict <span class="math" data-display="0">\Sigma&gt;\Omega+K</span> (R pp. 43–44), <span class="math" data-display="0">52\le G_o&lt;70\text{ dB}</span>. <small>(R pp. 38–44, 57 p. 6)</small></p>
+<div class="warn"><b>Trap:</b> Endpoint inclusion <b>depends on the inequality sign printed in the question</b> (<span class="math" data-display="0">\ge</span> excludes lower &amp; includes upper; strict <span class="math" data-display="0">&gt;</span> includes lower &amp; excludes upper)!</div>
+</div>
+
+<div class="box" data-topic="surv">
+<h2><a href="tasn-summary.html#surv">Summary</a>16. SSR Artefacts, Mode S, MLAT &amp; ADS</h2>
+<ul>
+<li><b>FRUIT:</b> asynchronous 1090 MHz replies to <em>other</em> interrogators (removed by PRF sync).</li>
+<li><b>Garbling:</b> replies to <em>our</em> interrogation overlap when two aircraft lie in the same azimuth beam and radar range difference is <b>&lt; ~3 km</b> (1.7 NM in slide; <span class="math" data-display="0">c\cdot 20.3\ \mu\text{s}/2=3.045\text{ km}=1.64\text{ NM}</span>), regardless of altitude. <b>Synchronous garbling</b> (congruent pulse timing) is worst.</li>
+<li><b>Reflections/multipath/split:</b> off-angle reflections <span class="math" data-display="0">\to</span> false range &amp; azimuth; multipath <span class="math" data-display="0">\to</span> lost replies/false range/range split; high-PRF <b>target split [partició]</b> splits one burst into two plots.</li>
+<li><b>6 missed-reply causes:</b> (1) busy with other radar; (2) <b>125 µs</b> post-reply dead time; (3) <b>35 µs</b> ISLS lockout; (4) airframe shielding (2 antennas fix); (5) high interrogation rate (auto sensitivity drop); (6) failure.</li>
+<li><b>Extractor output:</b> range, azimuth, ID, altitude, confidence (valid/invalid), timestamp. <small>(R pp. 45–57)</small></li>
+<li><b>Mode S:</b> 1030/1090 MHz, A/C compatible; <b>all-call</b> discovers, <b>roll-call</b> addresses selectively (no garbling, less FRUIT, 25 ft alt.), predicts tracks using heading/speed/climb rate.</li>
+<li><b>MLAT:</b> TDOA of 1090 MHz replies at synchronised ground stations (coop., indep.; e.g. Palma taxiways).</li>
+<li><b>ADS-C</b> (point-to-point contract, satellite over oceans) vs <b>ADS-B</b> (periodic broadcast of ID, onboard position &amp; velocity, no interrogation/ack). Course carrier for 1090 MHz ADS-B: <b>Mode S (1090 MHz)</b> <small>(extended squitter, outside slides)</small>. <small>(R pp. 58–77)</small></li>
+</ul>
+</div>
+
+<div class="box" data-topic="gnss">
+<h2><a href="tasn-summary.html#gnss">Summary</a>17. GNSS [navegació per satèl·lit]: Ranging, Codes &amp; Link</h2>
+<p><b>Broadcast GNSS (passive):</b> GPS, GLONASS, Galileo, BeiDou (historic Doppler: <b>Transit</b>). Point-to-point (paid/bidir.): Geostar, Starfix, Inmarsat-C, Argos. <b>3 segments:</b> Space (broadcast), Control (monitors <span class="math" data-display="0">\to</span> Master Control <b>Colorado Springs</b> <span class="math" data-display="0">\to</span> upload), User (passive). <b>GPS:</b> ≤32 SVs, 6 planes @ 55°, ~20,180 km, ~12 h period (<b>23 h 56 min</b> ground-track repeat); atomic Rb/Cs clocks on SVs, quartz in Rx. <small>(65b pp. 2–22, 47–52)</small></p>
+<p><b>Observables:</b> one-way pseudorange [pseudodistància] <span class="math" data-display="0">\rho_i</span> [m] to SV <span class="math" data-display="0">i</span> at <em>tx time</em> <span class="math" data-display="0">(X_i,Y_i,Z_i)</span>, Rx <span class="math" data-display="0">(x,y,z)</span> [m], clock bias <span class="math" data-display="0">b</span> [s] (<span class="math" data-display="0">b&gt;0</span> = fast Rx), residual <span class="math" data-display="0">\epsilon_i</span> [m]:</p>
+<div class="fx"><span class="math" data-display="1">\rho_i=c(t_{\rm rx}-t_{\rm tx})=\sqrt{(X_i-x)^2+(Y_i-y)^2+(Z_i-z)^2}+cb+\epsilon_i</span></div>
+<p><b>4 SVs</b> solve <span class="math" data-display="0">(x,y,z,b)</span> (Taylor + iteration). Bias: <span class="math" data-display="0">\delta r=c\delta t=300\text{ m}/\mu\text{s}</span> (<b>no /2!</b> <b>Check:</b> <span class="math" data-display="0">2.5\ \mu\text{s}\Rightarrow 750\text{ m}</span>). Carrier phase <span class="math" data-display="0">r=\lambda(N+\phi/2\pi)</span> (~3 mm, <span class="math" data-display="0">\lambda\simeq 20\text{ cm}</span>, unknown integer <span class="math" data-display="0">N</span>). Doppler <span class="math" data-display="0">f_D=-\dot r/\lambda</span> (4 SVs <span class="math" data-display="0">\to</span> 3D vel. + clock drift).</p>
+<p><b>Waveform:</b> <b>RHCP</b>, L-band, BPSK (constant envelope), DSSS + CDMA, <span class="math" data-display="0">n=10</span> Gold PRNs (autocorr. peak <span class="math" data-display="0">2^{10}-1=1023</span>; cross-corr. <span class="math" data-display="0">\le 2^{(n+2)/2}+1=65</span>).</p>
+<div class="tablewrap"><table>
+<tr><th>Property</th><th>Legacy Civil C/A</th><th>Military P(Y)</th></tr>
+<tr><td>Carriers</td><td>L1 (<b>1575.42 MHz</b>) I-phase</td><td>L1 Q &amp; L2 (<b>1227.60 MHz</b>). Separate civil L5: <b>1176.45 MHz</b></td></tr>
+<tr><td>Rate &amp; null BW</td><td><b>1.023 Mchip/s</b>, <b>2.046 MHz</b></td><td><b>10.23 Mchip/s</b>, <b>20.46 MHz</b></td></tr>
+<tr><td>Period &amp; <span class="math" data-display="0">\ell_{\rm chip}</span></td><td><b>1023 chips</b>, <b>1 ms</b>, <b>~293 m</b></td><td><b>1 week</b> (<span class="math" data-display="0">6.19\times 10^{12}</span> chips*), <b>~30 m</b> (Y enc.)</td></tr>
+</table></div>
+<p><small>*65b pp. 35, 42 print faded/typo chip counts (<span class="math" data-display="0">10.23\text{ Mchip/s}\times 7\text{ d}=6.187\times 10^{12}</span>).</small></p>
+<div class="fx"><span class="math" data-display="1">\begin{aligned}
+s^k(t)=&amp;\sqrt{2P_C}(C^k\!\oplus\! D^k)\cos\omega_{L1}t+\sqrt{2P_{PL1}}(P^k\!\oplus\! D^k)\sin\omega_{L1}t\\
+&amp;+\sqrt{2P_{PL2}}(P^k\!\oplus\! D^k)\sin\omega_{L2}t
+\end{aligned}</span></div>
+<p><span class="math" data-display="0">T_{\rm code}=N_c/R_c</span>, <span class="math" data-display="0">\ell_{\rm chip}=c/R_c</span>, <span class="math" data-display="0">n_{\rm chip/bit}=R_c/R_b</span> (<b>check <span class="math" data-display="0">R_b=50\text{ bit/s}</span>:</b> <span class="math" data-display="0">20\,460</span> chips/bit = 20 C/A periods). <b>Link budget (65b pp. 23–24):</b> <span class="math" data-display="0">P_r=P_tD_tD_r(\lambda/4\pi R)^2\prod c_i</span>; in dB: <span class="math" data-display="0">43.4+13.4-3.4-184.4-2+3=\mathbf{-130\text{ dBm}}</span> (<span class="math" data-display="0">10^{-16}\text{ W}=100\text{ aW}</span>). Over 2 MHz BW, thermal noise <span class="math" data-display="0">-174+10\log_{10}2\times 10^6=-111\text{ dBm}\Rightarrow</span> <b><span class="math" data-display="0">S/N\approx -19\text{ dB}</span></b> (<span class="math" data-display="0">S/N&lt;1</span> before despreading; p. 24 16 dB arrow compares PSD <span class="math" data-display="0">-190</span> vs <span class="math" data-display="0">-174\text{ dBm/Hz}</span>).</p>
+</div>
+
+<div class="box" data-topic="gnss">
+<h2><a href="tasn-summary.html#gnss">Summary</a>18. Nav Message, Acquisition, Errors &amp; Augmentation</h2>
+<p><b>Nav message (50 bit/s):</b> ten 30-bit words (0.6 s) = <b>6 s subframe</b> (300 bits); 5 SF = <b>30 s frame</b> (1500 bits); 25 frames = <b>12.5 min</b> (37,500 bits). Each SF starts with <b>TLM</b> (sync) + <b>HOW</b> (17-bit TOW of <em>next</em> SF). <b>SF1:</b> time, health, clock; <b>SF2–3:</b> precise <b>ephemerides [efemèrides]</b> (this SV); <b>SF4–5:</b> mux coarse <b>almanac</b>, iono, dUTC. <small>(65b pp. 44–46)</small></p>
+<p><b>Acquisition &amp; tracking:</b> search 32 PRNs over Doppler (<b>±5 kHz</b> static = <b>21 bins</b>; <b>±10 kHz</b> fast = <b>41 bins</b> @ <b>500 Hz</b>) <span class="math" data-display="0">\times</span> <b>1023</b> code shifts <span class="math" data-display="0">\Rightarrow</span> serial <span class="math" data-display="0">41\times 1023=\mathbf{41\,943}</span> trials/PRN (static <span class="math" data-display="0">21\,483</span>), par. freq 1023, par. FFT code 41 (fastest). <b>DLL:</b> Early/Prompt/Late (<span class="math" data-display="0">\frac{1}{2}</span>-chip) code lock; <b>Costas PLL:</b> I/Q + NCO carrier &amp; 50 bit/s data. <b>Rx:</b> cont. multich. (~1.3 min, 10 g), slow-seq (0.5–2 s dwell, ~4 min, 1 g), fast-seq (1/200 s, ~2.5 min, 4 g). <b>NEO-7P (p. 90):</b> 56 ch, cold 30 s, warm 28 s, hot 1 s, aided 5 s; −161/−147 dBm. <small>(65b pp. 53–66, 90)</small></p>
+<p><b>Errors (65b pp. 67–88):</b> ephem. 2–5 m; SV clock 8.64–17.28 ns/d (2.6–5.2 m, + relativistic offset); Rx noise ~0.6 m; <b>ionosphere</b> (dispersive, 5–15 m, ≤150 m solar); <b>troposphere</b> (non-dispersive, 2.3 m zenith, 9.3 m @ 15°, 20–28 m @ 5°); multipath tens of m. Historic SA degraded civil clock/orbit; anti-spoofing encrypts P<span class="math" data-display="0">\to</span>Y.</p>
+<div class="fx"><span class="math" data-display="1">R_{\rm true}=\frac{f_1^2 R_1 - f_2^2 R_2}{f_1^2 - f_2^2},\quad \mathrm{UERE}=\sqrt{\sum_i \sigma_i^2},\quad \mathrm{Err}\simeq\mathrm{DOP}\times\mathrm{UERE}</span></div>
+<p><b>Checks:</b> L1/L2 <span class="math" data-display="0">R_2-R_1=7.8\text{ m}\Rightarrow</span> L1 iono bias <span class="math" data-display="0">f_2^2(R_2-R_1)/(f_1^2-f_2^2)=\mathbf{12.06\text{ m}}</span>; <span class="math" data-display="0">\sigma=3,4\text{ m}</span>, <span class="math" data-display="0">\text{PDOP}=2\Rightarrow \mathbf{10\text{ m}}</span>. DOP dimensionless; <b>VDOP &gt; HDOP</b> (no SVs below horizon).</p>
+<p><b>Augmentation:</b> <b>DGPS</b> (surveyed ref. cancels shared errors: RSS 31.1/5.85 m <span class="math" data-display="0">\to</span> <b>0.8 m</b>; local multipath 0.6 m &amp; Rx noise 0.3 m stay). <b>SBAS</b> (GEO): WAAS (US), EGNOS (EU), MSAS/QZSS (JP), GAGAN (IN), SDCM (RU). <b>GBAS:</b> local airport (&lt;50 cm). <b>ABAS:</b> onboard integrity. <b>A-GPS:</b> network almanac/pos speeds acquisition (not range corr.!).</p>
+<div class="warn"><b>Traps:</b> <span class="math" data-display="0">\ell_{\rm chip}=293\text{ m}</span> is <em>not</em> GPS accuracy! One-way <span class="math" data-display="0">c\delta t</span> has no /2. Dual freq. cancels iono, <em>not</em> troposphere.</div>
+</div>
+
+
+</div></article>
+<script type="application/json" id="data">{"subj": "tasn", "lang": "en", "penalty": false, "rich": false, "topics": [{"id": "review", "title": "First-half tools", "review": true}, {"id": "wind", "title": "Wind and bearing fixes", "review": false}, {"id": "band", "title": "Passband signals", "review": false}, {"id": "df", "title": "Finding the arrival angle", "review": false}, {"id": "radio", "title": "ADF and VOR", "review": false}, {"id": "range", "title": "DME and TACAN", "review": false}, {"id": "ils", "title": "Instrument landing", "review": false}, {"id": "other", "title": "Other aids", "review": false}, {"id": "surv", "title": "Surveillance", "review": false}, {"id": "gnss", "title": "Satellite navigation", "review": false}], "videos": {"tasn-1": "Wind Triangle, Moving Fixes, ADF & VOR", "tasn-2": "Passband Signals, Modulations & Direction Finding I", "tasn-3": "DME, TACAN, ILS & Other Radio Aids", "tasn-4": "Air Surveillance: PSR, SMR, SSR, Mode S, MLAT & ADS-B", "tasn-5": "Satellite Navigation (GNSS / GPS)"}, "questions": []}</script>
+</main>
+<footer>Unofficial study notes. Explanations and figures are original. Page numbers refer to the course files, which are not reproduced here.
+For exam study only, not for aircraft operation or maintenance.<br>
+Video narration: synthetic voices, <a href="https://fish.audio">Built with Fish Audio</a>.</footer>
+<script src="site.js"></script><script src="katex/katex.min.js"></script><script src="math.js"></script><script src="quizcore.js"></script><script src="study.js"></script>
+</body></html>

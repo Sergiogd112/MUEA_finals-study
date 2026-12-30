@@ -54,12 +54,6 @@
       "why": "Exam scope as understood, no written lecturer notice. Manual §8 and deck 7, pp. 12–18. The two shaft balances return in Exercise 6A."
     },
     {
-      "id": "reheat",
-      "title": "Afterburning turbojet",
-      "status": "likely",
-      "why": "Manual §8.1 extends the twin jet. Exercises 4–6 have no separate reheat problem."
-    },
-    {
       "id": "fan",
       "title": "Single-spool turbofan",
       "status": "core",
@@ -70,12 +64,6 @@
       "title": "Two-spool turbofan",
       "status": "core",
       "why": "Exam scope as understood, no written lecturer notice. Deck 7, pp. 28–37 and manual §9 combine the shaft and bypass balances. A standalone question is inferred."
-    },
-    {
-      "id": "mixed",
-      "title": "Mixed exhaust",
-      "status": "likely",
-      "why": "Manual §10 introduces the mixer. Exercises 4–6 have no standalone mixer problem."
     },
     {
       "id": "prop",
@@ -302,11 +290,10 @@
       "file": "videos/FINM-SPA-4-twin.mp4",
       "vtt": "videos/FINM-SPA-4-twin.vtt",
       "poster": "videos/FINM-SPA-4-twin.jpg",
-      "title": "Twin-spool turbojet and reheat",
+      "title": "Twin-spool turbojet",
       "minutes": 14.4,
       "topics": [
-        "twin",
-        "reheat"
+        "twin"
       ],
       "chapters": [
         {
@@ -343,19 +330,19 @@
         },
         {
           "t": 570,
-          "title": "Optional · Light the reheat, open the throat"
+          "title": "Not in the exam · Light the reheat, open the throat"
         },
         {
           "t": 639,
-          "title": "Fuel and throat area"
+          "title": "Not in the exam · Fuel and throat area"
         },
         {
           "t": 729,
-          "title": "What the reheat buys"
+          "title": "Not in the exam · What the reheat buys"
         },
         {
           "t": 803,
-          "title": "Reheat in three checks"
+          "title": "Not in the exam · Reheat in three checks"
         }
       ]
     },
@@ -364,12 +351,11 @@
       "file": "videos/FINM-SPA-5-turbofan.mp4",
       "vtt": "videos/FINM-SPA-5-turbofan.vtt",
       "poster": "videos/FINM-SPA-5-turbofan.jpg",
-      "title": "One shaft, two shafts and mixed exhaust",
+      "title": "Turbofans with one and two shafts",
       "minutes": 18.0,
       "topics": [
         "fan",
-        "twofan",
-        "mixed"
+        "twofan"
       ],
       "chapters": [
         {
@@ -426,11 +412,11 @@
         },
         {
           "t": 951,
-          "title": "Optional · Two streams, one static pressure"
+          "title": "Not in the exam · Two streams, one static pressure"
         },
         {
           "t": 1013,
-          "title": "What changes with a mixer"
+          "title": "Not in the exam · What changes with a mixer"
         }
       ]
     },

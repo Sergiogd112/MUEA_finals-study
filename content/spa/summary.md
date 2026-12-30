@@ -4,9 +4,11 @@
 
 Sources use PDF pages. D5 = Aircraft Engine Design, D6 = Engine Performance, D7 = Off-Design Analysis, M = Engine Performance and Off Design Analysis manual, OD = On-Design Aircraft Engine Analysis manual. Ex refers to the SPA exercises. Examples below use new data.
 
+**Not in the exam:** reheat (afterburner) and mixed exhaust. They are left out of this summary, the formula sheet and the quiz. The last chapters of videos 4 and 5 still show them and can be skipped.
+
 ## 1 · Cycle and shaft recap [repàs] · review
 
-Draw the engine and label **0** ambient, **2** inlet exit, **13** fan exit, **25** (2.5) low-pressure compressor exit, **3** burner entry, **4** turbine entry, **45** (4.5) between turbines, **5** last turbine exit, **6/16** core/bypass mixer entries, **6A** mixer exit, **7** afterburner exit, **8/9** core throat/exit, **18/19** bypass throat/exit. Omit absent stations. Connect each turbine to its loads. Subscript $t$ means total [de remanso], $D$ design, $c$ cold air or corrected as indicated, $g$ (or $t$) hot gas. Use K, Pa, m/s, kg/s, m², N, W and J/kg. $R,c_p$ in J/(kg K), $R=c_p(\gamma-1)/\gamma$. Ratios, Mach numbers and efficiencies have no units.
+Draw the engine and label **0** ambient, **2** inlet exit, **13** fan exit, **25** (2.5) low-pressure compressor exit, **3** burner entry, **4** turbine entry, **45** (4.5) between turbines, **5** last turbine exit, **8/9** core throat/exit, **18/19** bypass throat/exit. Omit absent stations. Connect each turbine to its loads. Subscript $t$ means total [de remanso], $D$ design, $c$ cold air or corrected as indicated, $g$ (or $t$) hot gas. Use K, Pa, m/s, kg/s, m², N, W and J/kg. $R,c_p$ in J/(kg K), $R=c_p(\gamma-1)/\gamma$. Ratios, Mach numbers and efficiencies have no units.
 
 **Build the station table.** Write $H_g(M)=1+(\gamma_g-1)M^2/2$, $k_g=(\gamma_g-1)/\gamma_g$ for the local gas. Then
 
@@ -24,7 +26,7 @@ $\dot m_a$ (also $\dot m_{\rm core}$) is core air. Count fan work on **all** inl
 
 $$F=\dot m_a[(1+f)V_9+\alpha V_{19}-(1+\alpha)V_0]+\sum_{j=9,19}(P_j-P_0)A_j,\qquad \mathrm{TSFC}=\frac{f\dot m_a}{F}.$$
 
-Delete bypass terms for a turbojet. Multiply TSFC [consumo específico] in kg/(N s) by $10^6$ for mg/(N s). $I_{sp}=1/(g_0\,\mathrm{TSFC})$ in seconds using SI and $g_0=9.81$ m/s². For jets $\Delta\dot E_k=\tfrac12(\sum_{\rm out}\dot m V^2-\sum_{\rm in}\dot m V^2)$; for shaft engines add disc power $\dot W_D$ (§12). $\eta_T=\Delta\dot E_k/(\dot m_f h_{PR})$, $\eta_P=FV_0/\Delta\dot E_k$, $\eta_O=\eta_T\eta_P$. At rest $\eta_P=\eta_O=0$ even with large thrust.
+Delete bypass terms for a turbojet. Multiply TSFC [consumo específico] in kg/(N s) by $10^6$ for mg/(N s). $I_{sp}=1/(g_0\,\mathrm{TSFC})$ in seconds using SI and $g_0=9.81$ m/s². For jets $\Delta\dot E_k=\tfrac12(\sum_{\rm out}\dot m V^2-\sum_{\rm in}\dot m V^2)$; for shaft engines add disc power $\dot W_D$ (§10). $\eta_T=\Delta\dot E_k/(\dot m_f h_{PR})$, $\eta_P=FV_0/\Delta\dot E_k$, $\eta_O=\eta_T\eta_P$. At rest $\eta_P=\eta_O=0$ even with large thrust.
 
 **Common mistakes.** Multiplying instead of dividing by $\eta_c$ in $\tau_c$; forgetting $(1+f)$ in the turbine shaft balance or jet momentum; using total inlet air $\dot m_0$ instead of core air $\dot m_a$ in $\dot m_f=f\dot m_a$; mixing kPa and Pa in pressure thrust.
 
@@ -195,7 +197,7 @@ HP:  HPT → HPC     /     LP:  LPT → LPC
 6. If $M_8\ne M_{8D}$ or $A_8\ne A_{8D}$, update $(\tau_{tL},\pi_{tL})$ via $Q_L/Q_{LD}=(A_8/A_{8D})G_g(M_8)/G_g(M_{8D})$ (M eq. 8.2) and return to **step 3** until $|\Delta\tau_{tL}|<10^{-4}$.
 7. Compute $\dot m_a=\dot m_{aD}(P_{t3}/P_{t3D})\sqrt{T_{t4D}/T_{t4}}$, $F$, TSFC, efficiencies, and **both** spool speeds separately (M eq. 8.7): $N_L/N_{LD}=\sqrt{(T_{t25}-T_{t2})/(T_{t25}-T_{t2})_D}$, $N_H/N_{HD}=\sqrt{(T_{t3}-T_{t25})/(T_{t3}-T_{t25})_D}$.
 
-**Shared calculator data for §§7–13.** Each engine below shares the same inlet and flight condition; retain full precision between steps. $T_{t2D}=T_{t2}=250$ K, $P_{t2D}=P_{t2}=50$ kPa, $T_{t4D}=1600$ K, $\dot m_{aD}=18$ kg/s; new $P_0=35$ kPa, $V_0=235$ m/s ($T_0=222.51$ K, $a_0=299.01$ m/s, $M_0=0.7859$, $\rho_0=0.5481$ kg/m³). Cold/hot $\gamma=1.4/1.3$, $R=287$, $c_p=1004.5/1243.667$ J/(kg K). $\eta_{LC}=\eta_{HC}=0.85$, $\eta_f=\eta_t=0.90$, $\eta_m=0.99$, $\pi_b=0.96$, $\eta_b=0.99$, $\pi_n=\pi_{fn}=0.98$, $h_{PR}=43$ MJ/kg. Matched CD exits with fixed sonic throats unless stated. Helper shorthand: $C(t,e)=[1+e(t-1)]^{3.5}$, $B(x,y)=(1243.667y-1004.5x)/(0.99\cdot43\cdot10^6-1243.667y)$, $J_g(T_t,P_t)=L_g(P_t/35)\sqrt{\gamma_g R_g T_t/H_g(L_g(P_t/35))}$ (kPa).
+**Shared calculator data for §§7–11.** Each engine below shares the same inlet and flight condition; retain full precision between steps. $T_{t2D}=T_{t2}=250$ K, $P_{t2D}=P_{t2}=50$ kPa, $T_{t4D}=1600$ K, $\dot m_{aD}=18$ kg/s; new $P_0=35$ kPa, $V_0=235$ m/s ($T_0=222.51$ K, $a_0=299.01$ m/s, $M_0=0.7859$, $\rho_0=0.5481$ kg/m³). Cold/hot $\gamma=1.4/1.3$, $R=287$, $c_p=1004.5/1243.667$ J/(kg K). $\eta_{LC}=\eta_{HC}=0.85$, $\eta_f=\eta_t=0.90$, $\eta_m=0.99$, $\pi_b=0.96$, $\eta_b=0.99$, $\pi_n=\pi_{fn}=0.98$, $h_{PR}=43$ MJ/kg. Matched CD exits with fixed sonic throats unless stated. Helper shorthand: $C(t,e)=[1+e(t-1)]^{3.5}$, $B(x,y)=(1243.667y-1004.5x)/(0.99\cdot43\cdot10^6-1243.667y)$, $J_g(T_t,P_t)=L_g(P_t/35)\sqrt{\gamma_g R_g T_t/H_g(L_g(P_t/35))}$ (kPa).
 
 **Worked example (dry throttle-back).** Design: $\tau_{LC,D}=1.40$ ($T_{t25D}=350$ K), $\tau_{HC,D}=1.80$ ($T_{t3D}=630$ K), $\Pi_D=17.1179$, HPT $(0.861846,0.485706)$, LPT $(0.942750,0.752160)$. New $T_{t4}=1440$ K ($r=1440/1600=0.90$).
 - Initialise $b_L=1$. LPC: $\tau_{LC}=1+(\tau_{LC,D}-1)rb_L=1+0.40(0.90)=1.3600$, $T_{t25}=250(1.36)=340.0$ K, $\pi_{LC}=C(1.36,0.85)=2.5457$.
@@ -208,37 +210,7 @@ HP:  HPT → HPC     /     LP:  LPT → LPC
 
 D7 pp. 12–18. M pp. 28–30. Ex 6A pp. 3–5.
 
-## 8 · Twin-spool turbojet with reheat [poscombustión] · likely
-
-```
-0 → inlet 2 → LPC 25 → HPC 3 → burner 4 → HPT 45 → LPT 5 → reheat 7 → throat 8 → exit 9
-HP:  HPT → HPC     /     LP:  LPT → LPC     /     control schedules A8
-```
-
-**What stays constant and why (M §8.1 pp. 29–32, Table 8.2).** Lighting the afterburner adds $T_{t7}$ as an independent input and $f_{AB}$ as a dependent variable (with constants $\pi_{AB},\eta_{AB}$). By scheduling the sonic throat $A_8/A_{8,\mathrm{dry}}$ so that $\dot m_5, P_{t5}, T_{t5}$ remain unchanged, **the entire dry core upstream of station 5 stays frozen** (same LPC, HPC, HPT, LPT, $\dot m_a$, $f$, $N_L$, $N_H$).
-
-**Off-design algorithm (M pp. 31–32, Fig. 8.2).**
-1. Solve the dry engine completely (§7) to get $f, T_{t5}, P_{t5}, \dot m_a$ and dry spool speeds.
-2. Afterburner energy balance with dry mass per core air $w=1+f$ and inlet $i=5$:
-   $$f_{AB}=w\frac{c_{p7}T_{t7}-c_{pi}T_{ti}}{\eta_{AB}h_{PR}-c_{p7}T_{t7}}.$$
-3. Schedule the choked throat area to isolate the turbines (M eq. 8.8):
-   $$\frac{A_8}{A_{8,\mathrm{dry}}}=\frac{w+f_{AB}}{w}\frac{\pi_{AB,\mathrm{dry}}}{\pi_{AB}}\sqrt{\frac{R_7T_{t7}}{R_iT_{ti}}}\frac{G_i(1)}{G_7(1)}.$$
-4. Nozzle & **choking check** (§5) using station 7 gas ($\gamma_7, R_7, T_{t7}$) and $P_{t9,\mathrm{wet}}=P_{t9,\mathrm{dry}}(\pi_{AB}/\pi_{AB,\mathrm{dry}})$. Verify $M_8=1$ (e.g., $M_9>1$ for matched CD, or $NPR_{\rm wet}\ge C_7$ for convergent). **If choking fails**, do not freeze the dry spools: iterate LPT via M eq. (8.2) back to the LPC! With $A_8$ kept on the eq. (8.8) schedule use $Q_L/Q_{LD}=G_7(M_8)/G_7(1)$ — do **not** insert the reheat area ratio $A_8/A_{8,\mathrm{dry}}$ (by continuity from 45 to 8, the $T_{t7}, f_{AB}$ and $\pi_{AB}$ factors cancel exactly).
-5. Compute wet $V_9$, thrust with $(w+f_{AB})V_9$, and total $\mathrm{TSFC}=(f+f_{AB})\dot m_a/F$.
-
-**Worked example.** Continue the dry §7 engine ($f=0.029334$, $T_{t5}=1170.01$ K, $P_{t9,\mathrm{dry}}=241.885$ kPa, $\dot m_a=15.601$ kg/s) with $T_{t7}=1900$ K, $\eta_{AB}=0.96$, $\pi_{AB}=0.95$, $\pi_{AB,\mathrm{dry}}=1$, unchanged hot gas ($\gamma_7=\gamma_g=1.30$, $c_{p7}=1243.667$ J/(kg K)):
-- Reheat fuel: $w=1+f=1.029334$,
-  $$f_{AB}=1.029334\cdot\frac{1243.667(1900-1170.01)}{0.96(43\cdot10^6)-1243.667(1900)}=0.024013.$$
-- Scheduled throat:
-  $$\frac{A_8}{A_{8,\mathrm{dry}}}=\frac{1.053347}{1.029334}\cdot\frac{1}{0.95}\sqrt{\frac{1900}{1170.01}}=1.3727\ (+37.3\%).$$
-- Choking check & exit velocity: $P_{t9,\mathrm{wet}}=0.95(241.885)=229.79$ kPa, $M_9=L_g(229.79/35)=1.904>1$ (choked throat confirmed!). $V_9=J_g(1900,229.79)=1290.26$ m/s.
-- Performance: $F=15.601[1.053347(1290.26)-235]=17.54$ kN ($+37.3\%$), $\mathrm{TSFC}=10^6(0.029334+0.024013)(15.601)/17537=47.46$ mg/(N s) ($+32.4\%$).
-
-**Common mistakes.** Forgetting the dry fuel $f$ inside $w=1+f$ or total TSFC $(f+f_{AB})$; omitting $\pi_{AB,\mathrm{dry}}/\pi_{AB}$ in $A_8$ (when dry afterburner pressure loss differs from 1); freezing the dry spools when the wet nozzle fails to choke; using $c_{p5}$ when station 7 gas properties differ.
-
-M §8.1 pp. 29–32.
-
-## 9 · Single-spool turbofan [turbofán de un eje] · T4
+## 8 · Single-spool turbofan [turbofán de un eje] · T4
 
 ```
 0 → inlet 2 → fan 13 → C 3 → burner 4 → T 5 → core throat 8 → exit 9
@@ -290,7 +262,7 @@ Shaft:  T → fan (all air) + C (core air)
 
 D7 pp. 28–37. M p. 36. Ex 4A Fig. 2, 6B pp. 3–6.
 
-## 10 · Two-spool separate-exhaust turbofan [turbofán de doble eje] · T4
+## 9 · Two-spool separate-exhaust turbofan [turbofán de doble eje] · T4
 
 ```
 0 → inlet 2 → fan 13 → LPC 25 → HPC 3 → burner 4 → HPT 45 → LPT 5 → 8 → 9
@@ -347,52 +319,7 @@ HP:  HPT → HPC     /     LP:  LPT → fan (all air) + LPC (core air)
 
 D7 pp. 28–37. M §9 pp. 31–35.
 
-## 11 · Mixed-exhaust turbofan [turbofán de flujos mezclados] · likely
-
-```
-0 → inlet 2 → fan 13 → LPC 25 → HPC 3 → burner 4 → HPT 45 → LPT 5 → 6 → mixer 6A → (AB 7) → 8 → 9
-              fan 13 → fan duct 16 → mixer 6A
-HP:  HPT → HPC     /     LP:  LPT → fan + LPC
-```
-
-Short optional extension (M §10, no standalone Ex 4–6 problem). Upstream turbomachinery follows §10 identically. What changes is the back end: no bypass nozzle, and core (6) plus bypass (16) meet in a fixed-area mixer ($A_{6A}=A_6+A_{16}$) ahead of one common exhaust nozzle ($A_{8,\mathrm{dry}}$).
-
-**What stays constant and why (M §10 pp. 37–39).** Fixed areas $A_4, A_{45}, A_6, A_{16}, A_{6A}, A_{8,\mathrm{dry}}$, efficiencies, recoveries ($\pi_{fd},\pi_b,\pi_{AB},\pi_n$), LP work ratio $K$, and **HPT ratios** (choked 4 and 45).
-- **LPT ratios are NEVER strictly constant**, even when nozzle 8 is choked! Because the LPT discharges into **subsonic** mixer entry 6, whose Mach $M_6$ shifts off-design (M eq. 10.1):
-  $$\pi_{tL}=\pi_{tLD}\sqrt{\frac{\tau_{tL}}{\tau_{tLD}}}\frac{G_g(M_{6D})}{G_g(M_6)}.$$
-- **Off-design mixer coupling is static pressure equality (Kutta condition) $P_{16}=P_6$** at the splitter plate (NOT $P_{t16}=P_{t6}$, which is only an on-design approximation).
-
-**Off-design algorithm (M p. 39, Fig. 10.1).**
-1. Solve freestream and inlet ($T_{t2}, P_{t2}$).
-2. Initialise $\tau_f=\tau_{fD}$, $\alpha=\alpha_D$, $M_6=M_{6D}$, $\tau_{tL}=\tau_{tLD}$.
-3. Solve fan, LPC, HPC (§10) and burner ($f$); HPT stays at design.
-4. Solve LPT $(\tau_{tL},\pi_{tL})$ from eq. (10.1) using current $M_6$.
-5. Apply Kutta condition $P_{16}=P_6$ (M eq. 10.2) to find bypass mixer Mach $M_{16}$:
-   $$\frac{P_{t16}}{P_{16}}=\frac{P_{t16}}{P_{t6}}H_g(M_6)^{1/k_g},\qquad \frac{P_{t16}}{P_{t6}}=\frac{\pi_{fd}}{\pi_{LC}\pi_{HC}\pi_b\pi_{tH}\pi_{tL}}.$$
-   **Validity check:** require $1<P_{t16}/P_{16}<C_c$ (forward, subsonic bypass entry). If violated, adjust $M_6$ (increase $M_6$ if $P_{t16}/P_{16}\le1$) and return to step 4. Otherwise $M_{16}=L_c(P_{t16}/P_{16})$.
-6. Compute mixer bypass ratio $\alpha'=\dot m_{16}/\dot m_6$ and engine bypass ratio $\alpha$ (M eq. 10.3):
-   $$\alpha'=\frac{P_{t16}}{P_{t6}}\frac{A_{16}}{A_6}\frac{G_c(M_{16})}{G_g(M_6)}\sqrt{\frac{R_g T_{t6}}{R_c T_{t16}}},\qquad \alpha=\alpha'(1+f).$$
-7. Solve the constant-area mixer as on-design (OD §3.8 pp. 20–22): mass-average $c_{p6A}=(c_{p6}+\alpha' c_{p16})/(1+\alpha')$ and $R_{6A}=(R_6+\alpha' R_{16})/(1+\alpha')$, derive $\gamma_{6A}=c_{p6A}/(c_{p6A}-R_{6A})$; energy gives $T_{t6A}=(c_{p6}T_{t6}+\alpha' c_{p16}T_{t16})/[(1+\alpha')c_{p6A}]$; axial momentum $\sum(PA+\dot m V)_{\rm in}=(PA+\dot m V)_{6A}$ gives subsonic $M_{6A}$; continuity gives $\pi_M=P_{t6A}/P_{t6}$.
-8. Dry nozzle **choking check** (M eq. 10.5): $(P_{t9}/P_0)_{\rm dry}=\pi_r\pi_d\Pi\pi_b\pi_{tH}\pi_{tL}\pi_M\pi_{AB,\mathrm{dry}}\pi_n$ vs $C_{6A}$ gives $M_8$ ($=1$ if choked, else subsonic). Continuity between 6 and 8 updates $M_6$ (subsonic root, M eq. 10.4):
-   $$G_g(M_6)=\frac{\pi_M\pi_{AB,\mathrm{dry}}}{1+\alpha'}\frac{A_{8,\mathrm{dry}}}{A_6}G_{6A}(M_8)\sqrt{\frac{R_g T_{t6}}{R_{6A}T_{t6A}}}.$$
-9. Update $\tau_f$ from eq. (9.3).
-10. Repeat steps 3–9 until $\tau_f,\alpha,M_6$ converge (relax $\alpha$ and $M_6$ if oscillating).
-11. If afterburning, compute $f_{AB}$ and $A_8/A_{8,\mathrm{dry}}$ from M eq. (10.6) with $w=1+\alpha+f$, then nozzle exit and performance.
-
-**Worked example (mixer Kutta coupling and mixture properties).** At one iteration, core entry 6 has $M_6=0.45$, $P_{t6}=140$ kPa, $T_{t6}=950$ K ($\gamma_g=1.30, c_{p6}=1243.67, R_6=287$ J/(kg K)); bypass entry 16 has $P_{t16}=145$ kPa, $T_{t16}=320$ K ($\gamma_c=1.40, c_{p16}=1004.5, R_{16}=287$); $A_{16}/A_6=2.0$, $f=0.030$.
-- Kutta check: $P_6=P_{t6}/H_g(M_6)^{1/k_g}=140/(1+0.15\cdot0.45^2)^{13/3}=122.97$ kPa. Set $P_{16}=P_6$, so $P_{t16}/P_{16}=145/122.97=1.1791$. Since $1<1.1791<1.8929$, bypass entry is forward and subsonic:
-  $$M_{16}=L_c(1.1791)=\sqrt{5(1.1791^{2/7}-1)}=0.4909.$$
-- Bypass ratios ($G_g(0.45)=0.45748$, $G_c(0.4909)=0.50436$):
-  $$\alpha'=\frac{145}{140}(2.0)\frac{0.50436}{0.45748}\sqrt{\frac{950}{320}}=3.9348,\qquad \alpha=\alpha'(1+f)=3.9348(1.030)=4.0529.$$
-- Mixture properties and total temperature:
-  $$c_{p6A}=\frac{1243.67+3.9348(1004.5)}{1+3.9348}=1052.97\ \mathrm{J/(kg\cdot K)},\quad R_{6A}=287,\quad \gamma_{6A}=\frac{1052.97}{1052.97-287}=1.3747,$$
-  $$T_{t6A}=\frac{1243.67(950)+3.9348(1004.5)(320)}{(1+3.9348)(1052.97)}=470.79\ \mathrm{K}.$$
-
-**Common mistakes.** Mass-averaging $\gamma$ directly instead of $c_p$ and $R$ (OD p. 21 warns this adds 1–1.5% error in $R_{6A}$); imposing $P_{t16}=P_{t6}$ off-design; assuming a choked nozzle 8 locks the LPT; forgetting $(1+f)$ between $\alpha'$ and $\alpha$.
-
-M §10 pp. 37–40. OD §3.8 pp. 20–22.
-
-## 12 · Turboprop [turbohélice] · T4
+## 10 · Turboprop [turbohélice] · T4
 
 ```
 Two-spool (with LPC):   0 → 2 → LPC 25 → HPC 3 → 4 → HPT 45 → LPT 5 → 8/9   (HP: HPT→HPC, LP: LPT→LPC+gearbox→prop)
@@ -446,7 +373,7 @@ Free power turbine:     0 → 2 → C 3 → 4 → HPT 45 → LPT 5 → 8/9      
 
 D7 pp. 19–26. M §11 pp. 39–42. OD §§8–9 pp. 68–72.
 
-## 13 · Propfan and open rotor [propfan y rotor abierto] · T4
+## 11 · Propfan and open rotor [propfan y rotor abierto] · T4
 
 ```
 Unducted (Ex 6A, α2=0):  0 → 2 → LPC 25 → HPC 3 → 4 → HPT 45 → LPT 5 → 8/9   (HP: HPT→HPC, LP: LPT→LPC+gearbox→rotor)
@@ -460,7 +387,7 @@ Ducted (M §12, α2>0):    add fan 2 → 13 → bypass 18/19 on LP ahead of LPC 
   - *Ducted ($\alpha_2>0$):* fan and LPC share LP speed ($K$ constant, eq. 9.1). The constant cancels in the LP balance, giving the two-spool turbofan equation with $\alpha_2$ (M eq. 12.2):
     $$\tau_f-1=(\tau_{fD}-1)rb_L\frac{1+\alpha_{2D}+K}{1+\alpha_2+K},\qquad \frac{\dot W_p}{\dot W_{pD}}=\frac{\dot m_{\rm core}}{\dot m_{\rm core,D}}\frac{T_{t2}(\tau_f-1)(1+\alpha_2+K)}{[T_{t2}(\tau_f-1)(1+\alpha_2+K)]_D}=\frac{\dot m_{\rm core}}{\dot m_{\rm core,D}}\frac{T_{t4}}{T_{t4D}}b_L.$$
     (The second equality follows algebraically from substituting eq. 12.2, matching D7 pp. 42–43!)
-  - *Unducted ($\alpha_2=0$, Ex 6A):* no fan or bypass nozzle; reduces identically to the two-spool turboprop (§12), with constant power split $C=(\dot W_p/\dot W_{LC})_D$ cancelling in the LP balance to give $\tau_{LC}-1=(\tau_{LC,D}-1)r b_L$ and $\dot W_p/\dot W_{pD}=(\dot m_a/\dot m_{aD})(T_{t4}/T_{t4D})b_L$.
+  - *Unducted ($\alpha_2=0$, Ex 6A):* no fan or bypass nozzle; reduces identically to the two-spool turboprop (§10), with constant power split $C=(\dot W_p/\dot W_{LC})_D$ cancelling in the LP balance to give $\tau_{LC}-1=(\tau_{LC,D}-1)r b_L$ and $\dot W_p/\dot W_{pD}=(\dot m_a/\dot m_{aD})(T_{t4}/T_{t4D})b_L$.
 - **LPT changes whenever $M_8\ne M_{8D}$:** in Ex 6A the core nozzle is subsonic at SLS design ($M_{9D}=0.53$) and **chokes** at cruise ($M_9=1.0$). Because $G_g(1)>G_g(M_{9D})$, $Q_L/Q_{LD}>1$, so $\tau_{tL}$ and $\pi_{tL}$ **fall** ($b_L>1$: more LPT work per unit mass!), raising $\tau_{LC}$ and rotor power while lowering $r_H$ and $\tau_{HC}$!
 
 **Off-design algorithm (M p. 44, Fig. 12.1; Ex 6A p. 4).**
